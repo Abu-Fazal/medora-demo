@@ -72,16 +72,35 @@ export const storeService = {
       isPrimary: false,
       isOpenPublic: true,
       establishedYear: 2026,
+      tagline: 'Licensed Clinical Retail Pharmacy',
+      ownerName: 'Dr. Rajesh Verma (M.Pharm)',
+      websiteUrl: 'https://medorapharmacy.in',
       logoUrl: '/favicon.svg',
-      photos: [{ slot: 1, label: 'Storefront Exterior', url: '/images/storefront.jpg' }],
+      photos: [
+        { slot: 1, label: 'Storefront Exterior', url: '/images/storefront-exterior.png' },
+        { slot: 2, label: 'Main Pharmacy Counter', url: '/images/home-counter.png' },
+        { slot: 3, label: 'Pharmacist Consultation Desk', url: '/images/consultation-desk.png' },
+        { slot: 4, label: 'Medicine Storage Racks', url: '/images/medicine-racks.png' }
+      ],
       amenities: {
         patientParking: true,
         wheelchairAccessible: true,
         coldChainPickup: true,
         emergencyDisclaimerEnabled: true
       },
-      weeklyHolidays: [],
-      coldChainFridges: [{ id: `fr_${Date.now()}`, name: 'Fridge 1', tempC: 4.0, status: 'OK', lastSynced: 'Just now' }],
+      hours: [
+        { day: 'Monday', open: '08:00', close: '22:30', closed: false },
+        { day: 'Tuesday', open: '08:00', close: '22:30', closed: false },
+        { day: 'Wednesday', open: '08:00', close: '22:30', closed: false },
+        { day: 'Thursday', open: '08:00', close: '22:30', closed: false },
+        { day: 'Friday', open: '08:00', close: '22:30', closed: false },
+        { day: 'Saturday', open: '08:00', close: '22:30', closed: false },
+        { day: 'Sunday', open: '09:00', close: '21:30', closed: false }
+      ],
+      weeklyHolidays: ['Gazetted Holidays'],
+      coldChainFridges: [
+        { id: `fr_${Date.now()}`, name: 'Fridge 1', tempC: 4.0, status: 'OK', lastSynced: 'Just now' }
+      ],
       ...branchInput
     };
     const res = storageAdapter.updateItems(
@@ -99,6 +118,30 @@ export const storeService = {
       });
     }
     return { ok: res.ok, data: newBranch };
+  },
+
+  removeBranch(branchId) {
+    const branches = this.listBranches();
+    const target = branches.find((b) => b.branchId === branchId);
+    if (!target) return { ok: false, error: 'Branch not found.' };
+    if (target.isPrimary || branches.length <= 1) {
+      return { ok: false, error: 'Primary flagship branch cannot be deleted.' };
+    }
+    const remaining = branches.filter((b) => b.branchId !== branchId);
+    const res = storageAdapter.setItems(ENTITIES.BRANCHES, remaining, 'DELETE');
+    if (res.ok) {
+      const settings = this.getSettings();
+      if (settings.activeBranchId === branchId && remaining[0]) {
+        this.setActiveBranch(remaining[0].branchId);
+      }
+      auditService.log({
+        module: 'Store Profile',
+        action: 'DELETE',
+        entityId: branchId,
+        summary: `Removed branch: ${target.shortName || target.name}`
+      });
+    }
+    return { ok: res.ok };
   },
 
   togglePublicOpenStatus(branchId) {

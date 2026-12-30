@@ -1,31 +1,110 @@
+import { useState } from 'react';
 import { ENTITIES } from '../../core/config/constants';
-import { ADMIN_ROUTES } from '../../core/config/routes';
 import { useServiceData } from '../../hooks/useStoreSubscription';
-import { inventoryService, licenceService, medicineService } from '../../services';
-import PhaseShellCard from '../../shared/ui/PhaseShellCard';
+import {
+  auditService,
+  authService,
+  inventoryService,
+  licenceService,
+  medicineService,
+  pharmacistService,
+  storeService
+} from '../../services';
+import { PageTransition } from '../../shared/animations';
+import DashboardHeaderBar from './components/DashboardHeaderBar';
+import DashboardKpiGrid from './components/DashboardKpiGrid';
+import InventoryComboChartCard from './components/InventoryComboChartCard';
+import ActionRadarCard from './components/ActionRadarCard';
+import RecentStockChangesTable from './components/RecentStockChangesTable';
+import QuickShortcutsCard from './components/QuickShortcutsCard';
+import LastUpdateChecklistCard from './components/LastUpdateChecklistCard';
 
 export default function AdminDashboardPage() {
-  const meds = useServiceData([ENTITIES.MEDICINES], () => medicineService.listAdminMedicines());
-  const stock = useServiceData([ENTITIES.BATCHES], () => inventoryService.getSummaryCounts());
-  const licences = useServiceData([ENTITIES.LICENCES], () => licenceService.getSummary());
+  const [timeframe, setTimeframe] = useState('today');
+
+  const data = useServiceData(
+    [
+      ENTITIES.AUTH_SESSION,
+      ENTITIES.BRANCHES,
+      ENTITIES.SETTINGS,
+      ENTITIES.MEDICINES,
+      ENTITIES.BATCHES,
+      ENTITIES.LICENCES,
+      ENTITIES.PHARMACISTS,
+      ENTITIES.AUDIT_LOGS,
+      ENTITIES.INQUIRIES
+    ],
+    () => ({
+      session: authService.getSession(),
+      branch: storeService.getActiveBranch(),
+      settings: storeService.getSettings(),
+      medicines: medicineService.listAdminMedicines(),
+      batches: inventoryService.listBatches(),
+      stockSummary: inventoryService.getSummaryCounts(),
+      licences: licenceService.list(),
+      licenceSummary: licenceService.getSummary(),
+      pharmacists: pharmacistService.list(),
+      auditLogs: auditService.list(30),
+      inquiries: storeService.listInquiries()
+    })
+  );
 
   return (
-    <PhaseShellCard
-      container={false}
-      eyebrow="Medora Admin Console | Dashboard"
-      title="Good afternoon, Dr. Verma"
-      description="Live KPI counters connected to medicines, FEFO batch inventory, and compliance services."
-      metrics={[
-        { label: 'Active Seed SKUs', value: meds.length },
-        { label: 'Low Stock Alerts', value: stock.lowStock },
-        { label: 'Expiring <= 30 Days', value: stock.expiring30 },
-        { label: 'Valid Licences', value: `${licences.validCount}/${licences.total}` }
-      ]}
-      actions={[
-        { label: 'Manage Medicines', to: ADMIN_ROUTES.MEDICINES, variant: 'accent' },
-        { label: 'Open Inventory', to: ADMIN_ROUTES.INVENTORY, variant: 'primary' },
-        { label: 'QR Code Studio', to: ADMIN_ROUTES.QR_CODE, variant: 'secondary' }
-      ]}
-    />
+    <PageTransition>
+      <div className="w-full max-w-[1600px] mx-auto flex flex-col gap-6">
+        {/* 1. Store Identity + Weekly Compliance Banner + Greeting Row */}
+        <DashboardHeaderBar
+          branch={data.branch}
+          settings={data.settings}
+          user={data.session?.user}
+          timeframe={timeframe}
+          onTimeframeChange={setTimeframe}
+        />
+
+        {/* 2. 4 KPI Summary Cards (AnimatedCounter) */}
+        <DashboardKpiGrid
+          skuCount={data.medicines.length}
+          batchCount={data.batches.length}
+          stockSummary={data.stockSummary}
+          licenceSummary={data.licenceSummary}
+          licences={data.licences}
+          timeframe={timeframe}
+        />
+
+        {/* 3. Middle Split: Recharts 14-Day Combo Chart (8 cols) + Action Radar FEFO Alerts (4 cols) */}
+        <section className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+          <div className="xl:col-span-8 min-w-0 flex flex-col">
+            <InventoryComboChartCard
+              timeframe={timeframe}
+              liveAuditCount={data.auditLogs.length}
+              liveInquiryCount={data.inquiries.length}
+            />
+          </div>
+          <div className="xl:col-span-4 min-w-0 flex flex-col">
+            <ActionRadarCard
+              batches={data.batches}
+              branch={data.branch}
+              licences={data.licences}
+            />
+          </div>
+        </section>
+
+        {/* 4. Bottom Split: Recent Stock Changes Table (7 cols) + Quick Shortcuts Grid (5 cols) */}
+        <section className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+          <div className="xl:col-span-7 min-w-0 flex flex-col">
+            <RecentStockChangesTable batches={data.batches} />
+          </div>
+          <div className="xl:col-span-5 min-w-0 flex flex-col">
+            <QuickShortcutsCard
+              branch={data.branch}
+              activePharmacistCount={data.pharmacists.length}
+            />
+          </div>
+        </section>
+
+        {/* 5. Full-Width Last-Update Tracking Checklist */}
+        <LastUpdateChecklistCard auditLogs={data.auditLogs} />
+      </div>
+    </PageTransition>
   );
 }
