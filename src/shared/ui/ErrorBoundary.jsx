@@ -33,48 +33,16 @@ export default class ErrorBoundary extends Component {
     }
 
     return (
-      <div
-        className="medora-container"
-        style={{
-          minHeight: '70vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          paddingBlock: 64
-        }}
-      >
-        <div
-          className="medora-card"
-          style={{
-            maxWidth: 520,
-            width: '100%',
-            padding: 32,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 16
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <span
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: 8,
-                background: 'var(--color-terracotta-tint)',
-                color: 'var(--color-accent-terracotta-strong)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}
-            >
+      <div className="max-w-medora mx-auto px-4 md:px-6 lg:px-page-x min-h-[70vh] flex items-center justify-center py-16">
+        <div className="bg-card-surface border border-border-architectural rounded-lg max-w-[520px] w-full p-8 flex flex-col gap-4">
+          <div className="flex items-center gap-3">
+            <span className="w-10 h-10 rounded bg-terracotta-tint text-accent-terracotta-strong inline-flex items-center justify-center shrink-0">
               <AlertTriangle size={20} />
             </span>
-            <h1 className="headline-md">Something went wrong</h1>
+            <h1 className="font-display text-headline-md text-ink-charcoal">Something went wrong</h1>
           </div>
-          <p className="body-md" style={{ color: 'var(--color-muted-slate)' }}>
-            {this.state.message}
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 8 }}>
+          <p className="font-body text-body-md text-muted-slate">{this.state.message}</p>
+          <div className="flex flex-wrap gap-3 mt-2">
             <Button variant="accent" onClick={this.handleResetDemo}>
               <RotateCcw size={16} />
               <span>Reset Demo State</span>

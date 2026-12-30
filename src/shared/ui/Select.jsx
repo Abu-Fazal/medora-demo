@@ -1,5 +1,3 @@
-import './ui.css';
-
 export default function Select({
   id,
   label,
@@ -10,12 +8,19 @@ export default function Select({
   children,
   ...props
 }) {
-  const classes = ['ui-select', error ? 'ui-input-error' : '', className].filter(Boolean).join(' ');
+  const classes = [
+    'w-full min-h-[40px] py-2 px-3 rounded border bg-card-surface text-ink-charcoal font-sans text-[14px]',
+    'transition-colors duration-state-change focus:outline-none focus:border-primary focus:shadow-focus',
+    error ? 'border-accent-terracotta' : 'border-border-architectural',
+    className
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <div className="ui-field">
+    <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={id} className="ui-label">
+        <label htmlFor={id} className="font-label text-label-md text-ink-charcoal">
           {label}
         </label>
       )}
@@ -35,11 +40,11 @@ export default function Select({
           : children}
       </select>
       {error ? (
-        <span className="ui-field-error" role="alert">
+        <span className="text-label-sm text-accent-terracotta-strong font-medium" role="alert">
           {error}
         </span>
       ) : helper ? (
-        <span className="ui-field-helper">{helper}</span>
+        <span className="text-label-sm text-muted-slate">{helper}</span>
       ) : null}
     </div>
   );

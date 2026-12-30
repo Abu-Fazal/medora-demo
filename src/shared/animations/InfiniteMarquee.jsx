@@ -21,18 +21,13 @@ export default function InfiniteMarquee({ children, speed = 28, className = '' }
 
   return (
     <div
-      className={`overflow-hidden ${className}`}
-      style={{ display: 'flex' }}
+      className={`overflow-hidden flex ${className}`}
       onMouseEnter={() => tweenRef.current?.pause()}
       onMouseLeave={() => tweenRef.current?.resume()}
     >
-      <div
-        ref={trackRef}
-        className="will-change-transform"
-        style={{ display: 'flex', flexShrink: 0, alignItems: 'center' }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>{children}</div>
-        <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }} aria-hidden="true">
+      <div ref={trackRef} className="flex shrink-0 items-center will-change-transform">
+        <div className="flex items-center shrink-0">{children}</div>
+        <div className="flex items-center shrink-0" aria-hidden="true">
           {children}
         </div>
       </div>

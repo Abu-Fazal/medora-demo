@@ -292,7 +292,7 @@ export const medicineService = {
       schedule: payload.schedule || 'OTC',
       storageType: payload.storageType || 'ROOM',
       storageInstructions: payload.storageInstructions || 'Store below 25C in a dry place.',
-      imageUrl: payload.imageUrl || '/images/med_augmentin.jpg',
+      imageUrl: payload.imageUrl || '/images/med-augmentin.png',
       featured: Boolean(payload.featured),
       isAvailable: payload.isAvailable !== false,
       publicVisible: payload.publicVisible !== false,

@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
 import { MOTION_DRAWER_SPRING } from '../animations/easings';
 import Button from './Button';
-import './ui.css';
 
 export default function Drawer({
   open = false,
@@ -27,7 +26,7 @@ export default function Drawer({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="ui-drawer-overlay"
+          className="fixed inset-0 z-[80] bg-forest-pine/45 flex justify-end"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -40,7 +39,7 @@ export default function Drawer({
             role="dialog"
             aria-modal="true"
             aria-label={title || 'Panel'}
-            className="ui-drawer"
+            className="w-full h-screen bg-card-surface border-l border-border-architectural shadow-popover flex flex-col"
             style={{ maxWidth: width }}
             data-lenis-prevent
             initial={{ x: '100%' }}
@@ -48,23 +47,25 @@ export default function Drawer({
             exit={{ x: '100%' }}
             transition={MOTION_DRAWER_SPRING}
           >
-            <div className="ui-drawer-header">
+            <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-border-architectural bg-page-canvas">
               <div>
                 {subtitle && (
-                  <span className="label-sm" style={{ color: 'var(--color-primary)', display: 'block' }}>
-                    {subtitle}
-                  </span>
+                  <span className="block font-label text-label-sm text-primary">{subtitle}</span>
                 )}
-                {title && <h2 className="headline-sm">{title}</h2>}
+                {title && <h2 className="font-display text-headline-sm text-ink-charcoal">{title}</h2>}
               </div>
               <Button variant="ghost" iconOnly aria-label="Close drawer" onClick={onClose}>
                 <X size={18} />
               </Button>
             </div>
-            <div className="ui-drawer-body" data-lenis-prevent>
+            <div className="p-6 overflow-y-auto flex-1" data-lenis-prevent>
               {children}
             </div>
-            {footer && <div className="ui-drawer-footer">{footer}</div>}
+            {footer && (
+              <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-border-architectural bg-page-canvas">
+                {footer}
+              </div>
+            )}
           </motion.aside>
         </motion.div>
       )}

@@ -26,10 +26,10 @@
     "description": "Licensed retail and cold-chain pharmacy in Greater Kailash Part II, New Delhi. Every strip, vial, and biologic is batch-tracked from authorized distributors and dispensed under a registered pharmacist.",
     "logoUrl": "/favicon.svg",
     "photos": [
-      { "slot": 1, "label": "Storefront Exterior", "url": "/images/storefront.jpg" },
-      { "slot": 2, "label": "Main Pharmacy Counter", "url": "/images/counter.jpg" },
-      { "slot": 3, "label": "Pharmacist Consultation Desk", "url": "/images/consult.jpg" },
-      { "slot": 4, "label": "Medicine Storage Racks", "url": "/images/racks.jpg" }
+      { "slot": 1, "label": "Storefront Exterior", "url": "/images/storefront-exterior.png" },
+      { "slot": 2, "label": "Main Pharmacy Counter", "url": "/images/home-counter.png" },
+      { "slot": 3, "label": "Pharmacist Consultation Desk", "url": "/images/consultation-desk.png" },
+      { "slot": 4, "label": "Medicine Storage Racks", "url": "/images/medicine-racks.png" }
     ],
     "mapUrl": "https://maps.google.com/?q=28.5342,77.2428",
     "coords": { "lat": 28.5342, "lng": 77.2428, "display": "28.5342 N, 77.2428 E" },
@@ -81,8 +81,8 @@
     "description": "Dedicated South Extension I pharmacy serving AIIMS outpatients with verified specialty oncology, cardiac, and insulin biologics.",
     "logoUrl": "/favicon.svg",
     "photos": [
-      { "slot": 1, "label": "Storefront Exterior", "url": "/images/storefront.jpg" },
-      { "slot": 2, "label": "Main Pharmacy Counter", "url": "/images/counter.jpg" }
+      { "slot": 1, "label": "Storefront Exterior", "url": "/images/storefront-exterior.png" },
+      { "slot": 2, "label": "Main Pharmacy Counter", "url": "/images/home-counter.png" }
     ],
     "mapUrl": "https://maps.google.com/?q=28.5672,77.2100",
     "coords": { "lat": 28.5672, "lng": 77.21, "display": "28.5672 N, 77.2100 E" },
@@ -133,7 +133,7 @@
     "description": "Saket pharmacy counter focused on surgical supplies, discharge prescriptions, and 24-hour cold-chain biologics.",
     "logoUrl": "/favicon.svg",
     "photos": [
-      { "slot": 1, "label": "Storefront Exterior", "url": "/images/storefront.jpg" }
+      { "slot": 1, "label": "Storefront Exterior", "url": "/images/storefront-exterior.png" }
     ],
     "mapUrl": "https://maps.google.com/?q=28.5273,77.2119",
     "coords": { "lat": 28.5273, "lng": 77.2119, "display": "28.5273 N, 77.2119 E" },

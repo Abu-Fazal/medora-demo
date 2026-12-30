@@ -1,21 +1,15 @@
 import { Suspense, useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import {
-  FileUp,
-  Lock,
-  MapPin,
-  Menu,
-  Phone,
-  Search,
-  X
-} from 'lucide-react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { FileUp, Lock, MapPin, Menu, Phone, Search, X } from 'lucide-react';
 import { ENTITIES } from '../../core/config/constants';
 import { ADMIN_ROUTES, PUBLIC_NAV_LINKS, PUBLIC_ROUTES } from '../../core/config/routes';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { cmsService, storeService } from '../../services';
 import { CustomCursor, SmoothScrollProvider } from '../animations';
 import { Button, PageSkeleton } from '../ui';
-import './layouts.css';
+
+const CONTAINER_CLS =
+  'w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16';
 
 function MedoraLogoMark({ inverted = false }) {
   return (
@@ -41,6 +35,7 @@ function MedoraLogoMark({ inverted = false }) {
 export default function PublicLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const branch = useServiceData([ENTITIES.BRANCHES, ENTITIES.SETTINGS], () =>
     storeService.getActiveBranch()
@@ -50,119 +45,148 @@ export default function PublicLayout() {
   const isOpen = branch?.isOpenPublic !== false;
   const announcement = cms?.announcement;
   const activeLang = cms?.activeLanguage || 'en';
+  const rawPhone = branch?.phone || '+91 11 4082 9100';
+  const telHref = `tel:${rawPhone.replace(/\s+/g, '')}`;
+
+  const handleSearchAction = () => {
+    const heroSearch = document.getElementById('hero-search-input');
+    if (location.pathname === PUBLIC_ROUTES.HOME && heroSearch) {
+      if (window.__lenis) {
+        window.__lenis.scrollTo(0, { immediate: false });
+      }
+      heroSearch.focus();
+      return;
+    }
+    navigate(PUBLIC_ROUTES.MEDICINES);
+  };
+
+  const handleRxAction = () => {
+    const rxBanner = document.getElementById('rx-banner');
+    if (location.pathname === PUBLIC_ROUTES.HOME && rxBanner) {
+      if (window.__lenis) {
+        window.__lenis.scrollTo(rxBanner, { offset: -84 });
+      } else {
+        rxBanner.scrollIntoView({ behavior: 'smooth' });
+      }
+      return;
+    }
+    navigate(`${PUBLIC_ROUTES.CONTACT}#inquiry-form`);
+  };
 
   return (
     <SmoothScrollProvider enabled>
       <CustomCursor />
-      <div className="pub-shell">
+      <div className="min-h-screen flex flex-col bg-page-canvas text-ink-charcoal overflow-x-clip">
         {/* Optional Admin-Controlled Announcement Bar */}
         {announcement?.enabled && (
-          <div className="pub-announcement-bar no-print">
+          <div className="bg-amber-tint text-on-amber-tint border-b border-amber-turmeric/35 px-4 py-2 text-center font-label text-label-md no-print">
             <span>{activeLang === 'hi' ? announcement.textHi : announcement.textEn} </span>
             {announcement.linkTo && (
-              <Link
-                to={announcement.linkTo}
-                style={{ textDecoration: 'underline', fontWeight: 600, marginLeft: 6 }}
-              >
+              <Link to={announcement.linkTo} className="underline font-semibold ml-1.5">
                 {announcement.linkLabel || 'View details'}
               </Link>
             )}
           </div>
         )}
 
-        {/* 1. Top Authority Utility Strip (#0B2E26) */}
-        <div className="pub-utility-strip medora-public-header no-print">
-          <div className="medora-container pub-utility-inner">
-            <div className="pub-utility-group">
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+        {/* 1. Top Authority Utility Strip (#0B2E26 Deep Forest Pine) */}
+        <div className="bg-forest-pine text-on-forest-pine border-b border-primary/30 min-h-[36px] flex items-center medora-public-header no-print">
+          <div className={`${CONTAINER_CLS} py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5`}>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              <div className="inline-flex items-center gap-2">
                 <span
                   aria-hidden="true"
-                  style={{
-                    width: 8,
-                    height: 8,
-                    borderRadius: 999,
-                    backgroundColor: isOpen ? 'var(--color-primary-tint)' : 'var(--color-amber-turmeric)'
-                  }}
+                  className={`w-2 h-2 rounded-full inline-block shrink-0 ${
+                    isOpen ? 'bg-primary-tint' : 'bg-amber-turmeric'
+                  }`}
                 />
-                <span className="label-sm tabular-nums">
-                  {isOpen ? 'Open Now, 8:00 AM to 11:00 PM' : 'Counter Currently Paused'}
+                <span className="font-label text-[11px] sm:text-label-sm tabular-nums">
+                  {isOpen ? 'Open Now · 8:00 AM - 11:00 PM' : 'Counter Currently Paused'}
                 </span>
               </div>
-              <span
-                className="label-sm tabular-nums"
-                style={{ color: 'var(--color-primary-tint)' }}
-              >
+              <span className="hidden md:inline font-label text-label-sm text-primary-tint tabular-nums">
                 DL-20/21B: {branch?.licenceNo || 'DL-ND/20/2026/048192'}
               </span>
             </div>
 
-            <div className="pub-utility-group">
+            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-1">
               <a
-                href={`tel:${(branch?.phone || '+911140829100').replace(/\s+/g, '')}`}
-                className="pub-utility-link tabular-nums"
+                href={telHref}
+                className="inline-flex items-center gap-1.5 font-label text-[11px] sm:text-label-sm text-on-forest-pine hover:text-primary-tint tabular-nums transition-colors duration-state-change"
                 data-cursor="CALL"
               >
-                <Phone size={13} aria-hidden="true" />
-                <span>Emergency Desk: {branch?.phone || '+91 11 4082 9100'}</span>
+                <Phone size={13} aria-hidden="true" className="shrink-0" />
+                <span>Emergency Desk: {rawPhone}</span>
               </a>
-              <Link to={PUBLIC_ROUTES.LOCATION} className="pub-utility-link pub-utility-link-tint">
-                <MapPin size={13} aria-hidden="true" />
+              <Link
+                to={PUBLIC_ROUTES.LOCATION}
+                className="hidden sm:inline-flex items-center gap-1.5 font-label text-label-sm text-primary-tint hover:underline transition-colors duration-state-change"
+              >
+                <MapPin size={13} aria-hidden="true" className="shrink-0" />
                 <span>Store Locator</span>
               </Link>
-              <Link to={ADMIN_ROUTES.LOGIN} className="pub-utility-link pub-utility-link-tint">
-                <Lock size={12} aria-hidden="true" />
+              <Link
+                to={ADMIN_ROUTES.LOGIN}
+                className="inline-flex items-center gap-1.5 font-label text-[11px] sm:text-label-sm text-primary-tint hover:underline transition-colors duration-state-change"
+              >
+                <Lock size={12} aria-hidden="true" className="shrink-0" />
                 <span>Admin Console</span>
               </Link>
             </div>
           </div>
         </div>
 
-        {/* 2. Sticky Main Navbar (#FAF9F6) */}
-        <header className="pub-navbar medora-public-header no-print">
-          <div className="medora-container pub-navbar-inner">
-            <Link to={PUBLIC_ROUTES.HOME} className="pub-brand">
+        {/* 2. Sticky Main Navbar (#FAF9F6 Warm Porcelain) */}
+        <header className="sticky top-0 z-40 bg-page-canvas border-b border-border-architectural medora-public-header no-print">
+          <div className={`${CONTAINER_CLS} h-[68px] sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4 lg:gap-6`}>
+            <Link to={PUBLIC_ROUTES.HOME} className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
               <MedoraLogoMark />
-              <span className="pub-brand-text">
-                <span className="pub-brand-name">Medora</span>
-                <span className="pub-brand-sub">Apothecary &amp; Pharmacy</span>
+              <span className="flex flex-col min-w-0">
+                <span className="font-display text-[19px] sm:text-[22px] font-bold leading-none tracking-[-0.025em] text-ink-charcoal">
+                  Medora
+                </span>
+                <span className="font-label text-[10px] sm:text-[11px] font-medium leading-none text-muted-slate mt-1">
+                  Apothecary &amp; Pharmacy
+                </span>
               </span>
             </Link>
 
-            <nav aria-label="Primary Navigation" className="pub-nav-links">
+            <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-6 xl:gap-8">
               {PUBLIC_NAV_LINKS.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   end={item.to === PUBLIC_ROUTES.HOME}
-                  className={({ isActive }) => `pub-nav-link${isActive ? ' active' : ''}`}
+                  className={({ isActive }) =>
+                    `font-label text-label-lg py-1.5 border-b-2 transition-colors duration-state-change whitespace-nowrap ${
+                      isActive
+                        ? 'text-primary border-primary'
+                        : 'text-ink-charcoal border-transparent hover:text-primary'
+                    }`
+                  }
                 >
                   {item.label}
                 </NavLink>
               ))}
             </nav>
 
-            <div className="pub-nav-actions">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <Button
                 variant="secondary"
                 iconOnly
                 aria-label="Search medicines catalog"
-                onClick={() => navigate(PUBLIC_ROUTES.MEDICINES)}
+                onClick={handleSearchAction}
               >
                 <Search size={18} />
               </Button>
-              <Button
-                as={Link}
-                to={`${PUBLIC_ROUTES.CONTACT}#inquiry-form`}
-                variant="accent"
-                size="md"
-              >
+              <Button variant="accent" size="md" onClick={handleRxAction} className="px-3 sm:px-4">
                 <FileUp size={16} aria-hidden="true" />
-                <span className="pub-cta-text">Upload Rx / Inquire</span>
+                <span className="hidden sm:inline">Upload Rx / Inquire</span>
               </Button>
               <Button
                 variant="secondary"
                 iconOnly
-                className="pub-mobile-menu-btn"
+                className="lg:hidden"
                 aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
                 onClick={() => setMobileMenuOpen((v) => !v)}
               >
@@ -172,22 +196,39 @@ export default function PublicLayout() {
           </div>
 
           {mobileMenuOpen && (
-            <nav aria-label="Mobile Navigation" className="pub-mobile-nav">
+            <nav
+              aria-label="Mobile Navigation"
+              className="lg:hidden border-t border-border-architectural bg-card-surface p-4 flex flex-col gap-1.5"
+            >
               {PUBLIC_NAV_LINKS.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   end={item.to === PUBLIC_ROUTES.HOME}
-                  className={({ isActive }) => (isActive ? 'active' : '')}
+                  className={({ isActive }) =>
+                    `px-3 py-2.5 rounded font-label text-label-lg transition-colors ${
+                      isActive
+                        ? 'bg-primary-tint text-on-primary-tint'
+                        : 'text-ink-charcoal hover:bg-stone-surface'
+                    }`
+                  }
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.label}
                 </NavLink>
               ))}
-              <Link to={PUBLIC_ROUTES.LOCATION} onClick={() => setMobileMenuOpen(false)}>
+              <Link
+                to={PUBLIC_ROUTES.LOCATION}
+                className="px-3 py-2.5 rounded font-label text-label-lg text-ink-charcoal hover:bg-stone-surface"
+                onClick={() => setMobileMenuOpen(false)}
+              >
                 Store Location
               </Link>
-              <Link to={ADMIN_ROUTES.LOGIN} onClick={() => setMobileMenuOpen(false)}>
+              <Link
+                to={ADMIN_ROUTES.LOGIN}
+                className="px-3 py-2.5 rounded font-label text-label-lg text-primary hover:bg-primary-tint"
+                onClick={() => setMobileMenuOpen(false)}
+              >
                 Admin Console
               </Link>
             </nav>
@@ -195,103 +236,127 @@ export default function PublicLayout() {
         </header>
 
         {/* 3. Main Page Content */}
-        <main className="pub-main">
+        <main className="flex-1">
           <Suspense fallback={<PageSkeleton />}>
             <Outlet />
           </Suspense>
         </main>
 
-        {/* 4. Rich Editorial Footer (#0B2E26) */}
-        <footer className="pub-footer medora-public-footer no-print">
-          <div className="medora-container">
-            <div className="pub-footer-grid">
-              <div className="pub-footer-col">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        {/* 4. Rich Editorial Footer (#0B2E26 Deep Forest Pine) */}
+        <footer className="bg-forest-pine text-on-forest-pine border-t border-primary/30 medora-public-footer no-print">
+          <div className={CONTAINER_CLS}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-12 lg:py-16 border-b border-primary/30">
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-2.5">
                   <MedoraLogoMark inverted />
-                  <span
-                    className="headline-md"
-                    style={{ color: 'var(--color-on-forest-pine)' }}
-                  >
-                    Medora
-                  </span>
+                  <span className="font-display text-headline-md text-on-forest-pine">Medora</span>
                 </div>
-                <p className="body-sm" style={{ color: 'var(--color-primary-tint)' }}>
+                <p className="font-body text-body-sm text-primary-tint">
                   {branch?.name || 'Medora Apothecary & Retail Pharmacy'}. Batch-verified
-                  prescription dispensing and 2C to 8C cold-chain care in New Delhi since{' '}
+                  prescription dispensing and 2°C to 8°C cold-chain care in New Delhi since{' '}
                   {branch?.establishedYear || 2011}.
                 </p>
-                <div
-                  className="label-sm tabular-nums"
-                  style={{
-                    color: 'var(--color-primary-tint)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 4
-                  }}
-                >
+                <div className="flex flex-col gap-1 font-label text-label-sm text-primary-tint tabular-nums break-words">
                   <span>Form 20: {branch?.licenceNo || 'DL-ND/20/2026/048192'}</span>
                   <span>Form 21: {branch?.licenceForm21 || 'DL-ND/21/2026/048193'}</span>
                 </div>
               </div>
 
-              <div className="pub-footer-col">
-                <h3 className="pub-footer-heading">Pharmacy</h3>
-                <Link to={PUBLIC_ROUTES.HOME} className="pub-footer-link">
+              <div className="flex flex-col gap-2.5">
+                <h3 className="font-display text-[16px] font-semibold text-on-forest-pine mb-1">
+                  Pharmacy
+                </h3>
+                <Link
+                  to={PUBLIC_ROUTES.HOME}
+                  className="font-body text-body-sm text-primary-tint hover:text-on-forest-pine hover:underline transition-colors"
+                >
                   Home
                 </Link>
-                <Link to={PUBLIC_ROUTES.ABOUT} className="pub-footer-link">
+                <Link
+                  to={PUBLIC_ROUTES.ABOUT}
+                  className="font-body text-body-sm text-primary-tint hover:text-on-forest-pine hover:underline transition-colors"
+                >
                   About Us
                 </Link>
-                <Link to={PUBLIC_ROUTES.MEDICINES} className="pub-footer-link">
+                <Link
+                  to={PUBLIC_ROUTES.MEDICINES}
+                  className="font-body text-body-sm text-primary-tint hover:text-on-forest-pine hover:underline transition-colors"
+                >
                   Medicine Listing
                 </Link>
-                <Link to="/medicines/med_augmentin_625" className="pub-footer-link">
+                <Link
+                  to="/medicines/med_augmentin_625"
+                  className="font-body text-body-sm text-primary-tint hover:text-on-forest-pine hover:underline transition-colors"
+                >
                   Medicine Details
                 </Link>
               </div>
 
-              <div className="pub-footer-col">
-                <h3 className="pub-footer-heading">Clinical &amp; Trust</h3>
-                <Link to={PUBLIC_ROUTES.LICENCES} className="pub-footer-link">
+              <div className="flex flex-col gap-2.5">
+                <h3 className="font-display text-[16px] font-semibold text-on-forest-pine mb-1">
+                  Clinical &amp; Trust
+                </h3>
+                <Link
+                  to={PUBLIC_ROUTES.LICENCES}
+                  className="font-body text-body-sm text-primary-tint hover:text-on-forest-pine hover:underline transition-colors"
+                >
                   Licence Details
                 </Link>
-                <Link to={PUBLIC_ROUTES.PHARMACIST} className="pub-footer-link">
+                <Link
+                  to={PUBLIC_ROUTES.PHARMACIST}
+                  className="font-body text-body-sm text-primary-tint hover:text-on-forest-pine hover:underline transition-colors"
+                >
                   Pharmacist Details
                 </Link>
-                <Link to={PUBLIC_ROUTES.CONTACT} className="pub-footer-link">
+                <Link
+                  to={PUBLIC_ROUTES.CONTACT}
+                  className="font-body text-body-sm text-primary-tint hover:text-on-forest-pine hover:underline transition-colors"
+                >
                   Contact Us
                 </Link>
-                <Link to={PUBLIC_ROUTES.LOCATION} className="pub-footer-link">
+                <Link
+                  to={PUBLIC_ROUTES.LOCATION}
+                  className="font-body text-body-sm text-primary-tint hover:text-on-forest-pine hover:underline transition-colors"
+                >
                   Store Location
                 </Link>
               </div>
 
-              <div className="pub-footer-col">
-                <h3 className="pub-footer-heading">Store &amp; Legal</h3>
-                <p className="body-sm" style={{ color: 'var(--color-primary-tint)' }}>
+              <div className="flex flex-col gap-2.5">
+                <h3 className="font-display text-[16px] font-semibold text-on-forest-pine mb-1">
+                  Store &amp; Legal
+                </h3>
+                <p className="font-body text-body-sm text-primary-tint">
                   {branch?.address || 'M-14, Ground Floor, Greater Kailash Part II'},{' '}
                   {branch?.cityStatePin || 'New Delhi, Delhi 110048'}
                 </p>
-                <p className="label-sm tabular-nums" style={{ color: 'var(--color-on-forest-pine)' }}>
-                  Daily: 8:00 AM to 11:00 PM
+                <p className="font-label text-label-sm text-on-forest-pine tabular-nums">
+                  Daily: 8:00 AM - 11:00 PM
                 </p>
-                <Link to={PUBLIC_ROUTES.PRIVACY_POLICY} className="pub-footer-link">
+                <Link
+                  to={PUBLIC_ROUTES.PRIVACY_POLICY}
+                  className="font-body text-body-sm text-primary-tint hover:text-on-forest-pine hover:underline transition-colors mt-1"
+                >
                   Privacy Policy
                 </Link>
-                <Link to={PUBLIC_ROUTES.TERMS} className="pub-footer-link">
+                <Link
+                  to={PUBLIC_ROUTES.TERMS}
+                  className="font-body text-body-sm text-primary-tint hover:text-on-forest-pine hover:underline transition-colors"
+                >
                   Terms &amp; Conditions
                 </Link>
-                <Link to={ADMIN_ROUTES.LOGIN} className="pub-footer-link">
+                <Link
+                  to={ADMIN_ROUTES.LOGIN}
+                  className="font-body text-body-sm text-primary-tint hover:text-on-forest-pine hover:underline transition-colors"
+                >
                   Staff Admin Login
                 </Link>
               </div>
             </div>
 
-            <div className="pub-footer-bottom">
+            <div className="py-6 flex flex-wrap items-center justify-between gap-4 font-label text-label-sm text-primary-tint">
               <span>© 2026 Medora Apothecary &amp; Retail Pharmacy. All rights reserved.</span>
-              <span className="tabular-nums">
-                Emergency Desk: {branch?.phone || '+91 11 4082 9100'}
-              </span>
+              <span className="tabular-nums">Emergency Desk: {rawPhone}</span>
             </div>
           </div>
         </footer>

@@ -120,7 +120,7 @@
     {
       "bannerId": "ban_main_hero",
       "title": "Main Counter Hero",
-      "imageUrl": "/images/storefront.jpg",
+      "imageUrl": "/images/home-counter.png",
       "status": "ACTIVE",
       "startDate": "2026-12-01",
       "endDate": "2027-01-31"
@@ -128,7 +128,7 @@
     {
       "bannerId": "ban_winter_care",
       "title": "Winter Cold-Chain Care",
-      "imageUrl": "/images/counter.jpg",
+      "imageUrl": "/images/home-counter.png",
       "status": "SCHEDULED",
       "startDate": "2027-01-01",
       "endDate": "2027-02-28"

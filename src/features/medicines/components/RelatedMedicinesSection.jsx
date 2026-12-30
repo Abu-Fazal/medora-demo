@@ -1,0 +1,90 @@
+import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
+import { PUBLIC_ROUTES } from '../../../core/config/routes';
+import { formatINR } from '../../../core/utils/formatters';
+import { ScrollReveal } from '../../../shared/animations';
+
+export default function RelatedMedicinesSection({ items = [] }) {
+  if (!items.length) return null;
+
+  return (
+    <section className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 pb-12 lg:pb-16 2xl:pb-20">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <h2 className="font-display text-[22px] sm:text-headline-md text-ink-charcoal">
+          Frequently Dispensed Alongside
+        </h2>
+        <Link
+          to={PUBLIC_ROUTES.MEDICINES}
+          className="inline-flex items-center gap-1.5 font-label text-label-md font-semibold text-primary hover:underline"
+        >
+          <span>Browse All Medicines</span>
+          <ArrowRight size={15} aria-hidden="true" />
+        </Link>
+      </div>
+
+      <ScrollReveal
+        selector=".related-card"
+        stagger={0.07}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch"
+      >
+        {items.map((med) => {
+          const displayPrice = med.consumerSellingPrice || med.mrp;
+          return (
+            <motion.article
+              key={med.medicineId}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.99 }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
+              className="related-card h-full flex flex-col justify-between bg-card-surface border border-border-architectural hover:border-border-strong rounded-lg p-4 gap-3 transition-colors duration-state-change min-w-0"
+            >
+              <div>
+                <Link
+                  to={`/medicines/${med.medicineId}`}
+                  data-cursor="VIEW"
+                  className="block bg-stone-surface rounded-md overflow-hidden aspect-[4/3] mb-3 border border-border-architectural/60"
+                >
+                  <img
+                    src={med.imageUrl || '/images/med-augmentin.png'}
+                    alt={`${med.name} pack`}
+                    loading="lazy"
+                    onError={(e) => {
+                      if (e.currentTarget.getAttribute('src') !== '/images/med-augmentin.png') {
+                        e.currentTarget.src = '/images/med-augmentin.png';
+                      }
+                    }}
+                    className="w-full h-full object-cover transition-transform duration-300 ease-out hover:scale-105"
+                  />
+                </Link>
+                <Link
+                  to={`/medicines/${med.medicineId}`}
+                  className="hover:text-primary transition-colors"
+                >
+                  <h3 className="font-display text-headline-sm text-ink-charcoal leading-snug">
+                    {med.name}
+                  </h3>
+                </Link>
+                <p className="font-body text-body-sm text-muted-slate mt-1 leading-relaxed">
+                  {med.genericName}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 pt-3 border-t border-border-architectural">
+                <span className="font-display text-headline-sm text-ink-charcoal tabular-nums">
+                  {formatINR(displayPrice)}
+                </span>
+                <Link
+                  to={`/medicines/${med.medicineId}`}
+                  className="inline-flex items-center gap-1 font-label text-label-sm font-semibold text-primary hover:underline"
+                >
+                  <span>View</span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+              </div>
+            </motion.article>
+          );
+        })}
+      </ScrollReveal>
+    </section>
+  );
+}

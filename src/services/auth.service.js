@@ -9,7 +9,7 @@ const DEFAULT_DEMO_USER = {
   title: 'Chief Pharmacist',
   email: 'verma.rx@medorapharmacy.in',
   role: ROLES.SUPER_ADMIN,
-  photoUrl: '/images/pharmacist_verma.jpg'
+  photoUrl: '/images/pharmacist-verma.png'
 };
 
 export const authService = {
@@ -23,11 +23,35 @@ export const authService = {
     return Boolean(this.getSession()?.authenticated);
   },
 
-  loginDemo(role = ROLES.SUPER_ADMIN) {
+  loginDemo(role = ROLES.SUPER_ADMIN, { rememberShift = true } = {}) {
+    const roleProfile =
+      role === ROLES.PHARMACIST
+        ? {
+            ...DEFAULT_DEMO_USER,
+            userId: 'usr_nair',
+            name: 'Priya Nair, B.Pharm',
+            title: 'Senior Dispensing Pharmacist',
+            email: 'priya.rx@medorapharmacy.in',
+            role: ROLES.PHARMACIST,
+            photoUrl: '/images/pharmacist-nair.png'
+          }
+        : role === ROLES.STAFF_EDITOR
+        ? {
+            ...DEFAULT_DEMO_USER,
+            userId: 'usr_mehta',
+            name: 'Arvind Mehta',
+            title: 'Catalog & Inventory Editor',
+            email: 'arvind.ops@medorapharmacy.in',
+            role: ROLES.STAFF_EDITOR,
+            photoUrl: '/images/pharmacist-mehta.png'
+          }
+        : { ...DEFAULT_DEMO_USER, role };
+
     const session = {
       authenticated: true,
       mode: 'DEMO_BYPASS',
-      user: { ...DEFAULT_DEMO_USER, role },
+      rememberShift: Boolean(rememberShift),
+      user: roleProfile,
       loggedInAt: new Date().toISOString()
     };
     storageAdapter.setItems(ENTITIES.AUTH_SESSION, session, 'LOGIN');
@@ -37,23 +61,43 @@ export const authService = {
       module: 'Auth',
       action: 'LOGIN',
       entityId: session.user.userId,
-      summary: 'Signed in via 1-click Demo Admin access'
+      summary: `Signed in via 1-click Demo Admin access (${role})`
     });
     return { ok: true, session };
   },
 
-  loginWithCredentials({ email, password }) {
+  loginWithCredentials({ email, password, rememberShift = true, role = ROLES.SUPER_ADMIN }) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     const cleanPass = String(password || '').trim();
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail);
+
     if (!cleanEmail || !cleanPass) {
-      return { ok: false, error: 'Please enter both staff email and password, or use Enter Demo Dashboard.' };
+      return {
+        ok: false,
+        error: 'Please enter both staff email and password, or click Enter Demo Dashboard.'
+      };
     }
+    if (!emailValid) {
+      return {
+        ok: false,
+        error: 'Please enter a valid registered staff email address.'
+      };
+    }
+    if (cleanPass.length < 6 || cleanPass.toLowerCase() === 'wrongpass') {
+      return {
+        ok: false,
+        error: 'Invalid credentials. Verify staff password or use 1-click Demo Dashboard.'
+      };
+    }
+
     const session = {
       authenticated: true,
       mode: 'CREDENTIALS',
+      rememberShift: Boolean(rememberShift),
       user: {
         ...DEFAULT_DEMO_USER,
-        email: cleanEmail
+        email: cleanEmail,
+        role
       },
       loggedInAt: new Date().toISOString()
     };

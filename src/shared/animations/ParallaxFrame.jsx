@@ -5,7 +5,15 @@ import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-export default function ParallaxFrame({ src, alt, speed = 12, className = '', style = {} }) {
+export default function ParallaxFrame({
+  src,
+  fallbackSrc = '/images/home-counter.png',
+  alt,
+  speed = 12,
+  className = '',
+  imgClassName = '',
+  loading = 'lazy'
+}) {
   const boxRef = useRef(null);
 
   useGSAP(
@@ -33,13 +41,17 @@ export default function ParallaxFrame({ src, alt, speed = 12, className = '', st
   );
 
   return (
-    <div ref={boxRef} className={`overflow-hidden ${className}`} style={style}>
+    <div ref={boxRef} className={`overflow-hidden ${className}`}>
       <img
-        src={src}
+        src={src || fallbackSrc}
         alt={alt}
-        loading="lazy"
-        className="will-change-transform"
-        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        loading={loading}
+        onError={(e) => {
+          if (fallbackSrc && e.currentTarget.getAttribute('src') !== fallbackSrc) {
+            e.currentTarget.src = fallbackSrc;
+          }
+        }}
+        className={`w-full h-full object-cover will-change-transform ${imgClassName}`}
       />
     </div>
   );

@@ -1,26 +1,112 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
+import { BadgeCheck } from 'lucide-react';
 import { ENTITIES } from '../../core/config/constants';
 import { PUBLIC_ROUTES } from '../../core/config/routes';
 import { useServiceData } from '../../hooks/useStoreSubscription';
-import { pharmacistService } from '../../services';
-import PhaseShellCard from '../../shared/ui/PhaseShellCard';
+import { pharmacistService, storeService } from '../../services';
+import { PageTransition, TextMaskReveal } from '../../shared/animations';
+import ChiefPharmacistCard from './components/ChiefPharmacistCard';
+import DutyPharmacistsGrid from './components/DutyPharmacistsGrid';
+import PharmacistRosterSection from './components/PharmacistRosterSection';
 
 export default function PharmacistPage() {
-  const staff = useServiceData([ENTITIES.PHARMACISTS], () => pharmacistService.listPublic());
-  const onDutyCount = staff.filter((p) => p.onDutyNow).length;
+  const [copiedReg, setCopiedReg] = useState('');
+
+  const allPublicStaff = useServiceData([ENTITIES.PHARMACISTS], () =>
+    pharmacistService.listPublic()
+  );
+  const chief = useServiceData([ENTITIES.PHARMACISTS], () =>
+    pharmacistService.getPrimaryPharmacist()
+  );
+  const rosterMatrix = useServiceData([ENTITIES.PHARMACISTS], () =>
+    pharmacistService.getWeeklyRosterMatrix()
+  );
+  const branch = useServiceData([ENTITIES.BRANCHES, ENTITIES.SETTINGS], () =>
+    storeService.getActiveBranch()
+  );
+
+  const supportingStaff = allPublicStaff.filter(
+    (p) => !chief || p.pharmacistId !== chief.pharmacistId
+  );
+
+  const handleCopyReg = async (regNo) => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(regNo);
+      }
+    } catch {
+      // Safe fallback in restricted browsers
+    }
+    setCopiedReg(regNo);
+    toast.success(`Copied ${regNo}`);
+    setTimeout(() => {
+      setCopiedReg((curr) => (curr === regNo ? '' : curr));
+    }, 2200);
+  };
 
   return (
-    <PhaseShellCard
-      eyebrow="Delhi State Pharmacy Council Registered"
-      title="Meet Our Registered Pharmacists"
-      description="Every prescription at Medora is verified for dosage and drug interactions by a state-registered pharmacist on duty."
-      metrics={[
-        { label: 'Registered Pharmacists', value: staff.length },
-        { label: 'On Duty Right Now', value: onDutyCount }
-      ]}
-      actions={[
-        { label: 'Request Rx Review', to: PUBLIC_ROUTES.CONTACT, variant: 'accent' },
-        { label: 'View Store Location', to: PUBLIC_ROUTES.LOCATION, variant: 'secondary' }
-      ]}
-    />
+    <PageTransition>
+      <div>
+        {/* Breadcrumb Strip */}
+        <div className="bg-stone-surface border-b border-border-architectural">
+          <div className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 py-3.5">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 font-label text-label-sm text-muted-slate"
+            >
+              <Link to={PUBLIC_ROUTES.HOME} className="hover:text-primary transition-colors">
+                Home
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-ink-charcoal font-medium">Pharmacist Details</span>
+            </nav>
+          </div>
+        </div>
+
+        {/* 1. Page Hero */}
+        <section
+          id="pharmacists-hero"
+          className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 pt-8 sm:pt-12 pb-8"
+        >
+          <div className="flex flex-col items-start gap-4 max-w-3xl">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-tint text-on-primary-tint border border-primary/20 font-label text-label-sm">
+              <BadgeCheck size={15} className="text-primary shrink-0" aria-hidden="true" />
+              <span>Delhi State Pharmacy Council Registered</span>
+            </span>
+
+            <TextMaskReveal immediate>
+              <h1 className="font-display text-[30px] sm:text-[40px] md:text-[44px] lg:text-[48px] xl:text-[52px] 2xl:text-[58px] leading-[1.18] font-extrabold tracking-[-0.025em] text-ink-charcoal break-words">
+                Meet Our Registered Pharmacists
+              </h1>
+            </TextMaskReveal>
+
+            <p className="font-body text-[15px] sm:text-body-lg text-muted-slate leading-relaxed max-w-[60ch]">
+              Every prescription at Medora is reviewed, cross-checked for drug interactions, and
+              dispensed directly under the supervision of a state-registered pharmacist on duty.
+            </p>
+          </div>
+        </section>
+
+        {/* 2. Featured Chief Pharmacist Split Card */}
+        <ChiefPharmacistCard
+          pharmacist={chief}
+          branch={branch}
+          onCopyReg={handleCopyReg}
+          copiedReg={copiedReg}
+        />
+
+        {/* 3. Supporting Duty & Cold-Chain Pharmacists Grid */}
+        <DutyPharmacistsGrid
+          staff={supportingStaff}
+          onCopyReg={handleCopyReg}
+          copiedReg={copiedReg}
+        />
+
+        {/* 4. Consultation Scope Policy Banner + Live Weekly Duty Roster */}
+        <PharmacistRosterSection matrix={rosterMatrix} staff={allPublicStaff} />
+      </div>
+    </PageTransition>
   );
 }

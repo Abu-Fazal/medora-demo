@@ -18,9 +18,9 @@ export default function AdminSettingsPage() {
 
   return (
     <PageTransition>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-        <Card style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+      <div className="flex flex-col gap-5">
+        <Card className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <Badge variant="primary" dot>
               Settings, RBAC, Activity Logs &amp; Backup
             </Badge>
@@ -28,12 +28,14 @@ export default function AdminSettingsPage() {
               LocalStorage Used: {formatBytes(stats.usedBytes)}
             </Badge>
           </div>
-          <h1 className="headline-lg">Website &amp; System Settings</h1>
-          <p className="body-md" style={{ color: 'var(--color-muted-slate)', maxWidth: 640 }}>
-            Theme tokens, staff roles, password security, activity logs ({logs.length} recent entries),
-            and full demo data backup/reset controls.
+          <h1 className="font-display text-headline-lg-mobile lg:text-headline-lg text-ink-charcoal">
+            Website &amp; System Settings
+          </h1>
+          <p className="font-body text-body-md text-muted-slate max-w-[640px]">
+            Theme tokens, staff roles, password security, activity logs ({logs.length} recent
+            entries), and full demo data backup/reset controls.
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+          <div className="flex flex-wrap gap-3">
             <Button variant="danger" onClick={handleResetDemo}>
               <RotateCcw size={15} aria-hidden="true" />
               <span>Reset to Seed Data</span>

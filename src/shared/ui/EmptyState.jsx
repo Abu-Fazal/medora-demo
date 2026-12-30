@@ -1,5 +1,4 @@
 import { Inbox } from 'lucide-react';
-import './ui.css';
 
 export default function EmptyState({
   icon = <Inbox size={22} />,
@@ -8,17 +7,18 @@ export default function EmptyState({
   action = null
 }) {
   return (
-    <div className="ui-empty">
-      <div className="ui-empty-icon" aria-hidden="true">
+    <div className="flex flex-col items-center justify-center text-center gap-3 px-6 py-12 bg-card-surface border border-border-architectural rounded-lg">
+      <div
+        className="w-12 h-12 rounded-md bg-stone-surface text-primary inline-flex items-center justify-center"
+        aria-hidden="true"
+      >
         {icon}
       </div>
-      <h3 className="headline-sm">{title}</h3>
+      <h3 className="font-display text-headline-sm text-ink-charcoal">{title}</h3>
       {description && (
-        <p className="body-sm" style={{ color: 'var(--color-muted-slate)', maxWidth: 420 }}>
-          {description}
-        </p>
+        <p className="font-body text-body-sm text-muted-slate max-w-[420px]">{description}</p>
       )}
-      {action && <div style={{ marginTop: 8 }}>{action}</div>}
+      {action && <div className="mt-2">{action}</div>}
     </div>
   );
 }

@@ -1,4 +1,9 @@
-import './ui.css';
+const ACCENT_BORDER_CLASSES = {
+  primary: 'border-l-4 border-l-primary',
+  amber: 'border-l-4 border-l-amber-turmeric',
+  terracotta: 'border-l-4 border-l-accent-terracotta',
+  cerulean: 'border-l-4 border-l-cerulean-blue'
+};
 
 export default function Card({
   children,
@@ -10,10 +15,10 @@ export default function Card({
   ...props
 }) {
   const classes = [
-    'ui-card',
-    compact ? 'ui-card-compact' : '',
-    surface === 'stone' ? 'ui-card-stone' : '',
-    accentBorder ? `ui-card-accent-${accentBorder}` : '',
+    'border border-border-architectural rounded-lg',
+    surface === 'stone' ? 'bg-stone-surface' : 'bg-card-surface',
+    compact ? 'p-4' : 'p-4 md:p-6',
+    accentBorder ? ACCENT_BORDER_CLASSES[accentBorder] || '' : '',
     className
   ]
     .filter(Boolean)

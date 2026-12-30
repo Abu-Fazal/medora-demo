@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 3;
 export const STORAGE_PREFIX = 'medora_v1_';
 
 export const ENTITIES = {

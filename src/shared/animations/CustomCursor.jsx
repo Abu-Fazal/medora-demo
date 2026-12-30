@@ -55,31 +55,14 @@ export default function CustomCursor() {
     <div
       ref={dotRef}
       aria-hidden="true"
-      className="medora-cursor"
       data-active={active}
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        zIndex: 9999,
-        pointerEvents: 'none',
-        opacity: visible ? 1 : 0,
-        transform: 'translate(-50%, -50%)',
-        width: active ? 'auto' : '10px',
-        height: active ? '32px' : '10px',
-        paddingInline: active ? '12px' : '0px',
-        borderRadius: '9999px',
-        background: active ? '#0B2E26' : '#E04F33',
-        color: '#FFFFFF',
-        fontFamily: 'var(--font-sans)',
-        fontSize: '11px',
-        fontWeight: 600,
-        letterSpacing: '0.06em',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        transition: 'width 0.22s ease, height 0.22s ease, padding 0.22s ease, background 0.2s ease, opacity 0.2s ease'
-      }}
+      className={`medora-cursor fixed top-0 left-0 z-[9999] pointer-events-none -translate-x-1/2 -translate-y-1/2 rounded-full font-sans text-[11px] font-semibold tracking-[0.06em] text-on-forest-pine flex items-center justify-center transition-[width,height,padding,background-color,opacity] duration-200 ease-out ${
+        visible ? 'opacity-100' : 'opacity-0'
+      } ${
+        active
+          ? 'w-auto h-8 px-3 bg-forest-pine'
+          : 'w-2.5 h-2.5 px-0 bg-accent-terracotta'
+      }`}
     >
       {label}
     </div>

@@ -24,7 +24,6 @@ import { ADMIN_ROUTES, ADMIN_SIDEBAR_ITEMS, PUBLIC_ROUTES } from '../../core/con
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { authService, inventoryService, licenceService } from '../../services';
 import { Badge, Button, PageSkeleton } from '../ui';
-import './layouts.css';
 
 const ICON_MAP = {
   LayoutDashboard,
@@ -53,7 +52,6 @@ export default function AdminLayout() {
   );
   const licenceSummary = useServiceData([ENTITIES.LICENCES], () => licenceService.getSummary());
 
-  // Protect admin shell: redirect cleanly to 1-click Demo Login if not signed in
   useEffect(() => {
     if (!session?.authenticated) {
       navigate(ADMIN_ROUTES.LOGIN, { replace: true });
@@ -79,40 +77,38 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="admin-shell">
-      <div
-        className={`admin-sidebar-backdrop${sidebarOpen ? ' open' : ''}`}
-        onClick={() => setSidebarOpen(false)}
-      />
+    <div className="min-h-screen flex bg-page-canvas text-ink-charcoal">
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-[70] bg-forest-pine/45 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
 
       {/* Persistent 248px Left Sidebar (#0B2E26 Deep Forest Pine) */}
       <aside
-        className={`admin-sidebar medora-admin-sidebar no-print${sidebarOpen ? ' open' : ''}`}
+        className={`w-sidebar shrink-0 bg-forest-pine text-on-forest-pine border-r border-primary/30 flex flex-col justify-between h-screen overflow-y-auto medora-admin-sidebar no-print transition-transform duration-200 ease-out fixed lg:sticky top-0 left-0 z-[80] lg:translate-x-0 ${
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
         data-lenis-prevent
       >
         <div>
-          <div className="admin-sidebar-brand">
+          <div className="h-topbar px-6 border-b border-primary/30 flex items-center gap-2.5 shrink-0">
             <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true">
               <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1" />
               <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6" />
             </svg>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span
-                className="headline-sm"
-                style={{ color: 'var(--color-on-forest-pine)', lineHeight: 1 }}
-              >
+            <div className="flex flex-col">
+              <span className="font-display text-headline-sm text-on-forest-pine leading-none">
                 Medora
               </span>
-              <span
-                className="label-sm"
-                style={{ color: 'var(--color-primary-tint)', marginTop: 3, lineHeight: 1 }}
-              >
+              <span className="font-label text-[11px] text-primary-tint mt-1 leading-none">
                 Admin Console
               </span>
             </div>
           </div>
 
-          <nav aria-label="Admin Navigation" className="admin-sidebar-nav">
+          <nav aria-label="Admin Navigation" className="py-4 px-2 flex flex-col gap-0.5">
             {ADMIN_SIDEBAR_ITEMS.map((item) => {
               const IconComp = ICON_MAP[item.icon] || LayoutDashboard;
               return (
@@ -120,10 +116,16 @@ export default function AdminLayout() {
                   key={item.key}
                   to={item.to}
                   end={Boolean(item.end)}
-                  className={({ isActive }) => `admin-nav-item${isActive ? ' active' : ''}`}
                   onClick={() => setSidebarOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center justify-between gap-2 py-2.5 px-3.5 rounded-r border-l-4 font-label text-label-md transition-colors duration-state-change ${
+                      isActive
+                        ? 'bg-primary/30 border-l-primary text-on-forest-pine font-semibold'
+                        : 'border-l-transparent text-primary-tint hover:bg-primary/20 hover:text-on-forest-pine'
+                    }`
+                  }
                 >
-                  <span className="admin-nav-item-left">
+                  <span className="inline-flex items-center gap-2.5">
                     <IconComp size={16} aria-hidden="true" />
                     <span>{item.label}</span>
                   </span>
@@ -138,32 +140,17 @@ export default function AdminLayout() {
           </nav>
         </div>
 
-        <div className="admin-sidebar-footer">
-          <div className="admin-staff-card">
-            <div className="admin-staff-avatar" aria-hidden="true">
+        <div className="p-4 border-t border-primary/30">
+          <div className="bg-white/10 border border-primary/45 rounded p-2.5 flex items-center gap-2.5">
+            <div
+              className="w-9 h-9 rounded bg-primary text-on-primary inline-flex items-center justify-center font-display font-bold text-[13px] shrink-0"
+              aria-hidden="true"
+            >
               RV
             </div>
-            <div style={{ minWidth: 0, flex: 1 }}>
-              <div
-                className="label-sm"
-                style={{
-                  color: 'var(--color-on-forest-pine)',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                {user.name}
-              </div>
-              <div
-                style={{
-                  fontSize: 11,
-                  color: 'var(--color-primary-tint)',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap'
-                }}
-              >
+            <div className="min-w-0 flex-1">
+              <div className="font-label text-label-sm text-on-forest-pine truncate">{user.name}</div>
+              <div className="text-[11px] text-primary-tint truncate">
                 {user.title || 'Chief Pharmacist'}
               </div>
             </div>
@@ -171,13 +158,7 @@ export default function AdminLayout() {
               type="button"
               aria-label="Sign out of Admin Console"
               onClick={handleLogout}
-              style={{
-                background: 'transparent',
-                border: 0,
-                color: 'var(--color-primary-tint)',
-                cursor: 'pointer',
-                padding: 4
-              }}
+              className="bg-transparent border-0 text-primary-tint hover:text-on-forest-pine cursor-pointer p-1"
             >
               <LogOut size={16} />
             </button>
@@ -186,32 +167,25 @@ export default function AdminLayout() {
       </aside>
 
       {/* Right Main Shell */}
-      <div className="admin-main-col">
+      <div className="flex-1 min-w-0 flex flex-col">
         {/* 64px Sticky Topbar */}
-        <header className="admin-topbar medora-admin-topbar no-print">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 1, minWidth: 0 }}>
+        <header className="h-topbar sticky top-0 z-40 bg-page-canvas border-b border-border-architectural px-4 lg:px-8 flex items-center justify-between gap-4 medora-admin-topbar no-print">
+          <div className="flex items-center gap-3 flex-1 min-w-0">
             <Button
               variant="secondary"
               iconOnly
-              className="admin-mobile-toggle"
+              className="lg:hidden"
               aria-label={sidebarOpen ? 'Close sidebar' : 'Open sidebar'}
               onClick={() => setSidebarOpen((v) => !v)}
             >
               {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
             </Button>
 
-            <form onSubmit={handleGlobalSearch} className="admin-topbar-search">
+            <form onSubmit={handleGlobalSearch} className="relative w-full max-w-[380px]">
               <Search
                 size={15}
                 aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  left: 12,
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  color: 'var(--color-muted-slate)',
-                  pointerEvents: 'none'
-                }}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-slate pointer-events-none"
               />
               <input
                 type="search"
@@ -219,23 +193,21 @@ export default function AdminLayout() {
                 onChange={(e) => setGlobalQuery(e.target.value)}
                 placeholder="Search SKU, batch, or licence..."
                 aria-label="Search SKU, batch, or licence"
-                className="ui-input has-icon"
-                style={{ minHeight: 36, fontSize: 13 }}
+                className="w-full h-9 pl-9 pr-3 rounded border border-border-architectural bg-card-surface text-ink-charcoal font-sans text-[13px] placeholder:text-muted-slate focus:outline-none focus:border-primary focus:shadow-focus"
               />
             </form>
           </div>
 
-          <div className="admin-topbar-actions">
+          <div className="flex items-center gap-3 shrink-0">
             <Link
               to={PUBLIC_ROUTES.HOME}
-              className="ui-badge ui-badge-primary"
-              style={{ padding: '6px 12px', fontWeight: 600 }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm font-semibold hover:opacity-90 transition-opacity"
             >
-              <span className="ui-badge-dot" aria-hidden="true" />
-              <span>Public Site Live</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
+              <span className="hidden sm:inline">Public Site Live</span>
             </Link>
 
-            <div style={{ position: 'relative' }}>
+            <div className="relative">
               <Button
                 variant="secondary"
                 iconOnly
@@ -247,50 +219,33 @@ export default function AdminLayout() {
               {(alertCount > 0 || licenceSummary.renewingSoon.length > 0) && (
                 <span
                   aria-hidden="true"
-                  style={{
-                    position: 'absolute',
-                    top: 7,
-                    right: 7,
-                    width: 8,
-                    height: 8,
-                    borderRadius: 999,
-                    backgroundColor: 'var(--color-accent-terracotta)'
-                  }}
+                  className="absolute top-[7px] right-[7px] w-2 h-2 rounded-full bg-accent-terracotta"
                 />
               )}
 
               {notifOpen && (
-                <div className="admin-notif-popover" data-lenis-prevent>
-                  <div
-                    style={{
-                      padding: '12px 16px',
-                      borderBottom: '1px solid var(--color-border-architectural)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between'
-                    }}
-                  >
-                    <span className="label-lg">Compliance Alerts</span>
+                <div
+                  className="absolute right-0 top-[calc(100%+8px)] w-[340px] bg-card-surface border border-border-architectural rounded-md shadow-popover z-[100] overflow-hidden"
+                  data-lenis-prevent
+                >
+                  <div className="px-4 py-3 border-b border-border-architectural flex items-center justify-between">
+                    <span className="font-label text-label-lg text-ink-charcoal">
+                      Compliance Alerts
+                    </span>
                     <button
                       type="button"
                       onClick={() => setNotifOpen(false)}
-                      style={{ background: 'transparent', border: 0, cursor: 'pointer' }}
+                      className="bg-transparent border-0 text-muted-slate hover:text-ink-charcoal cursor-pointer p-0.5"
                       aria-label="Close notifications"
                     >
                       <X size={15} />
                     </button>
                   </div>
-                  <div style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <div className="p-3 flex flex-col gap-2.5">
                     <Link
                       to={ADMIN_ROUTES.INVENTORY}
                       onClick={() => setNotifOpen(false)}
-                      className="body-sm"
-                      style={{
-                        padding: 10,
-                        borderRadius: 8,
-                        backgroundColor: 'var(--color-terracotta-tint)',
-                        display: 'block'
-                      }}
+                      className="block p-2.5 rounded bg-terracotta-tint text-on-terracotta-tint font-body text-body-sm hover:opacity-90"
                     >
                       <strong className="tabular-nums">{stockSummary.expiring30}</strong> batch(es)
                       expiring within 30 days.
@@ -298,13 +253,7 @@ export default function AdminLayout() {
                     <Link
                       to={ADMIN_ROUTES.INVENTORY}
                       onClick={() => setNotifOpen(false)}
-                      className="body-sm"
-                      style={{
-                        padding: 10,
-                        borderRadius: 8,
-                        backgroundColor: 'var(--color-amber-tint)',
-                        display: 'block'
-                      }}
+                      className="block p-2.5 rounded bg-amber-tint text-on-amber-tint font-body text-body-sm hover:opacity-90"
                     >
                       <strong className="tabular-nums">{stockSummary.lowStock}</strong> batch(es)
                       at or below reorder threshold.
@@ -313,13 +262,7 @@ export default function AdminLayout() {
                       <Link
                         to={ADMIN_ROUTES.LICENCES}
                         onClick={() => setNotifOpen(false)}
-                        className="body-sm"
-                        style={{
-                          padding: 10,
-                          borderRadius: 8,
-                          backgroundColor: 'var(--color-cerulean-tint)',
-                          display: 'block'
-                        }}
+                        className="block p-2.5 rounded bg-cerulean-tint text-on-cerulean-tint font-body text-body-sm hover:opacity-90"
                       >
                         <strong>{licenceSummary.renewingSoon[0].title}</strong> renewal due soon.
                       </Link>
@@ -336,13 +279,13 @@ export default function AdminLayout() {
               size="sm"
             >
               <Plus size={15} aria-hidden="true" />
-              <span>Add Medicine</span>
+              <span className="hidden sm:inline">Add Medicine</span>
             </Button>
           </div>
         </header>
 
         {/* Main Admin Workspace */}
-        <main className="admin-workspace" data-lenis-prevent>
+        <main className="flex-1 p-4 lg:p-8 flex flex-col gap-6" data-lenis-prevent>
           <Suspense fallback={<PageSkeleton />}>
             <Outlet />
           </Suspense>
