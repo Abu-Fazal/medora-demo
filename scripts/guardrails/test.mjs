@@ -162,6 +162,62 @@ const cases = [
     agent: 'claude',
     payload: { tool_name: 'Read', tool_input: { file_path: path.join(REPO_ROOT, 'src', 'App.jsx') } },
     expectDecision: 'allow'
+  },
+  {
+    name: 'Blocks creating standalone custom CSS file outside src/styles/index.css',
+    agent: 'antigravity',
+    payload: {
+      toolCall: {
+        name: 'write_file',
+        args: {
+          Path: path.join(REPO_ROOT, 'src', 'shared', 'ui', 'ui.css'),
+          Content: '.btn { color: red; }'
+        }
+      }
+    },
+    expectDecision: 'deny'
+  },
+  {
+    name: 'Allows editing whitelisted Tailwind entry src/styles/index.css',
+    agent: 'antigravity',
+    payload: {
+      toolCall: {
+        name: 'write_file',
+        args: {
+          Path: path.join(REPO_ROOT, 'src', 'styles', 'index.css'),
+          Content: '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n'
+        }
+      }
+    },
+    expectDecision: 'allow'
+  },
+  {
+    name: 'Blocks backdrop-blur glassmorphism in src/ JSX file',
+    agent: 'antigravity',
+    payload: {
+      toolCall: {
+        name: 'write_file',
+        args: {
+          Path: path.join(REPO_ROOT, 'src', 'features', 'home', 'HomePage.jsx'),
+          Content: 'export default function HomePage() { return <div className="backdrop-blur-md">Hi</div>; }'
+        }
+      }
+    },
+    expectDecision: 'deny'
+  },
+  {
+    name: 'Blocks purple gradient class in src/ JSX file',
+    agent: 'antigravity',
+    payload: {
+      toolCall: {
+        name: 'write_file',
+        args: {
+          Path: path.join(REPO_ROOT, 'src', 'features', 'home', 'HomePage.jsx'),
+          Content: 'export default function HomePage() { return <div className="bg-gradient-to-r from-purple-600 to-indigo-500">Hi</div>; }'
+        }
+      }
+    },
+    expectDecision: 'deny'
   }
 ];
 

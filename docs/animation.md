@@ -7,7 +7,7 @@ libraries: ["lenis", "gsap", "@gsap/react", "motion"]
 
 # Medora Pharmacy — `ANIMATION.md`
 
-> **For Antigravity / Dev Agent:** Install `lenis`, `gsap`, `@gsap/react`, and `motion`. Use **only** the single shared ticker setup below—never run a second `requestAnimationFrame` loop for Lenis. Animate **only GPU compositor properties** (`transform`, `opacity`, `clip-path`). Always respect `prefers-reduced-motion`.
+> **For Antigravity / Dev Agent:** Install `lenis`, `gsap`, `@gsap/react`, and `motion`. Use **only** the single shared ticker setup below—never run a second `requestAnimationFrame` loop for Lenis. Animate **only GPU compositor properties** (`transform`, `opacity`, `clip-path`). Style all animation wrappers strictly with **Tailwind CSS + PostCSS utility classes** (zero custom component CSS files; only `src/styles/index.css` + library `lenis/dist/lenis.css` are permitted). Always respect `prefers-reduced-motion`.
 
 > **Reference Note:** `cuberto.com` confirms custom GSAP/React motion design and publishes its open-source `Cuberto/mouse-follower` pattern (skewing cursor, magnetic stickiness, GSAP `quickTo` inertia). `abufazal.com` blocked automated fetching (`extended opt-out`), so its exact internal CSS keyframes could not be inspected live—paste any Chrome DevTools keyframes/easings here later if you want 1:1 overrides.
 
@@ -496,8 +496,9 @@ export default function PageTransition({ children }) {
 
 ---
 
-## 8. Performance Checklist
-- Add `will-change: transform` only to actively animating elements.
+## 8. Performance & Styling Checklist
+- Style all animation wrappers and interactive states strictly with **Tailwind CSS + PostCSS utility classes** (no custom `.css` files, no `backdrop-blur`, no purple/violet/indigo gradients).
+- Add `will-change-transform` only to actively animating elements.
 - Never run `Lenis` inside `autoRaf: true` when paired with `GSAP ScrollTrigger`.
 - Call `ScrollTrigger.refresh()` after CSV imports, filter changes, or image loads that alter page height.
 - Disable `CustomCursor` & magnetic hover on coarse pointers (`@media (pointer: coarse)`).
