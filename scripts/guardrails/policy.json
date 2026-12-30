@@ -113,6 +113,21 @@
       "passport"
     ]
   },
+  "tailwindOnly": {
+    "enabled": true,
+    "allowedCssFiles": [
+      "src/styles/index.css"
+    ],
+    "blockedStyleExtensions": [
+      ".css",
+      ".scss",
+      ".sass",
+      ".less",
+      ".styl"
+    ],
+    "blockBackdropBlur": true,
+    "blockPurpleGradients": true
+  },
   "demoQualityCheck": {
     "enabled": true,
     "checkOnStop": true

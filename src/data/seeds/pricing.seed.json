@@ -1,0 +1,82 @@
+{
+  "items": [
+    { "medicineId": "med_augmentin_625", "mrp": 223.5, "consumerSellingPrice": 198.0, "ptr": 161.4, "ptc": 184.5, "discountPercent": 11.41, "manufacturerPriceListUrl": "/docs/gsk_price_list_dec26.csv", "lastUpdatedAt": "2026-12-28T12:45:00Z" },
+    { "medicineId": "med_pand_pr", "mrp": 210.0, "consumerSellingPrice": 189.0, "ptr": 151.2, "ptc": 174.0, "discountPercent": 10.0, "manufacturerPriceListUrl": "/docs/alkem_price_list_dec26.csv", "lastUpdatedAt": "2026-12-21T10:00:00Z" },
+    { "medicineId": "med_accuchek_50", "mrp": 949.0, "consumerSellingPrice": 899.0, "ptr": 740.0, "ptc": 850.0, "discountPercent": 5.27, "manufacturerPriceListUrl": "", "lastUpdatedAt": "2026-12-26T09:30:00Z" },
+    { "medicineId": "med_shelcal_500", "mrp": 131.5, "consumerSellingPrice": 122.0, "ptr": 95.4, "ptc": 114.0, "discountPercent": 7.22, "manufacturerPriceListUrl": "", "lastUpdatedAt": "2026-12-27T11:00:00Z" },
+    { "medicineId": "med_dolo_650", "mrp": 33.76, "consumerSellingPrice": 30.0, "ptr": 24.1, "ptc": 27.8, "discountPercent": 11.14, "manufacturerPriceListUrl": "", "lastUpdatedAt": "2026-12-27T08:00:00Z" },
+    { "medicineId": "med_lantus_pen", "mrp": 634.0, "consumerSellingPrice": 570.0, "ptr": 488.0, "ptc": 540.0, "discountPercent": 10.09, "manufacturerPriceListUrl": "/docs/sanofi_coldchain_dec26.csv", "lastUpdatedAt": "2026-12-24T15:20:00Z" },
+    { "medicineId": "med_omron_7120", "mrp": 2450.0, "consumerSellingPrice": 2190.0, "ptr": 1760.0, "ptc": 2050.0, "discountPercent": 10.61, "manufacturerPriceListUrl": "", "lastUpdatedAt": "2026-12-20T12:00:00Z" },
+    { "medicineId": "med_telma_40", "mrp": 228.0, "consumerSellingPrice": 205.0, "ptr": 162.5, "ptc": 190.0, "discountPercent": 10.09, "manufacturerPriceListUrl": "", "lastUpdatedAt": "2026-12-22T14:00:00Z" },
+    { "medicineId": "med_asthalin_inhaler", "mrp": 162.4, "consumerSellingPrice": 152.0, "ptr": 118.0, "ptc": 140.0, "discountPercent": 6.4, "manufacturerPriceListUrl": "", "lastUpdatedAt": "2026-12-26T10:15:00Z" },
+    { "medicineId": "med_moxikind_cv", "mrp": 172.0, "consumerSellingPrice": 155.0, "ptr": 122.0, "ptc": 145.0, "discountPercent": 9.88, "manufacturerPriceListUrl": "", "lastUpdatedAt": "2026-12-25T11:00:00Z" },
+    { "medicineId": "med_clavam_625", "mrp": 201.4, "consumerSellingPrice": 182.0, "ptr": 145.0, "ptc": 170.0, "discountPercent": 9.63, "manufacturerPriceListUrl": "", "lastUpdatedAt": "2026-12-25T11:00:00Z" },
+    { "medicineId": "med_advent_625", "mrp": 216.0, "consumerSellingPrice": 195.0, "ptr": 156.0, "ptc": 182.0, "discountPercent": 9.72, "manufacturerPriceListUrl": "", "lastUpdatedAt": "2026-12-25T11:00:00Z" },
+    { "medicineId": "med_calpol_drops", "mrp": 36.5, "consumerSellingPrice": 34.0, "ptr": 26.2, "ptc": 31.0, "discountPercent": 6.85, "manufacturerPriceListUrl": "/docs/gsk_price_list_dec26.csv", "lastUpdatedAt": "2026-12-26T09:00:00Z" },
+    { "medicineId": "med_azithral_500", "mrp": 119.5, "consumerSellingPrice": 108.0, "ptr": 86.0, "ptc": 100.0, "discountPercent": 9.62, "manufacturerPriceListUrl": "", "lastUpdatedAt": "2026-12-27T16:10:00Z" },
+    { "medicineId": "med_cetaphil_cleanser", "mrp": 649.0, "consumerSellingPrice": 599.0, "ptr": 482.0, "ptc": 560.0, "discountPercent": 7.7, "manufacturerPriceListUrl": "", "lastUpdatedAt": "2026-12-26T16:00:00Z" },
+    { "medicineId": "med_ecosprin_75", "mrp": 5.49, "consumerSellingPrice": 5.0, "ptr": 3.85, "ptc": 4.6, "discountPercent": 8.93, "manufacturerPriceListUrl": "", "lastUpdatedAt": "2026-12-28T14:00:00Z" }
+  ],
+  "history": [
+    {
+      "historyId": "ph_1",
+      "medicineId": "med_augmentin_625",
+      "oldMrp": 223.5,
+      "newMrp": 223.5,
+      "oldSelling": 205.0,
+      "newSelling": 198.0,
+      "oldPtr": 161.4,
+      "newPtr": 161.4,
+      "oldPtc": 188.0,
+      "newPtc": 184.5,
+      "changedBy": "Dr. R. K. Verma",
+      "reason": "Hospital discount",
+      "changedAt": "2026-12-28T12:45:00Z"
+    },
+    {
+      "historyId": "ph_2",
+      "medicineId": "med_augmentin_625",
+      "oldMrp": 220.0,
+      "newMrp": 223.5,
+      "oldSelling": 210.0,
+      "newSelling": 205.0,
+      "oldPtr": 159.0,
+      "newPtr": 161.4,
+      "oldPtc": 192.0,
+      "newPtc": 188.0,
+      "changedBy": "Priya Nair",
+      "reason": "GSK batch revision",
+      "changedAt": "2026-11-14T09:20:00Z"
+    },
+    {
+      "historyId": "ph_3",
+      "medicineId": "med_augmentin_625",
+      "oldMrp": 220.0,
+      "newMrp": 220.0,
+      "oldSelling": 215.0,
+      "newSelling": 210.0,
+      "oldPtr": 159.0,
+      "newPtr": 159.0,
+      "oldPtc": 196.0,
+      "newPtc": 192.0,
+      "changedBy": "Dr. R. K. Verma",
+      "reason": "Quarterly audit",
+      "changedAt": "2026-10-02T11:00:00Z"
+    },
+    {
+      "historyId": "ph_4",
+      "medicineId": "med_lantus_pen",
+      "oldMrp": 634.0,
+      "newMrp": 634.0,
+      "oldSelling": 595.0,
+      "newSelling": 570.0,
+      "oldPtr": 495.0,
+      "newPtr": 488.0,
+      "oldPtc": 555.0,
+      "newPtc": 540.0,
+      "changedBy": "Dr. R. K. Verma",
+      "reason": "Chronic diabetes care rate revision",
+      "changedAt": "2026-12-24T15:20:00Z"
+    }
+  ]
+}

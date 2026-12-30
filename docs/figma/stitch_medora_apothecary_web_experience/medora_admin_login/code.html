@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Medora Apothecary &amp; Retail Pharmacy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page-canvas': '#FAF9F6',
+        'card-surface': '#FFFFFF',
+        'stone-surface': '#F1EFEA',
+        'border-architectural': '#E4E2DC',
+        'forest-pine': '#0B2E26',
+        'on-forest-pine': '#FFFFFF',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E6F4F1',
+        'on-primary-tint': '#0B2E26',
+        'accent-terracotta': '#E04F33',
+        'on-accent-terracotta': '#111817',
+        'terracotta-tint': '#FDECE8',
+        'on-terracotta-tint': '#111817',
+        'amber-turmeric': '#D97706',
+        'on-amber-turmeric': '#111817',
+        'amber-tint': '#FEF3C7',
+        'on-amber-tint': '#111817',
+        'cerulean-blue': '#0284C7',
+        'on-cerulean-blue': '#131313',
+        'cerulean-tint': '#E0F2FE',
+        'on-cerulean-tint': '#111817',
+        'ink-charcoal': '#111817',
+        'muted-slate': '#52605C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-x': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'kpi': ['"Poppins"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'kpi-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .pine-grid-bg {
+      background-image: linear-gradient(to right, rgba(230, 244, 241, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(230, 244, 241, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-page-canvas text-ink-charcoal font-body antialiased min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- LEFT BRAND PANEL (45% on desktop, #0B2E26 Deep Forest Pine) -->
+  <section class="w-full lg:w-[45%] bg-forest-pine text-on-forest-pine pine-grid-bg border-b lg:border-b-0 lg:border-r border-primary/30 p-gutter-xl lg:p-section-lg flex flex-col justify-between gap-section-sm">
+
+    <!-- Top Brand Lockup -->
+    <div class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <svg width="36" height="36" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1"></rect>
+          <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6"></path>
+          <rect x="13" y="15" width="8" height="4" rx="2" fill="#0B2E26"></rect>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-on-forest-pine leading-none" data-design-text-token="headline-md">Medora</span>
+          <span class="font-label text-label-sm text-primary-tint leading-none mt-gutter-xs" data-design-text-token="label-sm">Admin Console</span>
+        </div>
+      </div>
+      <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">v2.4 Internal</span>
+    </div>
+
+    <!-- Editorial Headline & 3 Crisp Status Rows -->
+    <div class="flex flex-col gap-gutter-xl max-w-[460px]">
+      <div>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary/30 border border-primary/50 font-label text-label-sm text-primary-tint mb-gutter-md" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary-tint inline-block" aria-hidden="true"></span>
+          GK-II Storefront &amp; Inventory Desk
+        </span>
+        <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-forest-pine leading-tight text-balance" data-design-text-token="headline-lg">
+          Manage stock, compliance, and your storefront from one desk.
+        </h1>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="bg-card-surface/10 border border-primary/40 rounded-lg px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary-tint text-label-lg" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-md text-on-forest-pine" data-design-text-token="label-md">Live Form 20/21 Licence Vault</span>
+          </div>
+          <span class="font-label text-label-sm text-primary-tint tabular-nums" data-design-text-token="label-sm">4/4 Valid</span>
+        </div>
+
+        <div class="bg-card-surface/10 border border-primary/40 rounded-lg px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary-tint text-label-lg" aria-hidden="true">ac_unit</span>
+            <span class="font-label text-label-md text-on-forest-pine" data-design-text-token="label-md">Batch &amp; Cold-Chain Expiry Alerts</span>
+          </div>
+          <span class="font-label text-label-sm text-primary-tint tabular-nums" data-design-text-token="label-sm">2°C–8°C OK</span>
+        </div>
+
+        <div class="bg-card-surface/10 border border-primary/40 rounded-lg px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary-tint text-label-lg" aria-hidden="true">sync</span>
+            <span class="font-label text-label-md text-on-forest-pine" data-design-text-token="label-md">Instant Public Catalog Sync</span>
+          </div>
+          <span class="font-label text-label-sm text-primary-tint tabular-nums" data-design-text-token="label-sm">12,480 SKUs</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Compliance Note -->
+    <div class="pt-gutter-lg border-t border-primary/30 flex flex-wrap items-center justify-between gap-gutter-sm">
+      <span class="font-label text-label-sm text-primary-tint" data-design-text-token="label-sm">Authorized Pharmacy Staff Only • Session Logged</span>
+      <span class="font-label text-label-sm text-primary-tint tabular-nums" data-design-text-token="label-sm">DL-ND/20/2026/048192</span>
+    </div>
+
+  </section>
+
+  <!-- RIGHT AUTH PANEL (55% on desktop, #FAF9F6 Warm Porcelain) -->
+  <main class="w-full lg:w-[55%] bg-page-canvas p-gutter-xl lg:p-section-lg flex flex-col items-center justify-center gap-gutter-xl">
+
+    <div class="w-full max-w-[420px] bg-card-surface border border-border-architectural rounded-xl p-gutter-xl">
+      <div class="pb-gutter-lg border-b border-border-architectural mb-gutter-lg">
+        <h2 class="font-headline text-headline-md text-ink-charcoal" data-design-text-token="headline-md">Sign in to Admin</h2>
+        <p class="font-body text-body-sm text-muted-slate mt-gutter-xs" data-design-text-token="body-sm">
+          Use your registered staff email &amp; password
+        </p>
+      </div>
+
+      <form action="../admin-dashboard/AdminDashboard.html" method="get" class="flex flex-col gap-gutter-md">
+        <div>
+          <label for="staff-email" class="font-label text-label-md text-ink-charcoal block mb-gutter-xs" data-design-text-token="label-md">Staff Email</label>
+          <input id="staff-email" type="email" value="verma.rx@medorapharmacy.in" required class="w-full rounded border border-border-architectural bg-page-canvas px-gutter-md py-gutter-sm font-body text-body-md text-ink-charcoal placeholder:text-muted-slate focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+            <label for="staff-password" class="font-label text-label-md text-ink-charcoal" data-design-text-token="label-md">Password</label>
+            <a href="#forgot-password" onclick="showResetNote(event)" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">Forgot password?</a>
+          </div>
+          <div class="relative">
+            <input id="staff-password" type="password" value="Medora@GK2026" required class="w-full rounded border border-border-architectural bg-page-canvas pl-gutter-md pr-11 py-gutter-sm font-body text-body-md text-ink-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+            <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded text-muted-slate hover:text-ink-charcoal">
+              <span id="eye-icon" class="material-symbols-outlined text-label-lg" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+            <input type="checkbox" checked class="rounded border-border-architectural text-primary focus:ring-primary">
+            <span class="font-body text-body-sm text-ink-charcoal" data-design-text-token="body-sm">Keep me signed in (8h shift)</span>
+          </label>
+        </div>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-lg hover:opacity-90 transition-colors duration-state-change mt-gutter-xs">
+          <span data-design-text-token="label-lg">Sign In to Dashboard</span>
+          <span class="material-symbols-outlined text-on-accent-terracotta text-label-lg" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <!-- Subtle Inline Error-State Preview Note -->
+        <div class="rounded-lg bg-terracotta-tint border border-accent-terracotta/30 px-gutter-md py-gutter-sm flex items-center gap-gutter-xs" role="status">
+          <span class="material-symbols-outlined text-accent-terracotta text-label-md shrink-0" aria-hidden="true">info</span>
+          <span class="font-label text-label-sm text-on-terracotta-tint tabular-nums" data-design-text-token="label-sm">
+            Validation state: Invalid credentials. 3 attempts left.
+          </span>
+        </div>
+
+        <div id="reset-note" hidden class="rounded-lg bg-primary-tint border border-primary/30 px-gutter-md py-gutter-sm font-body text-body-sm text-on-primary-tint" role="status">
+          Contact Chief Pharmacist Dr. Verma to reset staff console credentials.
+        </div>
+      </form>
+    </div>
+
+    <a href="../home/HomePage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-muted-slate hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">
+      <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_back</span>
+      <span>Return to Public Website</span>
+    </a>
+
+  </main>
+
+  <script>
+    function togglePassword() {
+      var input = document.getElementById('staff-password');
+      var icon = document.getElementById('eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function showResetNote(e) {
+      e.preventDefault();
+      document.getElementById('reset-note').removeAttribute('hidden');
+    }
+  </script>
+
+
+</body></html>

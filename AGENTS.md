@@ -7,6 +7,7 @@ This file is the single source of truth for all AI agents, subagents, and models
 - Repository: `medora-demo`
 - Type: Smooth, interactive dummy demo website (not for production server deployment).
 - No backend and no database: Do not add backend servers, API services, ORMs, SQL files, or databases. Use local mock data, in-memory state, or browser `localStorage` only.
+- Tailwind CSS + PostCSS only: Style the entire project exclusively with Tailwind CSS utility classes compiled via PostCSS (`postcss.config.js` + `tailwind.config.js` + single entry `src/styles/index.css`). Do NOT create normal/custom `.css`, `.scss`, `.sass`, or `.less` stylesheets for components or layouts.
 - Fully working UI: Every button, link, form, filter, modal, tab, and feature must work smoothly with realistic mock behavior. No dead buttons (`onClick={() => {}}`), broken `#` links, or empty placeholders.
 
 ## Permissions and Approval Rules
@@ -23,6 +24,7 @@ This file is the single source of truth for all AI agents, subagents, and models
 - Zero Git and GitHub access: AI agents and subagents are strictly forbidden from running ANY `git` or `gh` commands (`add`, `commit`, `push`, `pull`, `status`, `diff`, `reset`, `checkout`, etc.) or modifying `.git/`. Only the user runs Git and GitHub operations.
 - Strict workspace boundary: Never read, write, edit, delete, or target any file or path outside the `medora-demo` folder.
 - No secrets: Never read, print, commit, or hardcode `.env` files, API keys, private keys, or credentials.
+- No custom CSS files or banned styles: Never create `.css`, `.scss`, `.sass`, `.less`, or `.styl` files outside `src/styles/index.css`. Never use `backdrop-blur` (glassmorphism) or purple/violet/indigo gradients.
 - No guardrail tampering: Never disable, bypass, or silently modify `scripts/guardrails/`, `.agents/hooks.json`, `.claude/settings.json`, `.codex/hooks.json`, `.clinerules/hooks/`, `.githooks/`, or root rule files without explicit user approval.
 
 ## Language and Communication Style

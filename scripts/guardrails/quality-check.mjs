@@ -23,10 +23,42 @@ const SKIP_DIRS = new Set([
   '.codex',
   '.clinerules',
   '.githooks',
-  'scripts'
+  'scripts',
+  'docs'
 ]);
 
 const FRONTEND_EXTS = new Set(['.js', '.jsx', '.ts', '.tsx', '.html', '.vue', '.svelte']);
+
+export function isBlockedStylePath(relPosix, policy) {
+  if (!policy?.tailwindOnly?.enabled) return false;
+  const lower = relPosix.replace(/\\/g, '/').toLowerCase();
+  if (lower.startsWith('docs/') || lower.startsWith('node_modules/') || lower.startsWith('dist/')) {
+    return false;
+  }
+  const ext = path.posix.extname(lower);
+  const blockedExts = (policy.tailwindOnly.blockedStyleExtensions || []).map((e) => e.toLowerCase());
+  if (!blockedExts.includes(ext)) return false;
+
+  const allowed = (policy.tailwindOnly.allowedCssFiles || []).map((f) =>
+    f.replace(/\\/g, '/').toLowerCase()
+  );
+  return !allowed.includes(lower);
+}
+
+export function findBannedTailwindPatterns(text, policy) {
+  if (!policy?.tailwindOnly?.enabled || !text || typeof text !== 'string') return [];
+  const hits = [];
+  if (policy.tailwindOnly.blockBackdropBlur && /\bbackdrop-blur(?:-[a-z0-9[\]]+)?\b|backdrop-filter\s*:\s*blur/i.test(text)) {
+    hits.push('Glassmorphism (backdrop-blur) is forbidden by DESIGN.md');
+  }
+  if (
+    policy.tailwindOnly.blockPurpleGradients &&
+    /\b(?:from|via|to|bg)-(?:purple|violet|indigo)-\d{2,3}\b/i.test(text)
+  ) {
+    hits.push('Purple/violet/indigo gradients or surfaces are forbidden by DESIGN.md');
+  }
+  return hits;
+}
 
 export function findSecretMatches(text) {
   if (!text || typeof text !== 'string') return [];
@@ -144,6 +176,11 @@ export function scanWorkspaceQuality(repoRoot, policy) {
       continue;
     }
 
+    if (isBlockedStylePath(file.relPath, policy)) {
+      errors.push(`${file.relPath}: Custom stylesheet blocked (use Tailwind CSS + PostCSS and only src/styles/index.css)`);
+      continue;
+    }
+
     let content = '';
     try {
       const stat = fs.statSync(file.fullPath);
@@ -171,6 +208,13 @@ export function scanWorkspaceQuality(repoRoot, policy) {
         if (badImports.length) {
           errors.push(`${file.relPath}: Forbidden backend/DB import (${badImports.join(', ')})`);
         }
+      }
+    }
+
+    if (policy?.tailwindOnly?.enabled && (file.relPath.startsWith('src/') || file.relPath === 'index.html')) {
+      const styleViolations = findBannedTailwindPatterns(content, policy);
+      for (const violation of styleViolations) {
+        errors.push(`${file.relPath}: ${violation}`);
       }
     }
 

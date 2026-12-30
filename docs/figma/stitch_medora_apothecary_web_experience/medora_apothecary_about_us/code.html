@@ -1,0 +1,545 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Medora Apothecary &amp; Retail Pharmacy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page-canvas': '#FAF9F6',
+        'card-surface': '#FFFFFF',
+        'stone-surface': '#F1EFEA',
+        'border-architectural': '#E4E2DC',
+        'forest-pine': '#0B2E26',
+        'on-forest-pine': '#FFFFFF',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E6F4F1',
+        'on-primary-tint': '#0B2E26',
+        'accent-terracotta': '#E04F33',
+        'on-accent-terracotta': '#111817',
+        'terracotta-tint': '#FDECE8',
+        'on-terracotta-tint': '#111817',
+        'amber-turmeric': '#D97706',
+        'on-amber-turmeric': '#111817',
+        'amber-tint': '#FEF3C7',
+        'on-amber-tint': '#111817',
+        'cerulean-blue': '#0284C7',
+        'on-cerulean-blue': '#131313',
+        'cerulean-tint': '#E0F2FE',
+        'on-cerulean-tint': '#111817',
+        'ink-charcoal': '#111817',
+        'muted-slate': '#52605C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-x': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'kpi': ['"Poppins"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'kpi-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-page-canvas text-ink-charcoal font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. TOP UTILITY STRIP -->
+  <div class="bg-forest-pine text-on-forest-pine border-b border-primary/30">
+    <div class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2 h-2 rounded-full bg-primary-tint inline-block" aria-hidden="true"></span>
+          <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Open Now • 8:00 AM – 11:00 PM</span>
+        </div>
+        <span class="hidden sm:inline font-label text-label-sm text-primary-tint tabular-nums" data-design-text-token="label-sm">DL-20/21B: ND/2026/048192</span>
+      </div>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="tel:+911140829100" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-forest-pine hover:text-primary-tint tabular-nums transition-colors duration-state-change" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">call</span>
+          <span>Emergency Desk: +91 11 4082 9100</span>
+        </a>
+        <a href="#store-location" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-primary-tint hover:underline transition-colors duration-state-change" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">location_on</span>
+          <span>Store Locator</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY MAIN NAVBAR -->
+  <header class="sticky top-0 z-40 bg-page-canvas border-b border-border-architectural">
+    <div class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x h-[72px] flex items-center justify-between gap-gutter-lg">
+      <a href="../home/HomePage.html" class="flex items-center gap-gutter-sm shrink-0">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0B2E26" stroke="#E4E2DC"></rect>
+          <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#0F766E"></path>
+          <rect x="13" y="15" width="8" height="4" rx="2" fill="#FAF9F6"></rect>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-ink-charcoal leading-none" data-design-text-token="headline-md">Medora</span>
+          <span class="font-label text-label-sm text-muted-slate leading-none mt-gutter-xs" data-design-text-token="label-sm">Apothecary &amp; Pharmacy</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../home/HomePage.html" class="font-label text-label-lg text-ink-charcoal hover:text-primary py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+        <a href="../medicines/MedicinesListing.html" class="font-label text-label-lg text-ink-charcoal hover:text-primary py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Medicines</a>
+        <a href="#about-hero" class="font-label text-label-lg text-primary border-b-2 border-primary py-gutter-xs" data-design-text-token="label-lg">About Us</a>
+        <a href="../home/HomePage.html#licences" class="font-label text-label-lg text-ink-charcoal hover:text-primary py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Licences</a>
+        <a href="../home/HomePage.html#pharmacist" class="font-label text-label-lg text-ink-charcoal hover:text-primary py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Pharmacist</a>
+        <a href="#contact" class="font-label text-label-lg text-ink-charcoal hover:text-primary py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="../medicines/MedicinesListing.html" aria-label="Search medicines" class="inline-flex items-center justify-center w-10 h-10 rounded bg-card-surface text-ink-charcoal border border-border-architectural transition-colors duration-state-change hover:bg-stone-surface">
+          <span class="material-symbols-outlined text-ink-charcoal" aria-hidden="true">search</span>
+        </a>
+        <a href="../home/HomePage.html#rx-banner" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
+          <span class="material-symbols-outlined text-on-accent-terracotta" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg">Upload Rx / Inquire</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- BREADCRUMB -->
+    <div class="bg-stone-surface border-b border-border-architectural">
+      <div class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x py-gutter-md">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-sm text-muted-slate">
+          <a href="../home/HomePage.html" class="hover:text-primary" data-design-text-token="label-sm">Home</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-ink-charcoal" data-design-text-token="label-sm">About Us</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 2. EDITORIAL MAGAZINE HERO (Asymmetric Split) -->
+    <section id="about-hero" class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x py-section-sm lg:py-section-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+          <span class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint border border-primary/20 font-label text-label-md" data-design-text-token="label-md">
+            <span>Our Heritage • Greater Kailash, New Delhi</span>
+          </span>
+
+          <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-ink-charcoal text-balance" data-design-text-token="display-xl">
+            Built on neighborhood trust, backed by clinical rigor.
+          </h1>
+
+          <p class="font-body text-body-lg text-muted-slate max-w-prose text-pretty" data-design-text-token="body-lg">
+            Since 2011, Medora Apothecary has operated as a licensed, pharmacist-led dispensary in South Delhi—combining personal care with computerized batch traceability, automated cold-chain monitoring, and direct authorized-distributor sourcing.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#standards" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-forest-pine text-on-forest-pine font-label text-label-lg hover:opacity-90 transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span>Inspect Quality Standards</span>
+              <span class="material-symbols-outlined text-on-forest-pine" aria-hidden="true">arrow_downward</span>
+            </a>
+            <a href="../medicines/MedicinesListing.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-card-surface text-ink-charcoal border border-border-architectural font-label text-label-lg hover:bg-stone-surface transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span>Browse Live Catalog</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Architectural Photography Collage -->
+        <div class="lg:col-span-6 grid grid-cols-12 gap-gutter-md items-stretch">
+          <div class="col-span-8 bg-card-surface border border-border-architectural rounded-xl overflow-hidden flex flex-col">
+            <img src="images/image_1.png" alt="Medora Apothecary main dispensary counter in Greater Kailash" class="w-full h-[360px] object-cover">
+            <div class="px-gutter-md py-gutter-sm bg-stone-surface border-t border-border-architectural flex items-center justify-between">
+              <span class="font-label text-label-sm text-ink-charcoal" data-design-text-token="label-sm">GK-II Main Dispensary</span>
+              <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">Est. 2011</span>
+            </div>
+          </div>
+
+          <div class="col-span-4 flex flex-col gap-gutter-md">
+            <div class="flex-1 bg-card-surface border border-border-architectural rounded-xl overflow-hidden flex flex-col">
+              <img src="images/image_2.png" alt="Pharmacist verifying medicine batch barcodes at sorting counter" class="w-full h-full min-h-[220px] object-cover">
+            </div>
+            <div class="bg-forest-pine text-on-forest-pine rounded-xl p-gutter-md border border-border-architectural flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary-tint" data-design-text-token="label-sm">Daily Protocol</span>
+              <p class="font-headline text-headline-sm text-on-forest-pine leading-snug" data-design-text-token="headline-sm">100% Barcode Batch Audit</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. IMPACT & HERITAGE STRIP (4 Color-Accented Stat Blocks) -->
+    <section aria-label="Impact and Heritage" class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x pb-section-lg">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <div class="bg-forest-pine text-on-forest-pine border border-forest-pine rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-primary-tint" data-design-text-token="label-sm">Continuous Service</span>
+          <p class="font-headline text-kpi-lg text-on-forest-pine tabular-nums" data-design-text-token="kpi-lg">15+ Years</p>
+          <p class="font-body text-body-sm text-primary-tint" data-design-text-token="body-sm">Serving Delhi households &amp; clinics</p>
+        </div>
+
+        <div class="bg-primary-tint text-on-primary-tint border border-border-architectural rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Live Inventory</span>
+          <p class="font-headline text-kpi-lg text-on-primary-tint tabular-nums" data-design-text-token="kpi-lg">12,480+</p>
+          <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Verified medicines &amp; surgical SKUs</p>
+        </div>
+
+        <div class="bg-amber-tint text-on-amber-tint border border-border-architectural rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-amber-tint" data-design-text-token="label-sm">Community Reach</span>
+          <p class="font-headline text-kpi-lg text-on-amber-tint tabular-nums" data-design-text-token="kpi-lg">48,000+</p>
+          <p class="font-body text-body-sm text-ink-charcoal" data-design-text-token="body-sm">Families served across South Delhi</p>
+        </div>
+
+        <div class="bg-terracotta-tint text-on-terracotta-tint border border-border-architectural rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-terracotta-tint" data-design-text-token="label-sm">Quality Benchmark</span>
+          <p class="font-headline text-kpi-lg text-on-terracotta-tint tabular-nums" data-design-text-token="kpi-lg">99.4%</p>
+          <p class="font-body text-body-sm text-ink-charcoal" data-design-text-token="body-sm">Genuine batch audit compliance</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OUR STORY & INTERACTIVE HORIZONTAL TIMELINE (2011 -> 2016 -> 2021 -> 2026) -->
+    <section class="bg-stone-surface border-y border-border-architectural py-section-lg">
+      <div class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <h2 class="font-headline text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">Our Story: 2011 to 2026</h2>
+            <p class="font-body text-body-md text-muted-slate mt-gutter-xs" data-design-text-token="body-md">From a single neighborhood chemist counter to a cold-chain verified digital apothecary.</p>
+          </div>
+          <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Select a milestone to inspect details</span>
+        </div>
+
+        <!-- Horizontal Hairline-Linked Milestone Cards -->
+        <div class="relative">
+          <div class="hidden lg:block absolute top-[28px] left-0 right-0 h-px bg-border-architectural" aria-hidden="true"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg relative z-10">
+            <button type="button" onclick="selectMilestone(&#39;2011&#39;)" id="milestone-btn-2011" class="text-left bg-card-surface border-2 border-primary rounded-xl p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-kpi-lg text-primary tabular-nums" data-design-text-token="kpi-lg">2011</span>
+                <span class="w-3 h-3 rounded-full bg-primary" aria-hidden="true"></span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Founded in GK-II</h3>
+              <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Opened as a 400 sq. ft. family chemist shop with Form 20/21 retail licensing.</p>
+            </button>
+
+            <button type="button" onclick="selectMilestone(&#39;2016&#39;)" id="milestone-btn-2016" class="text-left bg-card-surface border border-border-architectural hover:border-primary rounded-xl p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-kpi-lg text-ink-charcoal tabular-nums" data-design-text-token="kpi-lg">2016</span>
+                <span class="w-3 h-3 rounded-full bg-border-architectural" aria-hidden="true"></span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">2°C–8°C Cold Chain</h3>
+              <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Installed dual-compressor medical refrigerators with continuous digital thermal logs.</p>
+            </button>
+
+            <button type="button" onclick="selectMilestone(&#39;2021&#39;)" id="milestone-btn-2021" class="text-left bg-card-surface border border-border-architectural hover:border-primary rounded-xl p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-kpi-lg text-ink-charcoal tabular-nums" data-design-text-token="kpi-lg">2021</span>
+                <span class="w-3 h-3 rounded-full bg-border-architectural" aria-hidden="true"></span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">45-Min Local Dispatch</h3>
+              <p class="font-body text-body-sm text-muted-slate text-balance" data-design-text-token="body-sm">Launched insulated rider delivery for chronic-care refills across South Delhi.</p>
+            </button>
+
+            <button type="button" onclick="selectMilestone(&#39;2026&#39;)" id="milestone-btn-2026" class="text-left bg-card-surface border border-border-architectural hover:border-primary rounded-xl p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-kpi-lg text-ink-charcoal tabular-nums" data-design-text-token="kpi-lg">2026</span>
+                <span class="w-3 h-3 rounded-full bg-border-architectural" aria-hidden="true"></span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Live Digital Catalog</h3>
+              <p class="font-body text-body-sm text-muted-slate text-balance" data-design-text-token="body-sm">Real-time batch &amp; salt lookup across 12,480+ verified SKUs synced every 10 mins.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Milestone Detail Note -->
+        <div id="milestone-detail" class="mt-gutter-lg bg-card-surface border border-border-architectural rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <p class="font-body text-body-md text-ink-charcoal" data-design-text-token="body-md">
+            <strong>2011 Milestone:</strong> Dr. Rajesh Verma established Medora&#39;s first counter at M-14 Greater Kailash Part II with a strict rule: zero unverified wholesale sourcing.
+          </p>
+          <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">DL-20/ND/2011</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. QUALITY & HANDLING STANDARDS (4-Card Grid with Architectural Left-Border Accents) -->
+    <section id="standards" class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x py-section-lg">
+      <div class="mb-gutter-xl">
+        <h2 class="font-headline text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">Quality &amp; Handling Standards</h2>
+        <p class="font-body text-body-md text-muted-slate mt-gutter-xs" data-design-text-token="body-md">Four non-negotiable clinical protocols governing every strip, vial, and device we dispense.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Emerald Accent -->
+        <div class="bg-card-surface border border-border-architectural border-l-4 border-l-primary rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm" data-design-text-token="label-sm">Supply Chain</span>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">verified</span>
+          </div>
+          <h3 class="font-headline text-headline-md text-ink-charcoal" data-design-text-token="headline-md">Direct Authorized Distributors</h3>
+          <p class="font-body text-body-md text-muted-slate" data-design-text-token="body-md">
+            Every SKU is procured exclusively from manufacturer-authorized C&amp;F agents and stockists—eliminating grey-market or unverified intermediaries.
+          </p>
+        </div>
+
+        <!-- Cerulean Accent -->
+        <div class="bg-card-surface border border-border-architectural border-l-4 border-l-cerulean-blue rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-cerulean-tint text-on-cerulean-tint font-label text-label-sm" data-design-text-token="label-sm">Biologics &amp; Insulin</span>
+            <span class="material-symbols-outlined text-cerulean-blue" aria-hidden="true">ac_unit</span>
+          </div>
+          <h3 class="font-headline text-headline-md text-ink-charcoal" data-design-text-token="headline-md">Automated 2°C–8°C Cold Chain Logging</h3>
+          <p class="font-body text-body-md text-muted-slate" data-design-text-token="body-md">
+            Continuous digital sensors record refrigerator temperatures at 5-minute intervals with instant SMS alerts and battery-backed power redundancy.
+          </p>
+        </div>
+
+        <!-- Amber Accent -->
+        <div class="bg-card-surface border border-border-architectural border-l-4 border-l-amber-turmeric rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-amber-tint text-on-amber-tint font-label text-label-sm" data-design-text-token="label-sm">Inventory Hygiene</span>
+            <span class="material-symbols-outlined text-amber-turmeric" aria-hidden="true">event_available</span>
+          </div>
+          <h3 class="font-headline text-headline-md text-ink-charcoal" data-design-text-token="headline-md">Zero-Tolerance Expiry Screening</h3>
+          <p class="font-body text-body-md text-muted-slate" data-design-text-token="body-md">
+            Our POS system automatically quarantines any batch within 90 days of expiry—ensuring patients always receive fresh, full-potency stock.
+          </p>
+        </div>
+
+        <!-- Terracotta Accent -->
+        <div class="bg-card-surface border border-border-architectural border-l-4 border-l-accent-terracotta rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-terracotta-tint text-on-terracotta-tint font-label text-label-sm" data-design-text-token="label-sm">Clinical Ethics</span>
+            <span class="material-symbols-outlined text-accent-terracotta" aria-hidden="true">gavel</span>
+          </div>
+          <h3 class="font-headline text-headline-md text-ink-charcoal" data-design-text-token="headline-md">Prescription-First Schedule H Compliance</h3>
+          <p class="font-body text-body-md text-muted-slate" data-design-text-token="body-md">
+            Antibiotics, cardiac drugs, and Schedule H/H1 therapies are dispensed strictly against valid registered medical practitioner prescriptions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INSIDE OUR PHARMACY PHOTO GALLERY (Asymmetric 3-Photo Bento Grid) -->
+    <section class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x pb-section-lg">
+      <div class="mb-gutter-xl">
+        <h2 class="font-headline text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">Inside Our Pharmacy</h2>
+        <p class="font-body text-body-md text-muted-slate mt-gutter-xs" data-design-text-token="body-md">A look inside our climate-controlled dispensary at Greater Kailash Part II.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+        <figure class="lg:col-span-6 bg-card-surface border border-border-architectural rounded-xl overflow-hidden flex flex-col">
+          <img src="images/image_3.png" alt="Air-conditioned medicine storage racks at Medora" class="w-full h-[300px] object-cover">
+          <figcaption class="p-gutter-md bg-stone-surface border-t border-border-architectural">
+            <p class="font-label text-label-md text-ink-charcoal" data-design-text-token="label-md">Climate-Controlled Storage Racks</p>
+            <p class="font-body text-body-sm text-muted-slate mt-gutter-xs" data-design-text-token="body-sm">Maintained at 20°C–23°C year-round with barcode-indexed aisles.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="lg:col-span-3 bg-card-surface border border-border-architectural rounded-xl overflow-hidden flex flex-col">
+          <img src="images/image_4.png" alt="Digital 2 to 8 degrees Celsius cold-chain refrigerator" class="w-full h-[300px] object-cover">
+          <figcaption class="p-gutter-md bg-stone-surface border-t border-border-architectural flex-1">
+            <p class="font-label text-label-md text-ink-charcoal" data-design-text-token="label-md">2°C–8°C Cold-Chain Unit</p>
+            <p class="font-body text-body-sm text-muted-slate mt-gutter-xs" data-design-text-token="body-sm">Dedicated insulin &amp; vaccine logger.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="lg:col-span-3 bg-card-surface border border-border-architectural rounded-xl overflow-hidden flex flex-col">
+          <img src="images/image_5.png" alt="Private pharmacist consultation desk" class="w-full h-[300px] object-cover">
+          <figcaption class="p-gutter-md bg-stone-surface border-t border-border-architectural flex-1">
+            <p class="font-label text-label-md text-ink-charcoal" data-design-text-token="label-md">Pharmacist Consultation Desk</p>
+            <p class="font-body text-body-sm text-muted-slate mt-gutter-xs" data-design-text-token="body-sm">Private dosage &amp; interaction guidance.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7. LEADERSHIP & ETHICS STATEMENT BLOCK -->
+    <section class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x pb-section-lg">
+      <div class="bg-forest-pine text-on-forest-pine rounded-xl p-gutter-xl lg:p-section-sm border border-border-architectural flex flex-col gap-gutter-lg">
+        <span class="inline-flex self-start items-center px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Founder&#39;s Ethics Pledge</span>
+
+        <blockquote class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-forest-pine max-w-4xl text-balance" data-design-text-token="headline-lg">
+          “A neighborhood pharmacy is not a warehouse. Every prescription we fill carries a family&#39;s trust—so we never compromise on cold-chain integrity, batch provenance, or honest pharmacist counsel.”
+        </blockquote>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-lg pt-gutter-md border-t border-primary/40">
+          <div>
+            <p class="font-label text-label-lg text-on-forest-pine" data-design-text-token="label-lg">— Dr. Rajesh Verma, M.Pharm</p>
+            <p class="font-body text-body-sm text-primary-tint tabular-nums" data-design-text-token="body-sm">Founder &amp; Chief Pharmacist • Delhi Pharmacy Council Reg: DPC/2011/08412</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="../home/HomePage.html#licences" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-lg hover:opacity-90 transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span>Verify Our Drug Licences</span>
+              <span class="material-symbols-outlined text-on-accent-terracotta" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../home/HomePage.html#pharmacist" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-card-surface text-ink-charcoal font-label text-label-lg hover:bg-stone-surface transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span>Meet Our Pharmacists</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SHARED EDITORIAL FOOTER -->
+  <footer id="contact" class="bg-forest-pine text-on-forest-pine border-t border-primary/30">
+    <div class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x py-section-lg">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl pb-section-sm border-b border-primary/30">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <svg width="28" height="28" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1"></rect>
+              <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6"></path>
+            </svg>
+            <span class="font-headline text-headline-md text-on-forest-pine" data-design-text-token="headline-md">Medora</span>
+          </div>
+          <p class="font-body text-body-sm text-primary-tint" data-design-text-token="body-sm">
+            Medora Apothecary &amp; Retail Pharmacy. Batch-verified prescription dispensing and cold-chain care in New Delhi since 2011.
+          </p>
+          <div class="flex flex-col gap-gutter-xs font-label text-label-sm text-primary-tint tabular-nums">
+            <span data-design-text-token="label-sm">Form 20: DL-20/ND/2026/048192</span>
+            <span data-design-text-token="label-sm">Form 21: DL-21/ND/2026/048193</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-headline-sm text-on-forest-pine mb-gutter-xs" data-design-text-token="headline-sm">Pharmacy</h3>
+          <a href="../home/HomePage.html" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Home</a>
+          <a href="#about-hero" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">About Us</a>
+          <a href="../medicines/MedicinesListing.html" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Medicine Listing</a>
+          <a href="../medicine-details/MedicineDetails.html" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Medicine Details</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-headline-sm text-on-forest-pine mb-gutter-xs" data-design-text-token="headline-sm">Clinical &amp; Trust</h3>
+          <a href="../home/HomePage.html#licences" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Licence Details</a>
+          <a href="../home/HomePage.html#pharmacist" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Pharmacist Details</a>
+          <a href="#contact" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Contact Us</a>
+          <a href="#store-location" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Store Location</a>
+        </div>
+
+        <div id="store-location" class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-headline-sm text-on-forest-pine mb-gutter-xs" data-design-text-token="headline-sm">Store &amp; Legal</h3>
+          <p class="font-body text-body-sm text-primary-tint" data-design-text-token="body-sm">
+            M-14, Ground Floor, Greater Kailash Part II, New Delhi 110048
+          </p>
+          <p class="font-label text-label-sm text-on-forest-pine tabular-nums" data-design-text-token="label-sm">Daily: 8:00 AM – 11:00 PM</p>
+          <a href="#privacy" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine mt-gutter-xs" data-design-text-token="body-sm">Privacy Policy</a>
+          <a href="#terms" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Terms &amp; Conditions</a>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-label text-label-sm text-primary-tint" data-design-text-token="label-sm">© 2026 Medora Apothecary &amp; Retail Pharmacy. All rights reserved.</p>
+        <p class="font-label text-label-sm text-primary-tint tabular-nums" data-design-text-token="label-sm">Emergency Desk: +91 11 4082 9100</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var milestoneData = {
+      '2011': {
+        text: '<strong>2011 Milestone:</strong> Dr. Rajesh Verma established Medora\'s first counter at M-14 Greater Kailash Part II with a strict rule: zero unverified wholesale sourcing.',
+        code: 'DL-20/ND/2011'
+      },
+      '2016': {
+        text: '<strong>2016 Milestone:</strong> Upgraded to hospital-grade 2°C–8°C cold-chain refrigeration with automated digital logging for insulin and biologic therapies.',
+        code: 'COLD-CHAIN-ISO'
+      },
+      '2021': {
+        text: '<strong>2021 Milestone:</strong> Introduced 45-minute insulated rider dispatch across South Delhi, serving senior citizens and chronic-care households.',
+        code: 'DISPATCH-GK2'
+      },
+      '2026': {
+        text: '<strong>2026 Milestone:</strong> Launched our live digital stock &amp; salt-composition catalog synced every 10 minutes across 12,480+ verified SKUs.',
+        code: 'DL-20/21B: ND/2026/048192'
+      }
+    };
+
+    function selectMilestone(year) {
+      var years = ['2011', '2016', '2021', '2026'];
+      for (var i = 0; i < years.length; i++) {
+        var y = years[i];
+        var btn = document.getElementById('milestone-btn-' + y);
+        var isSelected = (y === year);
+        btn.className = isSelected
+          ? 'text-left bg-card-surface border-2 border-primary rounded-xl p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change'
+          : 'text-left bg-card-surface border border-border-architectural hover:border-primary rounded-xl p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change';
+      }
+      var detail = document.getElementById('milestone-detail');
+      detail.innerHTML = '<p class="font-body text-body-md text-ink-charcoal" data-design-text-token="body-md">' + milestoneData[year].text + '</p><span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">' + milestoneData[year].code + '</span>';
+    }
+  </script>
+
+
+</body></html>

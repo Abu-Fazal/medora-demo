@@ -21,7 +21,8 @@ fonts: ["Poppins", "Geist"]
   - Generic centered SaaS hero layouts with two bland pills or identical 3-column icon-in-circle grids.
   - `Lorem ipsum` copy or fake placeholder metrics — use realistic Indian pharmacy data (Form 20/21 licence IDs, salts, batch numbers, ₹ MRP/PTR/PTC).
   - Adding any font other than **Poppins** and **Geist**.
-  - Inventing standalone screens outside the exact route map in Section 8.
+  - Writing normal/custom CSS stylesheets (`.css`, `.scss`, `.sass`, `.less`) for components or layouts — **Tailwind CSS + PostCSS only** (only the single Tailwind entry `src/styles/index.css` is permitted).
+  - Inventing standalone screens outside the exact route map in Section 7.
 
 ---
 
@@ -189,15 +190,18 @@ Updated from the raw Stitch file to support the requested **animated client demo
 ## 6. Tech Stack & Demo Architecture
 
 - **Framework:** React + Vite + React Router
-- **Styling & Fonts:** Plain CSS Variables (`Poppins`, `Geist`) + Lucide React icons
-- **Zero-Backend Data Layer:** Dummy JSON seeds + `localStorage` persistence wrapper (`src/data/store.js`) with a **"Reset Demo Data"** button in Settings.
+- **Styling & Fonts:** **Tailwind CSS v3 + PostCSS + Autoprefixer only** (`tailwind.config.js` mapping all exact WCAG color/typography/spacing/radius tokens + `postcss.config.js` + single entry `src/styles/index.css`). Zero standalone component `.css` files. Fonts: `Poppins` + `Geist` + Lucide React icons.
+- **Zero-Backend Data Layer:** Dummy JSON seeds + `localStorage` persistence wrapper (`src/core/storage/storage.adapter.js`) with a **"Reset Demo Data"** button in Settings.
 - **Animations:** `lenis`, `motion` (Framer Motion), `gsap` (`ScrollTrigger`, custom eases)
 - **Utilities:** `recharts` (dashboard & scan graphs), `qrcode.react` (PNG/SVG QR & print poster), `papaparse` (CSV bulk import/export), `react-hot-toast` (action feedback)
 - **Deployment:** Vercel or Netlify (static SPA rewrite config)
 
 ```text
+tailwind.config.js   # Exact WCAG tokens, Poppins + Geist, 4px/8px grid
+postcss.config.js    # PostCSS pipeline (tailwindcss + autoprefixer)
 src/
-├── styles/          # tokens.css, global.css, animations.css
+├── styles/
+│   └── index.css    # ONLY allowed CSS file (@tailwind base/components/utilities + @media print)
 ├── data/            # seedData.js (realistic Indian pharmacy JSON), storage.js (CRUD helpers)
 ├── hooks/           # useLenis.js, useStore.js, useGsapReveal.js
 ├── components/

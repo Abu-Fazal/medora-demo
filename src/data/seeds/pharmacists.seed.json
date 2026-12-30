@@ -1,0 +1,82 @@
+[
+  {
+    "pharmacistId": "ph_verma",
+    "branchId": "branch_gk2",
+    "name": "Dr. Rajesh Verma",
+    "roleTitle": "Chief Dispensing Pharmacist & Clinical Lead",
+    "qualification": "M.Pharm (Clinical)",
+    "regNo": "DL/SPC/2014/09184",
+    "council": "Delhi State Pharmacy Council",
+    "photoUrl": "/images/pharmacist-verma.png",
+    "experienceYrs": 15,
+    "languages": ["Hindi", "English"],
+    "specializations": ["Diabetes Counseling", "Pediatric Dosing", "Drug Interactions"],
+    "shiftSummary": "Mon-Sat: 9:00 AM - 5:00 PM",
+    "isPrimaryPublic": true,
+    "publicVisible": true,
+    "onDutyNow": true,
+    "certificateFile": "DPC_Reg_DrVerma.pdf",
+    "shifts": [
+      { "day": "Monday", "slot": "Morning" },
+      { "day": "Tuesday", "slot": "Morning" },
+      { "day": "Wednesday", "slot": "Morning" },
+      { "day": "Friday", "slot": "Morning" },
+      { "day": "Saturday", "slot": "Morning" }
+    ]
+  },
+  {
+    "pharmacistId": "ph_nair",
+    "branchId": "branch_gk2",
+    "name": "Priya Nair",
+    "roleTitle": "Senior Duty Pharmacist",
+    "qualification": "B.Pharm",
+    "regNo": "DL/SPC/2019/14820",
+    "council": "Delhi State Pharmacy Council",
+    "photoUrl": "/images/pharmacist-nair.png",
+    "experienceYrs": 7,
+    "languages": ["English", "Hindi", "Malayalam"],
+    "specializations": ["Maternal Care", "Pediatric Rx", "Dermatology Counseling"],
+    "shiftSummary": "Daily: 2:00 PM - 10:00 PM",
+    "isPrimaryPublic": false,
+    "publicVisible": true,
+    "onDutyNow": false,
+    "certificateFile": "DPC_Reg_PriyaNair.pdf",
+    "shifts": [
+      { "day": "Monday", "slot": "Evening" },
+      { "day": "Monday", "slot": "Night" },
+      { "day": "Tuesday", "slot": "Evening" },
+      { "day": "Tuesday", "slot": "Night" },
+      { "day": "Wednesday", "slot": "Evening" },
+      { "day": "Wednesday", "slot": "Night" },
+      { "day": "Thursday", "slot": "Evening" },
+      { "day": "Thursday", "slot": "Night" },
+      { "day": "Friday", "slot": "Evening" },
+      { "day": "Friday", "slot": "Night" },
+      { "day": "Saturday", "slot": "Night" },
+      { "day": "Sunday", "slot": "Evening" }
+    ]
+  },
+  {
+    "pharmacistId": "ph_mehta",
+    "branchId": "branch_gk2",
+    "name": "Arvind Mehta",
+    "roleTitle": "Inventory & Cold-Chain Lead",
+    "qualification": "D.Pharm",
+    "regNo": "DL/SPC/2017/11209",
+    "council": "Delhi State Pharmacy Council",
+    "photoUrl": "/images/pharmacist-mehta.png",
+    "experienceYrs": 9,
+    "languages": ["Hindi", "English", "Punjabi"],
+    "specializations": ["2C-8C Biologics", "FEFO Expiry Audits", "Surgical Devices"],
+    "shiftSummary": "Morning: 8:00 AM - 4:00 PM",
+    "isPrimaryPublic": false,
+    "publicVisible": true,
+    "onDutyNow": true,
+    "certificateFile": "DPC_Reg_ArvindMehta.pdf",
+    "shifts": [
+      { "day": "Thursday", "slot": "Morning" },
+      { "day": "Saturday", "slot": "Evening" },
+      { "day": "Sunday", "slot": "Morning" }
+    ]
+  }
+]

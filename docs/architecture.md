@@ -46,19 +46,19 @@ medora-pharmacy/
 ├── ANIMATION.md
 ├── ARCHITECTURE.md
 ├── index.html
+├── postcss.config.js            # PostCSS pipeline (tailwindcss + autoprefixer)
+├── tailwind.config.js           # All Medora WCAG colors, Poppins + Geist, 4px/8px spacing
 ├── vite.config.js               # Manual chunk splitting (vendor, charts, motion)
 ├── public/
 │   ├── favicon.svg
 │   ├── robots.txt
-│   └── images/                  # Optimized WebP placeholders (lazy-loaded)
+│   └── images/                  # Optimized WebP/PNG assets (lazy-loaded)
 └── src/
     ├── main.jsx
     ├── App.jsx                  # Router + Lazy Routes + Suspense + ErrorBoundary
     │
     ├── styles/
-    │   ├── tokens.css           # Exact colors, Poppins + Geist, 4px/8px grid
-    │   ├── global.css           # Reset, typography, tabular-nums, print styles
-    │   └── print-qr.css         # @media print rules for A4/A5 Counter QR Poster
+    │   └── index.css            # ONLY allowed CSS file (@tailwind directives, :root vars, @media print)
     │
     ├── core/                    # Shared infrastructure (zero feature coupling)
     │   ├── config/
@@ -136,6 +136,9 @@ medora-pharmacy/
         ├── dashboard/           # AdminDashboard + KPI cards + Recharts + Alerts
         └── settings/            # AdminSettings (Theme, RBAC, Password, Logs, Backup)
 ```
+
+**Styling Contract (Tailwind CSS + PostCSS Only):**
+All components, layouts, and pages MUST be styled exclusively with **Tailwind CSS utility classes** processed through PostCSS (`postcss.config.js` + `tailwind.config.js`). Creating normal/custom `.css`, `.scss`, `.sass`, or `.less` files outside the single whitelisted entry `src/styles/index.css` is strictly blocked by repository guardrails.
 
 ---
 

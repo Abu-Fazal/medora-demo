@@ -1,0 +1,685 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter QR Code Studio — Medora Admin Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page-canvas': '#FAF9F6',
+        'card-surface': '#FFFFFF',
+        'stone-surface': '#F1EFEA',
+        'border-architectural': '#E4E2DC',
+        'forest-pine': '#0B2E26',
+        'on-forest-pine': '#FFFFFF',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E6F4F1',
+        'on-primary-tint': '#0B2E26',
+        'accent-terracotta': '#E04F33',
+        'on-accent-terracotta': '#111817',
+        'terracotta-tint': '#FDECE8',
+        'on-terracotta-tint': '#111817',
+        'amber-turmeric': '#D97706',
+        'on-amber-turmeric': '#111817',
+        'amber-tint': '#FEF3C7',
+        'on-amber-tint': '#111817',
+        'cerulean-blue': '#0284C7',
+        'on-cerulean-blue': '#131313',
+        'cerulean-tint': '#E0F2FE',
+        'on-cerulean-tint': '#111817',
+        'ink-charcoal': '#111817',
+        'muted-slate': '#52605C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-x': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'kpi': ['"Poppins"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'kpi-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .studio-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(228, 226, 220, 0.7) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(228, 226, 220, 0.7) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-page-canvas text-ink-charcoal font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- PERSISTENT LEFT SIDEBAR (Fixed 248px, #0B2E26 Deep Forest Pine) -->
+  <aside class="w-[248px] shrink-0 bg-forest-pine text-on-forest-pine border-r border-primary/30 flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="h-16 px-gutter-lg border-b border-primary/30 flex items-center gap-gutter-sm">
+        <svg width="30" height="30" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1"></rect>
+          <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-on-forest-pine leading-none" data-design-text-token="headline-sm">Medora</span>
+          <span class="font-label text-label-sm text-primary-tint leading-none mt-1" data-design-text-token="label-sm">Admin Console</span>
+        </div>
+      </div>
+
+      <!-- Sidebar Nav Links (12-Item Exact Navigation) -->
+      <nav aria-label="Admin Navigation" class="py-gutter-md px-gutter-sm flex flex-col gap-0.5">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-store-profile/AdminStoreProfile.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">storefront</span>
+          <span>Store Profile</span>
+        </a>
+        <a href="../admin-licences/AdminLicences.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+          <span>Drug Licence</span>
+        </a>
+        <a href="../admin-pharmacists/AdminPharmacists.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">badge</span>
+          <span>Pharmacist</span>
+        </a>
+        <a href="../admin-medicines/AdminMedicines.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">medication</span>
+          <span>Medicines</span>
+        </a>
+        <a href="../admin-stock/AdminStock.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">inventory_2</span>
+            <span>Inventory / Stock</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-terracotta-tint text-on-terracotta-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14</span>
+        </a>
+        <a href="../admin-medicines/AdminMedicines.html#pricing" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sell</span>
+          <span>Pricing</span>
+        </a>
+        <a href="#qr-studio-top" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-r-lg border-l-4 border-primary bg-primary/25 text-on-forest-pine font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-primary-tint text-label-lg" aria-hidden="true">qr_code_2</span>
+          <span>QR Code</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html#section-modules" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">web</span>
+          <span>Page Builder</span>
+        </a>
+        <a href="../admin-store-profile/AdminStoreProfile.html#store-photos" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">photo_library</span>
+          <span>Media Library</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html#section-seo" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">search</span>
+          <span>SEO Settings</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">tune</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-primary/30">
+      <div class="bg-card-surface/10 border border-primary/40 rounded-lg p-gutter-sm flex items-center gap-gutter-sm">
+        <img src="images/image_1.png" alt="Dr. R. K. Verma" class="w-9 h-9 rounded-lg object-cover border border-primary/40 shrink-0">
+        <div class="min-w-0 flex-1">
+          <span class="font-label text-label-sm text-on-forest-pine truncate block" data-design-text-token="label-sm">Dr. R. K. Verma</span>
+          <span class="font-body text-[11px] text-primary-tint truncate block">Chief Pharmacist</span>
+        </div>
+        <a href="../admin-login/AdminLogin.html" aria-label="Sign out" class="text-primary-tint hover:text-on-forest-pine">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT MAIN SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- 64px TOP BAR -->
+    <header class="h-16 bg-page-canvas border-b border-border-architectural px-gutter-xl flex items-center justify-between gap-gutter-lg sticky top-0 z-30">
+      <div class="relative w-full max-w-[380px]">
+        <span class="material-symbols-outlined text-muted-slate text-label-lg absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+        <input type="text" placeholder="Search QR presets or scan logs... (⌘K)" aria-label="Search QR presets" class="w-full rounded border border-border-architectural bg-card-surface pl-10 pr-gutter-md py-1.5 font-body text-body-sm text-ink-charcoal placeholder:text-muted-slate focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="../medicines/MedicinesListing.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+          <span>Public /medicines Live</span>
+        </a>
+
+        <button type="button" aria-label="Notifications" class="relative w-9 h-9 rounded border border-border-architectural bg-card-surface flex items-center justify-center text-ink-charcoal hover:bg-stone-surface">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-accent-terracotta absolute top-1.5 right-1.5" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" onclick="showQrToast(&#39;Print bundle (PDF + SVG + PNG) queued for export.&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-on-accent-terracotta text-label-md" aria-hidden="true">folder_zip</span>
+          <span data-design-text-token="label-md">Download Print Bundle</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main id="qr-studio-top" class="flex-1 p-gutter-xl flex flex-col gap-6">
+
+      <!-- PAGE HEADER -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">
+            Counter QR Code Studio
+          </h1>
+          <p class="font-body text-body-md text-muted-slate mt-gutter-xs" data-design-text-token="body-md">
+            Manage automatic counter QR codes, destination URLs, branded standees &amp; scan analytics
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span id="qr-toast" hidden class="px-gutter-sm py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm" role="status" data-design-text-token="label-sm">
+            Print PDF ready.
+          </span>
+        </div>
+      </div>
+
+      <!-- 2-COLUMN INTERACTIVE BUILDER LAYOUT -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+
+        <!-- LEFT CONTROL PANEL (xl:col-span-6) -->
+        <section aria-label="QR Code Configuration" class="xl:col-span-6 bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+
+            <!-- 1. AUTOMATIC QR GENERATION STATUS + REGENERATE QR -->
+            <div class="bg-stone-surface border border-border-architectural rounded-lg p-gutter-md flex flex-col gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm inline-flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+                    <span>Automatic QR Generation: Active</span>
+                  </span>
+                  <span class="font-label text-label-sm text-muted-slate tabular-nums">v2.4 • ECC-H</span>
+                </div>
+                <div class="relative">
+                  <button type="button" onclick="toggleRegenWarning()" title="Warning: Regenerating invalidates old printed QR posters" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-accent-terracotta/40 bg-terracotta-tint text-on-terracotta-tint font-label text-label-sm hover:opacity-90">
+                    <span class="material-symbols-outlined text-label-md text-accent-terracotta" aria-hidden="true">refresh</span>
+                    <span>Regenerate QR</span>
+                  </button>
+                </div>
+              </div>
+              <div id="regen-warning" hidden class="bg-amber-tint border border-amber-turmeric/40 rounded px-3 py-2 flex items-center justify-between gap-2">
+                <span class="font-body text-[12px] text-on-amber-tint">Warning: Regenerating replaces the active QR token and invalidates old counter prints.</span>
+                <button type="button" onclick="confirmRegen()" class="px-2.5 py-1 rounded bg-forest-pine text-on-forest-pine font-label text-[11px] shrink-0">Confirm</button>
+              </div>
+            </div>
+
+            <!-- 2. QR DESTINATION MANAGEMENT DROPDOWN & EDITABLE URL FIELD -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="block font-label text-label-sm text-ink-charcoal" data-design-text-token="label-sm">2. QR Destination Management</span>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <div class="sm:col-span-5">
+                  <label for="qr-dest-select" class="sr-only">QR Destination Preset</label>
+                  <select id="qr-dest-select" onchange="selectDestPreset(this.value)" class="w-full rounded border border-border-architectural bg-page-canvas px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="home">Home Page</option>
+                    <option value="stock" selected>Live Stock (/medicines)</option>
+                    <option value="licences">Drug Licences (/licences)</option>
+                    <option value="whatsapp">WhatsApp Rx Desk</option>
+                    <option value="location">Store Location</option>
+                    <option value="custom">Custom URL</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-7 flex items-center gap-2">
+                  <label for="qr-target-url" class="sr-only">Website URL at Counter</label>
+                  <input id="qr-target-url" type="url" value="https://medoraapothecary.in/medicines" oninput="syncPoster()" class="flex-1 rounded border border-border-architectural bg-page-canvas px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                  <button type="button" onclick="copyUrl()" aria-label="Copy Target URL" class="px-3 py-2 rounded border border-border-architectural bg-card-surface text-ink-charcoal hover:bg-stone-surface inline-flex items-center gap-1 font-label text-label-sm">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">content_copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. STORE BRANDING CONTROLS -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="block font-label text-label-sm text-ink-charcoal" data-design-text-token="label-sm">3. Store Branding Controls</span>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div class="bg-stone-surface border border-border-architectural rounded-lg p-gutter-sm flex items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-ink-charcoal" data-design-text-token="label-sm">Include Store Logo</span>
+                  <button type="button" onclick="toggleLogoCenter(this)" role="switch" aria-checked="true" aria-label="Include store logo" class="inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end shrink-0">
+                    <span class="w-4 h-4 rounded-full bg-card-surface block"></span>
+                  </button>
+                </div>
+                <div class="bg-stone-surface border border-border-architectural rounded-lg p-gutter-sm flex items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-ink-charcoal truncate" data-design-text-token="label-sm">Store Name &amp; DL Footer</span>
+                  <button type="button" onclick="toggleDlFooter(this)" role="switch" aria-checked="true" aria-label="Store Name and Drug Licence No. footer" class="inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end shrink-0">
+                    <span class="w-4 h-4 rounded-full bg-card-surface block"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-center pt-1">
+                <div>
+                  <span class="block font-label text-label-sm text-muted-slate mb-1.5">Brand Color Swatch</span>
+                  <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="setTheme(&#39;#0B2E26&#39;, &#39;#E6F4F1&#39;, this)" aria-label="Deep Forest Pine #0B2E26" class="swatch-btn w-8 h-8 rounded-full bg-forest-pine ring-2 ring-offset-2 ring-primary"></button>
+                    <button type="button" onclick="setTheme(&#39;#0F766E&#39;, &#39;#E6F4F1&#39;, this)" aria-label="Clinical Emerald #0F766E" class="swatch-btn w-8 h-8 rounded-full bg-primary border border-border-architectural"></button>
+                    <button type="button" onclick="setTheme(&#39;#E04F33&#39;, &#39;#FDECE8&#39;, this)" aria-label="Signal Terracotta #E04F33" class="swatch-btn w-8 h-8 rounded-full bg-accent-terracotta border border-border-architectural"></button>
+                    <button type="button" onclick="setTheme(&#39;#111817&#39;, &#39;#F1EFEA&#39;, this)" aria-label="Ink Charcoal #111817" class="swatch-btn w-8 h-8 rounded-full bg-ink-charcoal border border-border-architectural"></button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="qr-format-select" class="block font-label text-label-sm text-muted-slate mb-1.5">Poster Format</label>
+                  <select id="qr-format-select" onchange="updateFormatBadge()" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-1.5 font-body text-body-sm text-ink-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="A5 Counter Standee (148 × 210 mm)">A5 Counter Standee (148 × 210 mm)</option>
+                    <option value="A4 Wall Poster (210 × 297 mm)">A4 Wall Poster (210 × 297 mm)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 4. DOWNLOAD & EXPORT ROW -->
+          <div class="pt-gutter-md border-t border-border-architectural flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="showQrToast(&#39;Exported 2400×2400px QR as PNG.&#39;)" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-ink-charcoal hover:bg-stone-surface">
+              <span class="material-symbols-outlined text-label-md text-muted-slate" aria-hidden="true">image</span>
+              <span>Download QR as PNG</span>
+            </button>
+            <button type="button" onclick="showQrToast(&#39;Exported crisp vector QR as SVG.&#39;)" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-ink-charcoal hover:bg-stone-surface">
+              <span class="material-symbols-outlined text-label-md text-muted-slate" aria-hidden="true">polyline</span>
+              <span>Download QR as SVG</span>
+            </button>
+            <button type="button" onclick="showQrToast(&#39;Generated Print-Ready QR Poster (PDF / A4 &amp; A5).&#39;)" class="flex-1 min-w-[220px] inline-flex items-center justify-center gap-1.5 px-gutter-md py-2.5 rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-sm hover:opacity-90 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-on-accent-terracotta text-label-md" aria-hidden="true">picture_as_pdf</span>
+              <span>Download Print-Ready QR Poster (PDF / A4 &amp; A5)</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- RIGHT LIVE PREVIEW CANVAS (xl:col-span-6, #F1EFEA studio backdrop with architectural grid) -->
+        <section aria-label="Live Print Poster Preview" class="xl:col-span-6 bg-stone-surface studio-grid-bg border border-border-architectural rounded-lg p-gutter-lg flex flex-col items-center justify-between gap-gutter-md">
+          <div class="w-full flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded bg-card-surface border border-border-architectural font-label text-label-sm text-ink-charcoal tabular-nums" id="preview-format-badge" data-design-text-token="label-sm">
+              A5 Counter Standee (148 × 210 mm)
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+              300 DPI Print Ready
+            </span>
+          </div>
+
+          <!-- SHARP COUNTER POSTER MOCKUP -->
+          <div id="poster-frame" class="w-full max-w-[390px] bg-page-canvas border border-border-architectural rounded-xl overflow-hidden">
+            <!-- Poster Header Band -->
+            <div id="poster-header" class="bg-forest-pine text-on-forest-pine px-5 py-3.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <svg width="24" height="24" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1"></rect>
+                  <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6"></path>
+                </svg>
+                <span class="font-headline text-label-md text-on-forest-pine leading-tight">Medora Apothecary &amp; Retail Pharmacy</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-[10px] shrink-0">VERIFIED</span>
+            </div>
+
+            <!-- Poster Body -->
+            <div class="p-5 flex flex-col items-center text-center gap-3.5">
+              <!-- Hindi / English Scan Prompt -->
+              <div>
+                <span class="font-label text-label-sm text-primary block">Live Stock Dekhne Ke Liye Scan Karein</span>
+                <h2 id="poster-headline" class="font-display text-headline-md text-ink-charcoal mt-0.5" data-design-text-token="headline-md">
+                  Scan to Check Live Stock
+                </h2>
+              </div>
+
+              <!-- Crisp High-Contrast QR Code Framed in 1px Emerald Border -->
+              <div class="relative p-3.5 bg-card-surface border border-primary rounded-lg">
+                <svg width="176" height="176" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Medora Pharmacy QR Code" shape-rendering="crispEdges">
+                  <rect width="21" height="21" fill="#FFFFFF"></rect>
+                  <path d="M1 1H8V8H1V1ZM2 2V7H7V2H2ZM3 3H6V6H3V3Z" fill="#0B2E26"></path>
+                  <path d="M13 1H20V8H13V1ZM14 2V7H19V2H14ZM15 3H18V6H15V3Z" fill="#0B2E26"></path>
+                  <path d="M1 13H8V20H1V13ZM2 14V19H7V14H2ZM3 15H6V18H3V15Z" fill="#0B2E26"></path>
+                  <rect x="9" y="1" width="1" height="1" fill="#0B2E26"></rect>
+                  <rect x="11" y="1" width="1" height="1" fill="#0B2E26"></rect>
+                  <rect x="9" y="3" width="2" height="1" fill="#0B2E26"></rect>
+                  <rect x="10" y="5" width="1" height="2" fill="#0B2E26"></rect>
+                  <rect x="1" y="9" width="2" height="1" fill="#0B2E26"></rect>
+                  <rect x="4" y="9" width="1" height="2" fill="#0B2E26"></rect>
+                  <rect x="6" y="9" width="2" height="1" fill="#0B2E26"></rect>
+                  <rect x="1" y="11" width="1" height="1" fill="#0B2E26"></rect>
+                  <rect x="3" y="11" width="2" height="1" fill="#0B2E26"></rect>
+                  <rect x="13" y="9" width="2" height="1" fill="#0B2E26"></rect>
+                  <rect x="16" y="9" width="1" height="2" fill="#0B2E26"></rect>
+                  <rect x="18" y="9" width="2" height="1" fill="#0B2E26"></rect>
+                  <rect x="14" y="11" width="2" height="1" fill="#0B2E26"></rect>
+                  <rect x="19" y="11" width="1" height="2" fill="#0B2E26"></rect>
+                  <rect x="9" y="13" width="1" height="2" fill="#0B2E26"></rect>
+                  <rect x="11" y="14" width="2" height="1" fill="#0B2E26"></rect>
+                  <rect x="14" y="13" width="2" height="2" fill="#0B2E26"></rect>
+                  <rect x="17" y="13" width="1" height="1" fill="#0B2E26"></rect>
+                  <rect x="19" y="14" width="1" height="2" fill="#0B2E26"></rect>
+                  <rect x="9" y="16" width="2" height="1" fill="#0B2E26"></rect>
+                  <rect x="12" y="16" width="1" height="2" fill="#0B2E26"></rect>
+                  <rect x="15" y="16" width="2" height="2" fill="#0B2E26"></rect>
+                  <rect x="18" y="17" width="2" height="1" fill="#0B2E26"></rect>
+                  <rect x="9" y="19" width="2" height="1" fill="#0B2E26"></rect>
+                  <rect x="13" y="19" width="1" height="1" fill="#0B2E26"></rect>
+                  <rect x="16" y="19" width="2" height="1" fill="#0B2E26"></rect>
+                  <rect x="19" y="19" width="1" height="1" fill="#0B2E26"></rect>
+                </svg>
+
+                <!-- Centered Medora Geometric Cross Badge -->
+                <div id="poster-center-logo" class="w-10 h-10 rounded-lg bg-card-surface border border-primary flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                  <svg width="24" height="24" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="34" height="34" rx="7" fill="#0F766E"></rect>
+                    <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Exact Website URL Printed Below QR -->
+              <div class="w-full bg-stone-surface border border-border-architectural rounded-lg px-3 py-2">
+                <span class="font-label text-[10px] text-muted-slate uppercase tracking-wider block">Website URL at Counter</span>
+                <span id="poster-url-text" class="font-label text-label-sm text-ink-charcoal tabular-nums break-all">https://medoraapothecary.in/medicines</span>
+              </div>
+            </div>
+
+            <!-- Store Name & Drug Licence No. Footer -->
+            <div id="poster-dl-footer" class="bg-forest-pine text-primary-tint px-4 py-2.5 flex items-center justify-between font-label text-[11px] tabular-nums">
+              <span>Medora Apothecary • DL-ND/20/2026/048192</span>
+              <span>New Delhi</span>
+            </div>
+          </div>
+
+          <div class="w-full flex items-center justify-between font-body text-body-sm text-muted-slate">
+            <span>High-contrast ECC Level H (30% error correction)</span>
+            <span class="tabular-nums">Safe margin: 12mm</span>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- BOTTOM ANALYTICS STRIP: QR SCAN ANALYTICS + 14-DAY BAR CHART + RECENT QR DESTINATION TABLE -->
+      <section aria-labelledby="qr-analytics-heading" class="flex flex-col gap-5">
+
+        <!-- QR Scan Analytics Compact Card Row + 14-Day Flat Bar Chart -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- 3 Compact KPI Cards (6 cols) -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <article class="bg-card-surface border border-border-architectural rounded-lg p-gutter-md flex flex-col justify-between gap-2">
+              <span class="font-label text-label-sm text-muted-slate">Total Scans</span>
+              <span class="font-kpi text-headline-lg text-ink-charcoal tabular-nums">3,842</span>
+              <span class="font-label text-label-sm text-primary">All active posters</span>
+            </article>
+            <article class="bg-card-surface border border-border-architectural rounded-lg p-gutter-md flex flex-col justify-between gap-2">
+              <span class="font-label text-label-sm text-muted-slate">This Week</span>
+              <span class="font-kpi text-headline-lg text-ink-charcoal tabular-nums">318</span>
+              <span class="font-label text-label-sm text-primary">+14% vs last week</span>
+            </article>
+            <article class="bg-primary-tint border border-primary/30 rounded-lg p-gutter-md flex flex-col justify-between gap-2">
+              <span class="font-label text-label-sm text-on-primary-tint">Most Scanned</span>
+              <span class="font-headline text-headline-sm text-on-primary-tint">Live Stock</span>
+              <span class="font-label text-label-sm text-primary tabular-nums">/medicines (50.5%)</span>
+            </article>
+          </div>
+
+          <!-- Clean Flat Bar Chart (Last 14 Days, 6 cols) -->
+          <article class="lg:col-span-6 bg-card-surface border border-border-architectural rounded-lg p-gutter-md flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <h2 id="qr-analytics-heading" class="font-headline text-headline-sm text-ink-charcoal">QR Scan Analytics (Last 14 Days)</h2>
+              <span class="font-label text-label-sm text-muted-slate tabular-nums">Peak: 58 scans/day</span>
+            </div>
+            <div class="h-20 flex items-end gap-1.5 pt-2" role="img" aria-label="14-day QR scan bar chart">
+              <div class="flex-1 bg-primary/35 rounded-t h-[38%]"></div>
+              <div class="flex-1 bg-primary/35 rounded-t h-[45%]"></div>
+              <div class="flex-1 bg-primary/50 rounded-t h-[52%]"></div>
+              <div class="flex-1 bg-primary/50 rounded-t h-[40%]"></div>
+              <div class="flex-1 bg-primary/70 rounded-t h-[64%]"></div>
+              <div class="flex-1 bg-primary/70 rounded-t h-[72%]"></div>
+              <div class="flex-1 bg-primary rounded-t h-[85%]"></div>
+              <div class="flex-1 bg-primary/50 rounded-t h-[48%]"></div>
+              <div class="flex-1 bg-primary/70 rounded-t h-[60%]"></div>
+              <div class="flex-1 bg-primary/70 rounded-t h-[68%]"></div>
+              <div class="flex-1 bg-primary rounded-t h-[78%]"></div>
+              <div class="flex-1 bg-primary rounded-t h-[90%]"></div>
+              <div class="flex-1 bg-forest-pine rounded-t h-[100%]"></div>
+              <div class="flex-1 bg-primary rounded-t h-[82%]"></div>
+            </div>
+            <div class="flex items-center justify-between font-label text-[11px] text-muted-slate tabular-nums">
+              <span>17 Dec</span>
+              <span>23 Dec</span>
+              <span>30 Dec</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Recent QR Destination Table -->
+        <section aria-labelledby="qr-history-heading" class="bg-card-surface border border-border-architectural rounded-lg overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-border-architectural flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 id="qr-history-heading" class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Recent QR Destinations</h2>
+              <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Active printed standees and bag stickers across the store</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4 Active Prints • 3,842 Total Scans</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-stone-surface border-b border-border-architectural font-label text-label-sm text-muted-slate">
+                <tr>
+                  <th class="py-2.5 px-gutter-lg">Label</th>
+                  <th class="py-2.5 px-gutter-md">Target Page</th>
+                  <th class="py-2.5 px-gutter-md">Format</th>
+                  <th class="py-2.5 px-gutter-md text-right">Total Scans</th>
+                  <th class="py-2.5 px-gutter-lg text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-architectural font-body text-body-sm text-ink-charcoal">
+                <tr>
+                  <td class="py-3 px-gutter-lg font-label text-label-sm">Main Billing Counter — Live Stock</td>
+                  <td class="py-3 px-gutter-md text-muted-slate tabular-nums">/medicines</td>
+                  <td class="py-3 px-gutter-md"><span class="px-2 py-0.5 rounded bg-stone-surface border border-border-architectural font-label text-label-sm">A5 Counter Standee</span></td>
+                  <td class="py-3 px-gutter-md text-right font-label text-label-sm tabular-nums">1,940</td>
+                  <td class="py-3 px-gutter-lg text-right">
+                    <button type="button" onclick="showQrToast(&#39;Re-downloading Main Billing Counter Standee PDF.&#39;)" class="px-gutter-sm py-1 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-primary hover:bg-primary-tint">Re-download</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-gutter-lg font-label text-label-sm">Paper Carry Bag — WhatsApp Rx</td>
+                  <td class="py-3 px-gutter-md text-muted-slate tabular-nums">wa.me/919811042910</td>
+                  <td class="py-3 px-gutter-md"><span class="px-2 py-0.5 rounded bg-stone-surface border border-border-architectural font-label text-label-sm">50×50mm Bag Sticker</span></td>
+                  <td class="py-3 px-gutter-md text-right font-label text-label-sm tabular-nums">1,128</td>
+                  <td class="py-3 px-gutter-lg text-right">
+                    <button type="button" onclick="showQrToast(&#39;Re-downloading Bag Sticker SVG.&#39;)" class="px-gutter-sm py-1 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-primary hover:bg-primary-tint">Re-download</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-gutter-lg font-label text-label-sm">Entrance Window — Licence Verification</td>
+                  <td class="py-3 px-gutter-md text-muted-slate tabular-nums">/licences</td>
+                  <td class="py-3 px-gutter-md"><span class="px-2 py-0.5 rounded bg-stone-surface border border-border-architectural font-label text-label-sm">A4 Wall Poster</span></td>
+                  <td class="py-3 px-gutter-md text-right font-label text-label-sm tabular-nums">492</td>
+                  <td class="py-3 px-gutter-lg text-right">
+                    <button type="button" onclick="showQrToast(&#39;Re-downloading Licence Verification Poster PDF.&#39;)" class="px-gutter-sm py-1 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-primary hover:bg-primary-tint">Re-download</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-gutter-lg font-label text-label-sm">Clinic Flyer — Store Directions</td>
+                  <td class="py-3 px-gutter-md text-muted-slate tabular-nums">/store-location</td>
+                  <td class="py-3 px-gutter-md"><span class="px-2 py-0.5 rounded bg-stone-surface border border-border-architectural font-label text-label-sm">Raw SVG/PNG</span></td>
+                  <td class="py-3 px-gutter-md text-right font-label text-label-sm tabular-nums">282</td>
+                  <td class="py-3 px-gutter-lg text-right">
+                    <button type="button" onclick="showQrToast(&#39;Re-downloading Store Directions SVG.&#39;)" class="px-gutter-sm py-1 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-primary hover:bg-primary-tint">Re-download</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    var PRESETS = {
+      home: { url: 'https://medoraapothecary.in/', headline: 'Welcome to Medora Pharmacy' },
+      stock: { url: 'https://medoraapothecary.in/medicines', headline: 'Scan to Check Live Stock' },
+      licences: { url: 'https://medoraapothecary.in/licences', headline: 'Verify Our Drug Licences' },
+      whatsapp: { url: 'https://wa.me/919811042910', headline: 'Send Prescription on WhatsApp' },
+      location: { url: 'https://medoraapothecary.in/store-location', headline: 'Get Directions & Store Hours' },
+      custom: { url: 'https://medoraapothecary.in/', headline: 'Scan to Visit Counter Link' }
+    };
+
+    function selectDestPreset(key) {
+      var p = PRESETS[key] || PRESETS.stock;
+      document.getElementById('qr-target-url').value = p.url;
+      document.getElementById('poster-headline').textContent = p.headline;
+      syncPoster();
+    }
+
+    function syncPoster() {
+      var url = document.getElementById('qr-target-url').value || 'https://medoraapothecary.in/medicines';
+      document.getElementById('poster-url-text').textContent = url;
+    }
+
+    function toggleRegenWarning() {
+      var el = document.getElementById('regen-warning');
+      if (el.hasAttribute('hidden')) {
+        el.removeAttribute('hidden');
+      } else {
+        el.setAttribute('hidden', '');
+      }
+    }
+
+    function confirmRegen() {
+      document.getElementById('regen-warning').setAttribute('hidden', '');
+      showQrToast('New QR code generated. Please reprint counter standees.');
+    }
+
+    function setTheme(bgHex, textHex, btn) {
+      document.querySelectorAll('.swatch-btn').forEach(function(b) {
+        b.classList.remove('ring-2', 'ring-offset-2', 'ring-primary');
+        b.classList.add('border', 'border-border-architectural');
+      });
+      btn.classList.remove('border', 'border-border-architectural');
+      btn.classList.add('ring-2', 'ring-offset-2', 'ring-primary');
+
+      var header = document.getElementById('poster-header');
+      var footer = document.getElementById('poster-dl-footer');
+      header.style.backgroundColor = bgHex;
+      footer.style.backgroundColor = bgHex;
+      footer.style.color = bgHex === '#E04F33' ? '#111817' : textHex;
+    }
+
+    function updateFormatBadge() {
+      var val = document.getElementById('qr-format-select').value;
+      document.getElementById('preview-format-badge').textContent = val;
+    }
+
+    function toggleLogoCenter(btn) {
+      var next = btn.getAttribute('aria-checked') !== 'true';
+      btn.setAttribute('aria-checked', String(next));
+      var knob = btn.querySelector('span');
+      btn.className = next
+        ? 'inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end shrink-0'
+        : 'inline-flex w-9 h-5 rounded-full bg-stone-surface border border-border-architectural p-0.5 items-center justify-start shrink-0';
+      knob.className = next ? 'w-4 h-4 rounded-full bg-card-surface block' : 'w-4 h-4 rounded-full bg-muted-slate block';
+      document.getElementById('poster-center-logo').hidden = !next;
+    }
+
+    function toggleDlFooter(btn) {
+      var next = btn.getAttribute('aria-checked') !== 'true';
+      btn.setAttribute('aria-checked', String(next));
+      var knob = btn.querySelector('span');
+      btn.className = next
+        ? 'inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end shrink-0'
+        : 'inline-flex w-9 h-5 rounded-full bg-stone-surface border border-border-architectural p-0.5 items-center justify-start shrink-0';
+      knob.className = next ? 'w-4 h-4 rounded-full bg-card-surface block' : 'w-4 h-4 rounded-full bg-muted-slate block';
+      document.getElementById('poster-dl-footer').hidden = !next;
+    }
+
+    function copyUrl() {
+      var url = document.getElementById('qr-target-url').value;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).catch(function() {});
+      }
+      showQrToast('Target URL copied to clipboard.');
+    }
+
+    function showQrToast(msg) {
+      var toast = document.getElementById('qr-toast');
+      toast.textContent = msg;
+      toast.hidden = false;
+    }
+  </script>
+
+
+</body></html>

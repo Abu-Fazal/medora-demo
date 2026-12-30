@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Single allowed Tailwind + PostCSS entry file for Medora Apothecary & Retail Pharmacy */
+
+:root {
+  --color-page-canvas: #FAF9F6;
+  --color-card-surface: #FFFFFF;
+  --color-stone-surface: #F1EFEA;
+  --color-border-architectural: #E4E2DC;
+  --color-border-strong: #D0CDC4;
+  --color-forest-pine: #0B2E26;
+  --color-primary: #0F766E;
+  --color-primary-tint: #E6F4F1;
+  --color-accent-terracotta: #E04F33;
+  --color-accent-terracotta-strong: #C93D22;
+  --color-amber-turmeric: #D97706;
+  --color-cerulean-blue: #0284C7;
+  --color-cerulean-strong: #0369A1;
+  --color-ink-charcoal: #111817;
+  --color-muted-slate: #52605C;
+  --font-display: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-page-canvas text-ink-charcoal font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply min-h-screen bg-page-canvas text-ink-charcoal font-sans overflow-x-hidden m-0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display text-ink-charcoal tracking-[-0.025em];
+  }
+
+  :focus-visible {
+    @apply outline-none shadow-focus;
+  }
+}
+
+@media (pointer: coarse) {
+  .medora-cursor {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .medora-cursor {
+    display: none !important;
+  }
+}
+
+/* Print Rules for A4 / A5 Counter QR Poster */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111817 !important;
+  }
+
+  .no-print,
+  .medora-admin-sidebar,
+  .medora-admin-topbar,
+  .medora-public-header,
+  .medora-public-footer,
+  .medora-cursor {
+    display: none !important;
+  }
+
+  .print-qr-poster {
+    display: block !important;
+    width: 100% !important;
+    max-width: 180mm !important;
+    margin: 0 auto !important;
+    padding: 16mm !important;
+    border: 2px solid #0B2E26 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+
+  .print-qr-poster[data-size="A5"] {
+    max-width: 128mm !important;
+    padding: 10mm !important;
+  }
+}

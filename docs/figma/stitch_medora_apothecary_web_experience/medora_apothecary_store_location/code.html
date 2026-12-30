@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Location — Medora Apothecary &amp; Retail Pharmacy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page-canvas': '#FAF9F6',
+        'card-surface': '#FFFFFF',
+        'stone-surface': '#F1EFEA',
+        'border-architectural': '#E4E2DC',
+        'forest-pine': '#0B2E26',
+        'on-forest-pine': '#FFFFFF',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E6F4F1',
+        'on-primary-tint': '#0B2E26',
+        'accent-terracotta': '#E04F33',
+        'on-accent-terracotta': '#111817',
+        'terracotta-tint': '#FDECE8',
+        'on-terracotta-tint': '#111817',
+        'amber-turmeric': '#D97706',
+        'on-amber-turmeric': '#111817',
+        'amber-tint': '#FEF3C7',
+        'on-amber-tint': '#111817',
+        'cerulean-blue': '#0284C7',
+        'on-cerulean-blue': '#131313',
+        'cerulean-tint': '#E0F2FE',
+        'on-cerulean-tint': '#111817',
+        'ink-charcoal': '#111817',
+        'muted-slate': '#52605C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-x': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'kpi': ['"Poppins"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'kpi-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-page-canvas text-ink-charcoal font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. TOP UTILITY STRIP -->
+  <div class="bg-forest-pine text-on-forest-pine border-b border-primary/30">
+    <div class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2 h-2 rounded-full bg-primary-tint inline-block" aria-hidden="true"></span>
+          <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Open Now • 8:00 AM – 11:00 PM</span>
+        </div>
+        <span class="hidden sm:inline font-label text-label-sm text-primary-tint tabular-nums" data-design-text-token="label-sm">DL-20/21B: ND/2026/048192</span>
+      </div>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="tel:+911140829100" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-forest-pine hover:text-primary-tint tabular-nums transition-colors duration-state-change" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">call</span>
+          <span>Emergency Desk: +91 11 4082 9100</span>
+        </a>
+        <a href="#store-hero" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-primary-tint underline transition-colors duration-state-change" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">location_on</span>
+          <span>Store Locator</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY MAIN NAVBAR -->
+  <header class="sticky top-0 z-40 bg-page-canvas border-b border-border-architectural">
+    <div class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x h-[72px] flex items-center justify-between gap-gutter-lg">
+      <a href="../home/HomePage.html" class="flex items-center gap-gutter-sm shrink-0">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0B2E26" stroke="#E4E2DC"></rect>
+          <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#0F766E"></path>
+          <rect x="13" y="15" width="8" height="4" rx="2" fill="#FAF9F6"></rect>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-ink-charcoal leading-none" data-design-text-token="headline-md">Medora</span>
+          <span class="font-label text-label-sm text-muted-slate leading-none mt-gutter-xs" data-design-text-token="label-sm">Apothecary &amp; Pharmacy</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../home/HomePage.html" class="font-label text-label-lg text-ink-charcoal hover:text-primary py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+        <a href="../medicines/MedicinesListing.html" class="font-label text-label-lg text-ink-charcoal hover:text-primary py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Medicines</a>
+        <a href="../about/AboutUs.html" class="font-label text-label-lg text-ink-charcoal hover:text-primary py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">About Us</a>
+        <a href="../licences/LicenceDetails.html" class="font-label text-label-lg text-ink-charcoal hover:text-primary py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Licences</a>
+        <a href="../pharmacist/PharmacistDetails.html" class="font-label text-label-lg text-ink-charcoal hover:text-primary py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Pharmacist</a>
+        <a href="../contact/ContactUs.html" class="font-label text-label-lg text-ink-charcoal hover:text-primary py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="../medicines/MedicinesListing.html" aria-label="Search medicines" class="inline-flex items-center justify-center w-10 h-10 rounded bg-card-surface text-ink-charcoal border border-border-architectural transition-colors duration-state-change hover:bg-stone-surface">
+          <span class="material-symbols-outlined text-ink-charcoal" aria-hidden="true">search</span>
+        </a>
+        <a href="../contact/ContactUs.html#inquiry-form" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
+          <span class="material-symbols-outlined text-on-accent-terracotta" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg">Upload Rx / Inquire</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- BREADCRUMB -->
+    <div class="bg-stone-surface border-b border-border-architectural">
+      <div class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x py-gutter-md">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-sm text-muted-slate">
+          <a href="../home/HomePage.html" class="hover:text-primary transition-colors duration-state-change" data-design-text-token="label-sm">Home</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-ink-charcoal" data-design-text-token="label-sm">Store Location</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section id="store-hero" class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x pt-section-sm pb-gutter-xl">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+        <div>
+          <div class="flex flex-wrap items-center gap-gutter-sm mb-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+              <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+              Open Now • Closes 11:00 PM
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-cerulean-tint text-on-cerulean-tint font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">local_parking</span>
+              Free Customer Parking
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-stone-surface border border-border-architectural text-ink-charcoal font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">accessible</span>
+              Wheelchair Accessible
+            </span>
+          </div>
+          <h1 class="font-display text-display-xl-mobile md:text-display-xl text-ink-charcoal" data-design-text-token="display-xl">
+            Visit Our Storefront in New Delhi
+          </h1>
+          <p class="font-body text-body-lg text-muted-slate mt-gutter-sm max-w-[680px] text-balance" data-design-text-token="body-lg">
+            Ground-floor licensed apothecary in Greater Kailash Part II with dedicated cold-chain pickup and private pharmacist consultation.
+          </p>
+        </div>
+
+        <a href="tel:+911140829100" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-card-surface border border-border-architectural font-label text-label-lg text-ink-charcoal hover:bg-stone-surface transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">call</span>
+          <span class="tabular-nums" data-design-text-token="label-lg">Counter: +91 11 4082 9100</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- HERO INTERACTIVE MAP CONTAINER -->
+    <section class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x pb-section-sm">
+      <div class="relative bg-card-surface border border-border-architectural rounded-xl overflow-hidden min-h-[460px] flex flex-col lg:block">
+
+        <!-- Styled Light Architectural Street Map SVG -->
+        <div class="w-full h-[380px] lg:h-[480px] bg-stone-surface relative overflow-hidden">
+          <svg class="w-full h-full object-cover" viewBox="0 0 1320 480" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architectural street map of Medora Apothecary in Greater Kailash Part II, New Delhi">
+            <!-- Base blocks -->
+            <rect width="1320" height="480" fill="#F1EFEA"></rect>
+            <rect x="60" y="40" width="240" height="140" rx="8" fill="#FAF9F6" stroke="#E4E2DC"></rect>
+            <rect x="340" y="40" width="300" height="140" rx="8" fill="#FAF9F6" stroke="#E4E2DC"></rect>
+            <rect x="680" y="40" width="260" height="140" rx="8" fill="#E6F4F1" stroke="#E4E2DC"></rect>
+            <rect x="980" y="40" width="280" height="140" rx="8" fill="#FAF9F6" stroke="#E4E2DC"></rect>
+
+            <rect x="60" y="220" width="240" height="200" rx="8" fill="#FAF9F6" stroke="#E4E2DC"></rect>
+            <rect x="340" y="220" width="300" height="200" rx="8" fill="#FAF9F6" stroke="#E4E2DC"></rect>
+            <rect x="680" y="220" width="260" height="200" rx="8" fill="#FAF9F6" stroke="#E4E2DC"></rect>
+            <rect x="980" y="220" width="280" height="200" rx="8" fill="#FAF9F6" stroke="#E4E2DC"></rect>
+
+            <!-- Main Roads -->
+            <path d="M0 200 H1320" stroke="#FFFFFF" stroke-width="24"></path>
+            <path d="M0 200 H1320" stroke="#E4E2DC" stroke-width="1"></path>
+            <path d="M320 0 V480" stroke="#FFFFFF" stroke-width="20"></path>
+            <path d="M660 0 V480" stroke="#FFFFFF" stroke-width="20"></path>
+            <path d="M960 0 V480" stroke="#FFFFFF" stroke-width="18"></path>
+
+            <!-- Cerulean Walking Route from Metro to Store -->
+            <path d="M220 110 L320 110 L320 200 L820 200 L820 270" stroke="#0284C7" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"></path>
+
+            <!-- Road Labels -->
+            <text x="410" y="204" fill="#52605C" font-family="Geist, sans-serif" font-size="12" font-weight="500">M-Block Central Market Road</text>
+            <text x="720" y="115" fill="#0F766E" font-family="Geist, sans-serif" font-size="12" font-weight="600">Central Park Green</text>
+          </svg>
+
+          <!-- Landmark Pin: Metro Station -->
+          <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-card-surface border border-border-architectural absolute top-[88px] left-[120px]">
+            <span class="material-symbols-outlined text-cerulean-blue text-label-md" aria-hidden="true">directions_subway</span>
+            <span class="font-label text-label-sm text-ink-charcoal" data-design-text-token="label-sm">GK Metro Gate 2 (4 min)</span>
+          </div>
+
+          <!-- Landmark Pin: Hospital -->
+          <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-card-surface border border-border-architectural absolute top-[88px] right-28">
+            <span class="material-symbols-outlined text-primary text-label-md" aria-hidden="true">local_hospital</span>
+            <span class="font-label text-label-sm text-ink-charcoal" data-design-text-token="label-sm">Fortis La Femme (600m)</span>
+          </div>
+
+          <!-- Landmark Pin: Bus Stop -->
+          <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-card-surface border border-border-architectural absolute bottom-[72px] right-[160px]">
+            <span class="material-symbols-outlined text-amber-turmeric text-label-md" aria-hidden="true">directions_bus</span>
+            <span class="font-label text-label-sm text-ink-charcoal" data-design-text-token="label-sm">Central Market Bus Stop</span>
+          </div>
+
+          <!-- Custom Medora Store Marker (#E04F33) -->
+          <div class="absolute top-60 left-[58%] lg:left-[60%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+            <div class="px-gutter-md py-gutter-xs rounded-full bg-accent-terracotta text-on-accent-terracotta border-2 border-card-surface font-label text-label-md flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-on-accent-terracotta text-label-md" aria-hidden="true">local_pharmacy</span>
+              <span data-design-text-token="label-md">Medora Apothecary</span>
+            </div>
+            <div class="w-3 h-3 rotate-45 bg-accent-terracotta -mt-1.5 border-r border-b border-card-surface"></div>
+          </div>
+        </div>
+
+        <!-- Overlapping Opaque Floating Address Card (#0B2E26) -->
+        <div class="lg:absolute lg:top-gutter-xl lg:left-gutter-xl lg:w-[400px] bg-forest-pine text-on-forest-pine rounded-none lg:rounded-xl p-gutter-xl border-t lg:border border-primary/40 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm" data-design-text-token="label-sm">Flagship Retail Store</span>
+            <span class="font-label text-label-sm text-primary-tint tabular-nums" data-design-text-token="label-sm">Est. 2011</span>
+          </div>
+
+          <div>
+            <h2 class="font-headline text-headline-md text-on-forest-pine" data-design-text-token="headline-md">Medora Apothecary — GK-II</h2>
+            <p class="font-body text-body-md text-primary-tint mt-gutter-xs" data-design-text-token="body-md">
+              M-14, Ground Floor, Greater Kailash Part II,<br>
+              New Delhi 110048, India
+            </p>
+          </div>
+
+          <div class="bg-card-surface/10 border border-primary/40 rounded-lg px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-primary-tint" data-design-text-token="label-sm">GPS Coordinates</span>
+            <span class="font-label text-label-md text-on-forest-pine tabular-nums" data-design-text-token="label-md">28.5342° N, 77.2428° E</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs">
+            <a href="https://maps.google.com/?q=28.5342,77.2428" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-on-accent-terracotta text-label-md" aria-hidden="true">directions</span>
+              <span data-design-text-token="label-md">Get Google Maps Directions</span>
+            </a>
+            <button type="button" onclick="copyAddress()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-on-primary text-label-md" aria-hidden="true">content_copy</span>
+              <span id="copy-address-label" data-design-text-token="label-md">Copy Address</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HOW TO REACH US (3-COLUMN TRANSPORT GRID) -->
+    <section class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x pb-section-sm">
+      <div class="mb-gutter-lg">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">How to Reach Us</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+
+        <article class="bg-card-surface border border-border-architectural rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="w-10 h-10 rounded-lg bg-cerulean-tint flex items-center justify-center">
+              <span class="material-symbols-outlined text-cerulean-blue" aria-hidden="true">directions_subway</span>
+            </span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-cerulean-tint text-on-cerulean-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4 min walk</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-ink-charcoal mt-gutter-xs" data-design-text-token="headline-sm">Nearest Metro Station</h3>
+          <p class="font-body text-body-sm text-muted-slate text-balance" data-design-text-token="body-sm">
+            Greater Kailash Metro (Magenta Line). Take <strong>Exit Gate 2</strong> toward M-Block Market and walk 320 meters straight past Central Park.
+          </p>
+        </article>
+
+        <article class="bg-card-surface border border-border-architectural rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="w-10 h-10 rounded-lg bg-amber-tint flex items-center justify-center">
+              <span class="material-symbols-outlined text-amber-turmeric" aria-hidden="true">local_taxi</span>
+            </span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-amber-tint text-on-amber-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">50m drop-off</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-ink-charcoal mt-gutter-xs" data-design-text-token="headline-sm">Bus &amp; Cab Drop-off Point</h3>
+          <p class="font-body text-body-sm text-muted-slate text-balance" data-design-text-token="body-sm">
+            Set cab pin to <strong>“Medora Apothecary, M-14 GK-II”</strong>. DTC Bus Stop (Central Market) is 50 meters east with step-free sidewalk access.
+          </p>
+        </article>
+
+        <article class="bg-card-surface border border-border-architectural rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="w-10 h-10 rounded-lg bg-primary-tint flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary" aria-hidden="true">local_parking</span>
+            </span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm" data-design-text-token="label-sm">Free 30 mins</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-ink-charcoal mt-gutter-xs" data-design-text-token="headline-sm">Free Customer Parking</h3>
+          <p class="font-body text-body-sm text-muted-slate text-balance" data-design-text-token="body-sm">
+            Two reserved 15-minute prescription pickup bays right outside M-14, plus validated basement visitor parking behind Central Market.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- WEEKLY OPERATING HOURS TABLE + STOREFRONT PHOTO CARD -->
+    <section class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x pb-section-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Weekly Operating Hours Table (7 cols) -->
+        <div class="lg:col-span-7 bg-card-surface border border-border-architectural rounded-xl p-gutter-xl flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border-architectural mb-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">Weekly Operating Hours</h2>
+                <p class="font-body text-body-sm text-muted-slate mt-gutter-xs" data-design-text-token="body-sm">Licensed pharmacist on duty during all open hours.</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm" data-design-text-token="label-sm">Open 365 Days</span>
+            </div>
+
+            <div class="divide-y divide-border-architectural">
+              <div class="py-gutter-sm px-gutter-sm flex items-center justify-between gap-gutter-md">
+                <span class="font-label text-label-md text-ink-charcoal" data-design-text-token="label-md">Monday</span>
+                <span class="font-label text-label-md text-muted-slate tabular-nums" data-design-text-token="label-md">8:00 AM – 11:00 PM</span>
+              </div>
+              <div class="py-gutter-sm px-gutter-sm flex items-center justify-between gap-gutter-md">
+                <span class="font-label text-label-md text-ink-charcoal" data-design-text-token="label-md">Tuesday</span>
+                <span class="font-label text-label-md text-muted-slate tabular-nums" data-design-text-token="label-md">8:00 AM – 11:00 PM</span>
+              </div>
+              <div class="py-gutter-sm px-gutter-sm rounded-lg bg-primary-tint flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-label text-label-md text-on-primary-tint" data-design-text-token="label-md">Wednesday</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-card-surface border border-border-architectural font-label text-label-sm text-primary" data-design-text-token="label-sm">Today</span>
+                </div>
+                <span class="font-label text-label-md text-on-primary-tint tabular-nums" data-design-text-token="label-md">8:00 AM – 11:00 PM</span>
+              </div>
+              <div class="py-gutter-sm px-gutter-sm flex items-center justify-between gap-gutter-md">
+                <span class="font-label text-label-md text-ink-charcoal" data-design-text-token="label-md">Thursday</span>
+                <span class="font-label text-label-md text-muted-slate tabular-nums" data-design-text-token="label-md">8:00 AM – 11:00 PM</span>
+              </div>
+              <div class="py-gutter-sm px-gutter-sm flex items-center justify-between gap-gutter-md">
+                <span class="font-label text-label-md text-ink-charcoal" data-design-text-token="label-md">Friday</span>
+                <span class="font-label text-label-md text-muted-slate tabular-nums" data-design-text-token="label-md">8:00 AM – 11:00 PM</span>
+              </div>
+              <div class="py-gutter-sm px-gutter-sm flex items-center justify-between gap-gutter-md">
+                <span class="font-label text-label-md text-ink-charcoal" data-design-text-token="label-md">Saturday</span>
+                <span class="font-label text-label-md text-muted-slate tabular-nums" data-design-text-token="label-md">8:00 AM – 11:00 PM</span>
+              </div>
+              <div class="py-gutter-sm px-gutter-sm flex items-center justify-between gap-gutter-md">
+                <span class="font-label text-label-md text-ink-charcoal" data-design-text-token="label-md">Sunday</span>
+                <span class="font-label text-label-md text-muted-slate tabular-nums" data-design-text-token="label-md">9:00 AM – 10:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Storefront Photo Card (5 cols) -->
+        <article class="lg:col-span-5 bg-card-surface border border-border-architectural rounded-xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[16/10] bg-stone-surface border-b border-border-architectural">
+            <img src="images/image_1.png" alt="Medora Apothecary green and pine storefront next to Central Market in Greater Kailash Part II" class="w-full h-full object-cover">
+            <span class="absolute bottom-gutter-md left-gutter-md px-gutter-sm py-gutter-xs rounded-full bg-forest-pine text-on-forest-pine font-label text-label-sm" data-design-text-token="label-sm">
+              M-14 Ground Floor • GK-II
+            </span>
+          </div>
+          <div class="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-md">
+            <div>
+              <h3 class="font-headline text-headline-md text-ink-charcoal" data-design-text-token="headline-md">Spot our green &amp; pine storefront next to Central Market</h3>
+              <p class="font-body text-body-sm text-muted-slate mt-gutter-xs text-balance" data-design-text-token="body-sm">
+                Look for the deep pine fascia and illuminated Medora cross emblem two doors down from the Central Market corner pharmacy lane.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-border-architectural">
+              <a href="../contact/ContactUs.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-on-accent-terracotta text-label-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">Message Store Desk</span>
+              </a>
+              <a href="../pharmacist/PharmacistDetails.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-stone-surface border border-border-architectural font-label text-label-md text-ink-charcoal hover:bg-page-canvas transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Meet Duty Pharmacists</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SHARED EDITORIAL FOOTER -->
+  <footer class="bg-forest-pine text-on-forest-pine border-t border-primary/30">
+    <div class="max-w-[1320px] mx-auto px-gutter-lg lg:px-page-x py-section-lg">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl pb-section-sm border-b border-primary/30">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <svg width="28" height="28" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1"></rect>
+              <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6"></path>
+            </svg>
+            <span class="font-headline text-headline-md text-on-forest-pine" data-design-text-token="headline-md">Medora</span>
+          </div>
+          <p class="font-body text-body-sm text-primary-tint" data-design-text-token="body-sm">
+            Medora Apothecary &amp; Retail Pharmacy. Batch-verified prescription dispensing and cold-chain care in New Delhi since 2011.
+          </p>
+          <div class="flex flex-col gap-gutter-xs font-label text-label-sm text-primary-tint tabular-nums">
+            <span data-design-text-token="label-sm">Form 20: DL-ND/20/2026/048192</span>
+            <span data-design-text-token="label-sm">Form 21: DL-ND/21/2026/048193</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-headline-sm text-on-forest-pine mb-gutter-xs" data-design-text-token="headline-sm">Pharmacy</h3>
+          <a href="../home/HomePage.html" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Home</a>
+          <a href="../about/AboutUs.html" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">About Us</a>
+          <a href="../medicines/MedicinesListing.html" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Medicine Listing</a>
+          <a href="../medicine-details/MedicineDetails.html" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Medicine Details</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-headline-sm text-on-forest-pine mb-gutter-xs" data-design-text-token="headline-sm">Clinical &amp; Trust</h3>
+          <a href="../licences/LicenceDetails.html" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Licence Details</a>
+          <a href="../pharmacist/PharmacistDetails.html" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Pharmacist Details</a>
+          <a href="../contact/ContactUs.html" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Contact Us</a>
+          <a href="#store-hero" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Store Location</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-headline-sm text-on-forest-pine mb-gutter-xs" data-design-text-token="headline-sm">Store &amp; Legal</h3>
+          <p class="font-body text-body-sm text-primary-tint" data-design-text-token="body-sm">
+            M-14, Ground Floor, Greater Kailash Part II, New Delhi 110048
+          </p>
+          <p class="font-label text-label-sm text-on-forest-pine tabular-nums" data-design-text-token="label-sm">Daily: 8:00 AM – 11:00 PM</p>
+          <a href="#privacy" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine mt-gutter-xs" data-design-text-token="body-sm">Privacy Policy</a>
+          <a href="#terms" class="font-body text-body-sm text-primary-tint hover:text-on-forest-pine" data-design-text-token="body-sm">Terms &amp; Conditions</a>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-label text-label-sm text-primary-tint" data-design-text-token="label-sm">© 2026 Medora Apothecary &amp; Retail Pharmacy. All rights reserved.</p>
+        <p class="font-label text-label-sm text-primary-tint tabular-nums" data-design-text-token="label-sm">Emergency Desk: +91 11 4082 9100</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyAddress() {
+      var addr = 'M-14, Ground Floor, Greater Kailash Part II, New Delhi 110048';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).catch(function() {});
+      }
+      var label = document.getElementById('copy-address-label');
+      label.textContent = 'Copied Address';
+      setTimeout(function() {
+        label.textContent = 'Copy Address';
+      }, 2500);
+    }
+  </script>
+
+
+</body></html>

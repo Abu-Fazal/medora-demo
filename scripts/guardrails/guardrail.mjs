@@ -4,8 +4,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   findBackendImports,
+  findBannedTailwindPatterns,
   findForbiddenPackagesInPackageJson,
   findSecretMatches,
+  isBlockedStylePath,
   scanWorkspaceQuality
 } from './quality-check.mjs';
 
@@ -430,13 +432,36 @@ export function evaluatePreToolUse(normalized, repoRoot = REPO_ROOT, policy = lo
           reason: `Blocked by demo-scope guardrail: "${relPosix}" looks like a backend/database file. medora-demo is strictly frontend-only.`
         };
       }
+
+      if (isBlockedStylePath(relPosix, policy)) {
+        return {
+          decision: 'deny',
+          reason: `Blocked by Tailwind-only guardrail: Custom stylesheet "${relPosix}" is not allowed. Use Tailwind CSS + PostCSS utility classes and keep only src/styles/index.css.`
+        };
+      }
     }
   }
 
-  // Check written content for secrets and backend/DB code
+  // Check written content for secrets, backend/DB code, and banned visual classes
   if (isWriteTool) {
     const content = extractWriteContent(toolArgs);
     if (content) {
+      if (policy?.tailwindOnly?.enabled) {
+        const targetsFrontendSource = pathEntries.some((e) => {
+          const resolved = path.isAbsolute(e.value) ? path.resolve(e.value) : path.resolve(baseCwd, e.value);
+          const rel = toRelPosix(resolved, repoRoot).toLowerCase();
+          return rel.startsWith('src/') || rel === 'index.html';
+        });
+        if (targetsFrontendSource) {
+          const styleViolations = findBannedTailwindPatterns(content, policy);
+          if (styleViolations.length) {
+            return {
+              decision: 'deny',
+              reason: `Blocked by design guardrail: ${styleViolations.join('; ')}.`
+            };
+          }
+        }
+      }
       if (policy?.protectSecrets?.enabled) {
         const secrets = findSecretMatches(content);
         if (secrets.length) {

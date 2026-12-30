@@ -1,0 +1,627 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Medora Apothecary &amp; Retail Pharmacy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page-canvas': '#FAF9F6',
+        'card-surface': '#FFFFFF',
+        'stone-surface': '#F1EFEA',
+        'border-architectural': '#E4E2DC',
+        'forest-pine': '#0B2E26',
+        'on-forest-pine': '#FFFFFF',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E6F4F1',
+        'on-primary-tint': '#0B2E26',
+        'accent-terracotta': '#E04F33',
+        'on-accent-terracotta': '#111817',
+        'terracotta-tint': '#FDECE8',
+        'on-terracotta-tint': '#111817',
+        'amber-turmeric': '#D97706',
+        'on-amber-turmeric': '#111817',
+        'amber-tint': '#FEF3C7',
+        'on-amber-tint': '#111817',
+        'cerulean-blue': '#0284C7',
+        'on-cerulean-blue': '#131313',
+        'cerulean-tint': '#E0F2FE',
+        'on-cerulean-tint': '#111817',
+        'ink-charcoal': '#111817',
+        'muted-slate': '#52605C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-x': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'kpi': ['"Poppins"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'kpi-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-page-canvas text-ink-charcoal font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- PERSISTENT LEFT SIDEBAR (Fixed 248px, #0B2E26 Deep Forest Pine) -->
+  <aside class="w-[248px] shrink-0 bg-forest-pine text-on-forest-pine border-r border-primary/30 flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <!-- Sidebar Brand -->
+      <div class="h-16 px-gutter-lg border-b border-primary/30 flex items-center gap-gutter-sm">
+        <svg width="30" height="30" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1"></rect>
+          <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-on-forest-pine leading-none" data-design-text-token="headline-sm">Medora</span>
+          <span class="font-label text-label-sm text-primary-tint leading-none mt-1" data-design-text-token="label-sm">Admin Console</span>
+        </div>
+      </div>
+
+      <!-- Sidebar Nav Links (12-Item Exact Navigation) -->
+      <nav aria-label="Admin Navigation" class="py-gutter-md px-gutter-sm flex flex-col gap-0.5">
+        <a href="#dashboard-top" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-r-lg border-l-4 border-primary bg-primary/25 text-on-forest-pine font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-primary-tint text-label-lg" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-store-profile/AdminStoreProfile.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">storefront</span>
+          <span>Store Profile</span>
+        </a>
+        <a href="../admin-licences/AdminLicences.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+          <span>Drug Licence</span>
+        </a>
+        <a href="../admin-pharmacists/AdminPharmacists.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">badge</span>
+          <span>Pharmacist</span>
+        </a>
+        <a href="../admin-medicines/AdminMedicines.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">medication</span>
+          <span>Medicines</span>
+        </a>
+        <a href="../admin-stock/AdminStock.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">inventory_2</span>
+            <span>Inventory / Stock</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-terracotta-tint text-on-terracotta-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14</span>
+        </a>
+        <a href="../admin-medicines/AdminMedicines.html#pricing" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sell</span>
+          <span>Pricing</span>
+        </a>
+        <a href="../admin-qr-studio/AdminQrStudio.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">qr_code_2</span>
+          <span>QR Code</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html#section-modules" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">web</span>
+          <span>Page Builder</span>
+        </a>
+        <a href="../admin-store-profile/AdminStoreProfile.html#store-photos" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">photo_library</span>
+          <span>Media Library</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html#section-seo" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">search</span>
+          <span>SEO Settings</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">tune</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Staff Profile Card -->
+    <div class="p-gutter-md border-t border-primary/30">
+      <div class="bg-card-surface/10 border border-primary/40 rounded-lg p-gutter-sm flex items-center gap-gutter-sm">
+        <img src="images/image_1.png" alt="Dr. R. K. Verma" class="w-9 h-9 rounded-lg object-cover border border-primary/40 shrink-0">
+        <div class="min-w-0 flex-1">
+          <span class="font-label text-label-sm text-on-forest-pine truncate block" data-design-text-token="label-sm">Dr. R. K. Verma</span>
+          <span class="font-body text-[11px] text-primary-tint truncate block">Chief Pharmacist</span>
+        </div>
+        <a href="../admin-login/AdminLogin.html" aria-label="Sign out" class="text-primary-tint hover:text-on-forest-pine">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT MAIN SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- 64px TOP BAR (#FAF9F6) -->
+    <header class="h-16 bg-page-canvas border-b border-border-architectural px-gutter-xl flex items-center justify-between gap-gutter-lg sticky top-0 z-30">
+      <div class="relative w-full max-w-[380px]">
+        <span class="material-symbols-outlined text-muted-slate text-label-lg absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+        <input type="text" placeholder="Search SKU, batch, or licence... (⌘K)" aria-label="Search SKU, batch, or licence" class="w-full rounded border border-border-architectural bg-card-surface pl-10 pr-gutter-md py-1.5 font-body text-body-sm text-ink-charcoal placeholder:text-muted-slate focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="../home/HomePage.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+          <span>Public Site Live</span>
+        </a>
+
+        <button type="button" aria-label="Notifications" class="relative w-9 h-9 rounded border border-border-architectural bg-card-surface flex items-center justify-center text-ink-charcoal hover:bg-stone-surface">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-accent-terracotta absolute top-1.5 right-1.5" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" onclick="openQuickAdd()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-on-accent-terracotta text-label-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-md">Add Medicine</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE (24px grid gaps) -->
+    <main id="dashboard-top" class="flex-1 p-gutter-xl flex flex-col gap-6">
+
+      <!-- ACTIVE STORE IDENTITY MINI-HEADER -->
+      <section aria-label="Active Store Identity" class="bg-card-surface border border-border-architectural rounded-lg px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span class="font-headline text-label-lg text-ink-charcoal" data-design-text-token="label-lg">Medora Apothecary &amp; Retail Pharmacy</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">DL-ND/20/2026/048192</span>
+        </div>
+        <button type="button" onclick="navigator.clipboard &amp;&amp; navigator.clipboard.writeText(&#39;https://medorapharmacy.in&#39;); this.querySelector(&#39;span:last-child&#39;).textContent=&#39;Copied!&#39;;" class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal hover:bg-page-canvas">
+          <span class="material-symbols-outlined text-primary text-label-md" aria-hidden="true">content_copy</span>
+          <span class="tabular-nums">medorapharmacy.in</span>
+        </button>
+      </section>
+
+      <!-- GOVERNMENT WEEKLY COMPLIANCE BANNER (#FEF3C7 Amber) -->
+      <section aria-label="Weekly Compliance Reminder" class="bg-amber-tint border border-amber-turmeric/40 border-l-4 border-l-amber-turmeric rounded-lg px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-amber-turmeric shrink-0" aria-hidden="true">event_upcoming</span>
+          <p class="font-body text-body-sm text-on-amber-tint tabular-nums" data-design-text-token="body-sm">
+            <strong>Weekly Stock Update Due in 2 Days</strong> — Last Updated: 28 Dec 2026
+          </p>
+        </div>
+        <a href="../admin-stock/AdminStock.html" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-sm hover:opacity-90 shrink-0" data-design-text-token="label-sm">
+          <span>Update Stock Now</span>
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- GREETING ROW -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">
+            Good afternoon, Dr. Verma
+          </h1>
+          <p class="font-label text-label-md text-muted-slate tabular-nums mt-gutter-xs" data-design-text-token="label-md">
+            Wednesday, 30 Dec 2026 • Shift: 9 AM – 5 PM
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs bg-card-surface border border-border-architectural rounded-lg p-1" role="group" aria-label="Timeframe filter">
+          <button type="button" onclick="selectRange(this)" class="range-pill px-gutter-md py-1 rounded bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Today</button>
+          <button type="button" onclick="selectRange(this)" class="range-pill px-gutter-md py-1 rounded text-muted-slate hover:text-ink-charcoal font-label text-label-sm" data-design-text-token="label-sm">7 Days</button>
+          <button type="button" onclick="selectRange(this)" class="range-pill px-gutter-md py-1 rounded text-muted-slate hover:text-ink-charcoal font-label text-label-sm" data-design-text-token="label-sm">30 Days</button>
+        </div>
+      </div>
+
+      <!-- 4-COLUMN KPI SUMMARY ROW -->
+      <section aria-label="Key Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+        <!-- 1. Total Active SKUs -->
+        <article class="bg-card-surface border border-border-architectural border-l-4 border-l-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Total Active SKUs</span>
+          <span class="font-kpi text-kpi-lg text-ink-charcoal tabular-nums" data-design-text-token="kpi-lg">12,480</span>
+          <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">+124 this month</span>
+        </article>
+
+        <!-- 2. Low Stock Alerts -->
+        <article class="bg-card-surface border border-border-architectural border-l-4 border-l-amber-turmeric rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Low Stock Alerts</span>
+          <span class="font-kpi text-kpi-lg text-ink-charcoal tabular-nums" data-design-text-token="kpi-lg">38</span>
+          <span class="inline-flex w-fit px-gutter-xs py-0.5 rounded bg-amber-tint text-on-amber-tint font-label text-label-sm" data-design-text-token="label-sm">Action Needed</span>
+        </article>
+
+        <!-- 3. Expiring in 30 Days -->
+        <article class="bg-card-surface border border-border-architectural border-l-4 border-l-accent-terracotta rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Expiring in 30 Days</span>
+          <span class="font-kpi text-kpi-lg text-ink-charcoal tabular-nums" data-design-text-token="kpi-lg">14 batches</span>
+          <span class="inline-flex w-fit px-gutter-xs py-0.5 rounded bg-terracotta-tint text-on-terracotta-tint font-label text-label-sm" data-design-text-token="label-sm">Review Soon</span>
+        </article>
+
+        <!-- 4. Active Licences & Roster -->
+        <article class="bg-card-surface border border-border-architectural border-l-4 border-l-cerulean-blue rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Active Licences &amp; Roster</span>
+          <span class="font-kpi text-kpi-lg text-ink-charcoal tabular-nums" data-design-text-token="kpi-lg">4/4 Valid</span>
+          <span class="font-label text-label-sm text-muted-slate tabular-nums" data-design-text-token="label-sm">Next renewal: Apr 2027</span>
+        </article>
+      </section>
+
+      <!-- MIDDLE SPLIT (65% Left / 35% Right -> 8 cols / 4 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Left: Clean Bar/Line Combo Chart Card -->
+        <article class="lg:col-span-8 bg-card-surface border border-border-architectural rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Inventory Updates &amp; Public Search Inquiries (Last 14 Days)</h2>
+              <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Daily shelf batch updates vs. customer catalog lookups</p>
+            </div>
+            <div class="flex items-center gap-gutter-md font-label text-label-sm text-ink-charcoal">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+                <span>Stock Updates</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-0.5 bg-cerulean-blue inline-block" aria-hidden="true"></span>
+                <span>Public Inquiries</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Crisp Flat SVG Combo Chart -->
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 680 220" class="w-full h-[220px]" role="img" aria-label="14-day bar and line chart of inventory updates and public search inquiries">
+              <!-- Flat Gridlines -->
+              <line x1="40" y1="20" x2="660" y2="20" stroke="#E4E2DC" stroke-width="1"></line>
+              <line x1="40" y1="65" x2="660" y2="65" stroke="#E4E2DC" stroke-width="1"></line>
+              <line x1="40" y1="110" x2="660" y2="110" stroke="#E4E2DC" stroke-width="1"></line>
+              <line x1="40" y1="155" x2="660" y2="155" stroke="#E4E2DC" stroke-width="1"></line>
+              <line x1="40" y1="190" x2="660" y2="190" stroke="#E4E2DC" stroke-width="1"></line>
+
+              <!-- Y-Axis Geist Labels -->
+              <text x="8" y="24" fill="#52605C" font-family="Geist, sans-serif" font-size="11">400</text>
+              <text x="8" y="69" fill="#52605C" font-family="Geist, sans-serif" font-size="11">300</text>
+              <text x="8" y="114" fill="#52605C" font-family="Geist, sans-serif" font-size="11">200</text>
+              <text x="8" y="159" fill="#52605C" font-family="Geist, sans-serif" font-size="11">100</text>
+              <text x="20" y="194" fill="#52605C" font-family="Geist, sans-serif" font-size="11">0</text>
+
+              <!-- 14 Emerald Bars (Stock Updates) -->
+              <rect x="52" y="128" width="22" height="62" rx="3" fill="#0F766E"></rect>
+              <rect x="96" y="110" width="22" height="80" rx="3" fill="#0F766E"></rect>
+              <rect x="140" y="136" width="22" height="54" rx="3" fill="#0F766E"></rect>
+              <rect x="184" y="96" width="22" height="94" rx="3" fill="#0F766E"></rect>
+              <rect x="228" y="104" width="22" height="86" rx="3" fill="#0F766E"></rect>
+              <rect x="272" y="84" width="22" height="106" rx="3" fill="#0F766E"></rect>
+              <rect x="316" y="118" width="22" height="72" rx="3" fill="#0F766E"></rect>
+              <rect x="360" y="92" width="22" height="98" rx="3" fill="#0F766E"></rect>
+              <rect x="404" y="78" width="22" height="112" rx="3" fill="#0F766E"></rect>
+              <rect x="448" y="100" width="22" height="90" rx="3" fill="#0F766E"></rect>
+              <rect x="492" y="68" width="22" height="122" rx="3" fill="#0F766E"></rect>
+              <rect x="536" y="88" width="22" height="102" rx="3" fill="#0F766E"></rect>
+              <rect x="580" y="72" width="22" height="118" rx="3" fill="#0F766E"></rect>
+              <rect x="624" y="58" width="22" height="132" rx="3" fill="#0F766E"></rect>
+
+              <!-- Solid Cerulean Line (Public Inquiries) -->
+              <polyline fill="none" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="63,115 107,98 151,106 195,78 239,86 283,64 327,92 371,70 415,56 459,74 503,48 547,62 591,44 635,34"></polyline>
+              <circle cx="635" cy="34" r="4" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5"></circle>
+
+              <!-- X-Axis Geist Labels -->
+              <text x="50" y="210" fill="#52605C" font-family="Geist, sans-serif" font-size="11">Dec 17</text>
+              <text x="180" y="210" fill="#52605C" font-family="Geist, sans-serif" font-size="11">Dec 20</text>
+              <text x="312" y="210" fill="#52605C" font-family="Geist, sans-serif" font-size="11">Dec 23</text>
+              <text x="444" y="210" fill="#52605C" font-family="Geist, sans-serif" font-size="11">Dec 26</text>
+              <text x="614" y="210" fill="#52605C" font-family="Geist, sans-serif" font-size="11">Dec 30</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Right: Action Radar / Priority Alerts Card -->
+        <article id="priority-alerts" class="lg:col-span-4 bg-card-surface border border-border-architectural rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-border-architectural">
+            <h2 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Action Radar</h2>
+            <a href="../medicines/MedicinesListing.html" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">View All</a>
+          </div>
+
+          <ul class="divide-y divide-border-architectural flex-1 flex flex-col justify-center">
+            <li class="py-gutter-sm flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent-terracotta shrink-0 mt-1.5" aria-hidden="true"></span>
+                <div>
+                  <span class="font-label text-label-md text-ink-charcoal block" data-design-text-token="label-md">Augmentin 625 Duo — 4 strips left</span>
+                  <span class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Reorder threshold: 20 strips</span>
+                </div>
+              </div>
+              <a href="../medicine-details/MedicineDetails.html" class="font-label text-label-sm text-primary hover:underline shrink-0" data-design-text-token="label-sm">Restock</a>
+            </li>
+
+            <li class="py-gutter-sm flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-turmeric shrink-0 mt-1.5" aria-hidden="true"></span>
+                <div>
+                  <span class="font-label text-label-md text-ink-charcoal block tabular-nums" data-design-text-token="label-md">Batch #AM26B expiring in 18 days</span>
+                  <span class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Pan-D Capsules • 12 strips</span>
+                </div>
+              </div>
+              <a href="../medicines/MedicinesListing.html" class="font-label text-label-sm text-primary hover:underline shrink-0" data-design-text-token="label-sm">Quarantine</a>
+            </li>
+
+            <li class="py-gutter-sm flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0 mt-1.5" aria-hidden="true"></span>
+                <div>
+                  <span class="font-label text-label-md text-ink-charcoal block tabular-nums" data-design-text-token="label-md">Cold-Chain Fridge #2 logged 4.2°C OK</span>
+                  <span class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Synced 12 mins ago • Arvind Mehta</span>
+                </div>
+              </div>
+              <span class="font-label text-label-sm text-primary shrink-0" data-design-text-token="label-sm">Verified</span>
+            </li>
+
+            <li class="py-gutter-sm flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-cerulean-blue shrink-0 mt-1.5" aria-hidden="true"></span>
+                <div>
+                  <span class="font-label text-label-md text-ink-charcoal block tabular-nums" data-design-text-token="label-md">Schedule H Licence audit due in 42 days</span>
+                  <span class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Form 20/21 annual register</span>
+                </div>
+              </div>
+              <a href="../licences/LicenceDetails.html" class="font-label text-label-sm text-primary hover:underline shrink-0" data-design-text-token="label-sm">View All</a>
+            </li>
+          </ul>
+        </article>
+
+      </section>
+
+      <!-- BOTTOM SPLIT (60% Left / 40% Right -> 7 cols / 5 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Left: Recent Stock Changes Compact Table (5 rows) -->
+        <article class="lg:col-span-7 bg-card-surface border border-border-architectural rounded-lg overflow-hidden flex flex-col">
+          <div class="px-gutter-xl py-gutter-md border-b border-border-architectural flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Recent Stock Changes</h2>
+            <a href="../medicines/MedicinesListing.html" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">Open Catalog →</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-stone-surface border-b border-border-architectural font-label text-label-sm text-muted-slate">
+                  <th class="py-gutter-sm px-gutter-md">Medicine Name</th>
+                  <th class="py-gutter-sm px-gutter-md">Batch No.</th>
+                  <th class="py-gutter-sm px-gutter-md">Action</th>
+                  <th class="py-gutter-sm px-gutter-md">Qty</th>
+                  <th class="py-gutter-sm px-gutter-md">Updated By</th>
+                  <th class="py-gutter-sm px-gutter-md">Time</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-architectural font-body text-body-sm text-ink-charcoal tabular-nums">
+                <tr>
+                  <td class="py-gutter-sm px-gutter-md font-label text-label-md">Dolo 650mg</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">DL-9482A</td>
+                  <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">Added</span></td>
+                  <td class="py-gutter-sm px-gutter-md text-primary font-label text-label-sm">+120</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">A. Mehta</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">11:42 AM</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm px-gutter-md font-label text-label-md">Augmentin 625 Duo</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">AG-2610C</td>
+                  <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-amber-tint text-on-amber-tint font-label text-label-sm">Low Stock</span></td>
+                  <td class="py-gutter-sm px-gutter-md text-ink-charcoal font-label text-label-sm">-16</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">P. Nair</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">11:18 AM</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm px-gutter-md font-label text-label-md">Lantus SoloStar Pen</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">LN-4012F</td>
+                  <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-cerulean-tint text-on-cerulean-tint font-label text-label-sm">Updated</span></td>
+                  <td class="py-gutter-sm px-gutter-md text-primary font-label text-label-sm">+18</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">A. Mehta</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">10:35 AM</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm px-gutter-md font-label text-label-md">Shelcal 500mg</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">SH-8821B</td>
+                  <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">Added</span></td>
+                  <td class="py-gutter-sm px-gutter-md text-primary font-label text-label-sm">+60</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">R. Verma</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">09:50 AM</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm px-gutter-md font-label text-label-md">Asthalin Inhaler</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">AS-1190D</td>
+                  <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-cerulean-tint text-on-cerulean-tint font-label text-label-sm">Updated</span></td>
+                  <td class="py-gutter-sm px-gutter-md text-ink-charcoal font-label text-label-sm">-4</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">P. Nair</td>
+                  <td class="py-gutter-sm px-gutter-md text-muted-slate">09:12 AM</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Right: Quick Shortcuts Grid (2x2 clean cards) -->
+        <article class="lg:col-span-5 bg-card-surface border border-border-architectural rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-border-architectural">
+            <h2 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Quick Shortcuts</h2>
+            <span id="shortcut-status" hidden class="font-label text-label-sm text-primary" role="status" data-design-text-token="label-sm">Action queued</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md flex-1">
+            <button type="button" onclick="triggerShortcut(&#39;Bulk Stock CSV export prepared&#39;)" class="bg-stone-surface border border-border-architectural rounded-lg p-gutter-md text-left hover:border-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary" aria-hidden="true">upload_file</span>
+              <div>
+                <span class="font-label text-label-md text-ink-charcoal truncate block" data-design-text-token="label-md">Bulk Stock CSV</span>
+                <span class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Sync supplier sheet</span>
+              </div>
+            </button>
+
+            <button type="button" onclick="triggerShortcut(&#39;Counter QR sheet ready&#39;)" class="bg-stone-surface border border-border-architectural rounded-lg p-gutter-md text-left hover:border-cerulean-blue transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <span class="material-symbols-outlined text-cerulean-blue" aria-hidden="true">qr_code_2</span>
+              <div>
+                <span class="font-label text-label-md text-ink-charcoal truncate block" data-design-text-token="label-md">Print Counter QR</span>
+                <span class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">WhatsApp Rx desk</span>
+              </div>
+            </button>
+
+            <a href="../pharmacist/PharmacistDetails.html" class="bg-stone-surface border border-border-architectural rounded-lg p-gutter-md text-left hover:border-amber-turmeric transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <span class="material-symbols-outlined text-amber-turmeric" aria-hidden="true">calendar_month</span>
+              <div>
+                <span class="font-label text-label-md text-ink-charcoal truncate block" data-design-text-token="label-md">Update Duty Roster</span>
+                <span class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">3 pharmacists active</span>
+              </div>
+            </a>
+
+            <button type="button" onclick="toggleStoreHours(this)" class="bg-primary-tint border border-primary/30 rounded-lg p-gutter-md text-left hover:border-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">storefront</span>
+                <span class="px-2 py-0.5 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm text-primary" id="store-toggle-badge" data-design-text-token="label-sm">Open</span>
+              </div>
+              <div>
+                <span class="font-label text-label-md text-on-primary-tint truncate block" data-design-text-token="label-md">Store Hours Toggle</span>
+                <span class="font-body text-body-sm text-ink-charcoal" data-design-text-token="body-sm">Public status live</span>
+              </div>
+            </button>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- STOCK UPDATE REMINDERS & LAST UPDATE TRACKING CHECKLIST -->
+      <section aria-label="Last Update Tracking" class="bg-card-surface border border-border-architectural rounded-lg overflow-hidden">
+        <div class="px-gutter-xl py-gutter-md border-b border-border-architectural flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Stock Update Reminders &amp; Last Update Tracking</h2>
+            <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Module-by-module compliance freshness timestamps</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4/4 Modules Synced</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border-architectural">
+          <div class="p-gutter-lg flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">check_circle</span>
+            <div>
+              <span class="font-label text-label-md text-ink-charcoal block" data-design-text-token="label-md">Medicines</span>
+              <span class="font-body text-body-sm text-muted-slate tabular-nums block mt-0.5">Updated: 30 Dec 2026, 11:42 AM</span>
+              <a href="../admin-medicines/AdminMedicines.html" class="font-label text-label-sm text-primary hover:underline inline-block mt-1">Verify Catalog →</a>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-amber-turmeric shrink-0" aria-hidden="true">schedule</span>
+            <div>
+              <span class="font-label text-label-md text-ink-charcoal block" data-design-text-token="label-md">Pricing</span>
+              <span class="font-body text-body-sm text-muted-slate tabular-nums block mt-0.5">Updated: 28 Dec 2026, 06:15 PM</span>
+              <a href="../admin-medicines/AdminMedicines.html#pricing" class="font-label text-label-sm text-primary hover:underline inline-block mt-1">Review MRP →</a>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">check_circle</span>
+            <div>
+              <span class="font-label text-label-md text-ink-charcoal block" data-design-text-token="label-md">Licences</span>
+              <span class="font-body text-body-sm text-muted-slate tabular-nums block mt-0.5">Updated: 24 Dec 2026, 02:10 PM</span>
+              <a href="../admin-licences/AdminLicences.html" class="font-label text-label-sm text-primary hover:underline inline-block mt-1">Inspect Vault →</a>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">check_circle</span>
+            <div>
+              <span class="font-label text-label-md text-ink-charcoal block" data-design-text-token="label-md">Pharmacist</span>
+              <span class="font-body text-body-sm text-muted-slate tabular-nums block mt-0.5">Updated: 29 Dec 2026, 09:00 AM</span>
+              <a href="../admin-pharmacists/AdminPharmacists.html" class="font-label text-label-sm text-primary hover:underline inline-block mt-1">View Roster →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function selectRange(btn) {
+      var pills = document.querySelectorAll('.range-pill');
+      pills.forEach(function(p) {
+        p.classList.remove('bg-primary', 'text-on-primary');
+        p.classList.add('text-muted-slate');
+      });
+      btn.classList.remove('text-muted-slate');
+      btn.classList.add('bg-primary', 'text-on-primary');
+    }
+
+    function triggerShortcut(msg) {
+      var el = document.getElementById('shortcut-status');
+      el.textContent = msg;
+      el.removeAttribute('hidden');
+    }
+
+    function openQuickAdd() {
+      triggerShortcut('Add Medicine drawer ready');
+    }
+
+    function toggleStoreHours() {
+      var badge = document.getElementById('store-toggle-badge');
+      badge.textContent = badge.textContent === 'Open' ? 'Paused' : 'Open';
+      triggerShortcut('Public store status updated');
+    }
+  </script>
+
+
+</body></html>

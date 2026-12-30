@@ -1,0 +1,48 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  build: {
+    target: 'es2020',
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          const normalized = id.replace(/\\/g, '/');
+          if (!normalized.includes('/node_modules/')) return;
+          if (
+            normalized.includes('/node_modules/react/') ||
+            normalized.includes('/node_modules/react-dom/') ||
+            normalized.includes('/node_modules/react-router') ||
+            normalized.includes('/node_modules/scheduler/')
+          ) {
+            return 'vendor-react';
+          }
+          if (
+            normalized.includes('/node_modules/gsap/') ||
+            normalized.includes('/node_modules/@gsap/') ||
+            normalized.includes('/node_modules/lenis/') ||
+            normalized.includes('/node_modules/motion/') ||
+            normalized.includes('/node_modules/motion-dom/') ||
+            normalized.includes('/node_modules/motion-utils/') ||
+            normalized.includes('/node_modules/framer-motion/')
+          ) {
+            return 'vendor-motion';
+          }
+          if (
+            normalized.includes('/node_modules/recharts/') ||
+            normalized.includes('/node_modules/d3-')
+          ) {
+            return 'vendor-charts';
+          }
+          if (
+            normalized.includes('/node_modules/qrcode.react/') ||
+            normalized.includes('/node_modules/papaparse/')
+          ) {
+            return 'vendor-tools';
+          }
+        }
+      }
+    }
+  }
+});

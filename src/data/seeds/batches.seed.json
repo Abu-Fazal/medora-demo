@@ -1,0 +1,200 @@
+[
+  {
+    "batchId": "bat_aug_1",
+    "medicineId": "med_augmentin_625",
+    "branchId": "branch_gk2",
+    "batchNo": "AG-2610C",
+    "rackLocation": "Shelf A-04",
+    "qty": 32,
+    "reorderLevel": 20,
+    "expiryDate": "2027-11-30",
+    "lastUpdatedAt": "2026-12-30T05:48:00Z"
+  },
+  {
+    "batchId": "bat_aug_2",
+    "medicineId": "med_augmentin_625",
+    "branchId": "branch_gk2",
+    "batchNo": "AG-2611D",
+    "rackLocation": "Shelf A-04",
+    "qty": 16,
+    "reorderLevel": 20,
+    "expiryDate": "2028-02-28",
+    "lastUpdatedAt": "2026-12-28T11:18:00Z"
+  },
+  {
+    "batchId": "bat_pand_1",
+    "medicineId": "med_pand_pr",
+    "branchId": "branch_gk2",
+    "batchNo": "AM26B",
+    "rackLocation": "Shelf B-02",
+    "qty": 12,
+    "reorderLevel": 25,
+    "expiryDate": "2027-01-17",
+    "lastUpdatedAt": "2026-12-28T10:15:00Z"
+  },
+  {
+    "batchId": "bat_pand_2",
+    "medicineId": "med_pand_pr",
+    "branchId": "branch_gk2",
+    "batchNo": "AM26H",
+    "rackLocation": "Shelf B-02",
+    "qty": 80,
+    "reorderLevel": 25,
+    "expiryDate": "2028-01-31",
+    "lastUpdatedAt": "2026-12-29T09:00:00Z"
+  },
+  {
+    "batchId": "bat_accuchek_1",
+    "medicineId": "med_accuchek_50",
+    "branchId": "branch_gk2",
+    "batchNo": "RC-9104A",
+    "rackLocation": "Diag Bay D-01",
+    "qty": 4,
+    "reorderLevel": 10,
+    "expiryDate": "2027-09-30",
+    "lastUpdatedAt": "2026-12-29T11:20:00Z"
+  },
+  {
+    "batchId": "bat_shelcal_1",
+    "medicineId": "med_shelcal_500",
+    "branchId": "branch_gk2",
+    "batchNo": "SH-8821B",
+    "rackLocation": "Shelf C-05",
+    "qty": 64,
+    "reorderLevel": 20,
+    "expiryDate": "2027-03-15",
+    "lastUpdatedAt": "2026-12-30T04:20:00Z"
+  },
+  {
+    "batchId": "bat_dolo_1",
+    "medicineId": "med_dolo_650",
+    "branchId": "branch_gk2",
+    "batchNo": "DL-9482A",
+    "rackLocation": "Counter OTC-01",
+    "qty": 140,
+    "reorderLevel": 40,
+    "expiryDate": "2028-08-31",
+    "lastUpdatedAt": "2026-12-30T06:12:00Z"
+  },
+  {
+    "batchId": "bat_lantus_1",
+    "medicineId": "med_lantus_pen",
+    "branchId": "branch_gk2",
+    "batchNo": "LN-4012F",
+    "rackLocation": "Fridge #1 Tray-A",
+    "qty": 18,
+    "reorderLevel": 8,
+    "expiryDate": "2027-05-31",
+    "lastUpdatedAt": "2026-12-30T05:05:00Z"
+  },
+  {
+    "batchId": "bat_omron_1",
+    "medicineId": "med_omron_7120",
+    "branchId": "branch_gk2",
+    "batchNo": "OM-7120-26",
+    "rackLocation": "Diag Bay D-03",
+    "qty": 7,
+    "reorderLevel": 3,
+    "expiryDate": "2029-12-31",
+    "lastUpdatedAt": "2026-12-28T10:00:00Z"
+  },
+  {
+    "batchId": "bat_telma_1",
+    "medicineId": "med_telma_40",
+    "branchId": "branch_gk2",
+    "batchNo": "TL-3091K",
+    "rackLocation": "Shelf A-11",
+    "qty": 0,
+    "reorderLevel": 20,
+    "expiryDate": "2027-08-31",
+    "lastUpdatedAt": "2026-12-25T14:30:00Z"
+  },
+  {
+    "batchId": "bat_asthalin_1",
+    "medicineId": "med_asthalin_inhaler",
+    "branchId": "branch_gk2",
+    "batchNo": "AS-1190D",
+    "rackLocation": "Shelf D-06",
+    "qty": 19,
+    "reorderLevel": 10,
+    "expiryDate": "2027-07-31",
+    "lastUpdatedAt": "2026-12-30T03:42:00Z"
+  },
+  {
+    "batchId": "bat_moxikind_1",
+    "medicineId": "med_moxikind_cv",
+    "branchId": "branch_gk2",
+    "batchNo": "MK-5521A",
+    "rackLocation": "Shelf A-05",
+    "qty": 45,
+    "reorderLevel": 15,
+    "expiryDate": "2027-10-31",
+    "lastUpdatedAt": "2026-12-28T09:15:00Z"
+  },
+  {
+    "batchId": "bat_clavam_1",
+    "medicineId": "med_clavam_625",
+    "branchId": "branch_gk2",
+    "batchNo": "CL-7710B",
+    "rackLocation": "Shelf A-05",
+    "qty": 28,
+    "reorderLevel": 15,
+    "expiryDate": "2027-12-31",
+    "lastUpdatedAt": "2026-12-28T09:15:00Z"
+  },
+  {
+    "batchId": "bat_advent_1",
+    "medicineId": "med_advent_625",
+    "branchId": "branch_gk2",
+    "batchNo": "AD-4490C",
+    "rackLocation": "Shelf A-05",
+    "qty": 5,
+    "reorderLevel": 12,
+    "expiryDate": "2027-01-24",
+    "lastUpdatedAt": "2026-12-27T11:10:00Z"
+  },
+  {
+    "batchId": "bat_calpol_1",
+    "medicineId": "med_calpol_drops",
+    "branchId": "branch_gk2",
+    "batchNo": "CP-2026M",
+    "rackLocation": "Shelf P-01",
+    "qty": 26,
+    "reorderLevel": 10,
+    "expiryDate": "2027-09-30",
+    "lastUpdatedAt": "2026-12-29T08:40:00Z"
+  },
+  {
+    "batchId": "bat_azithral_1",
+    "medicineId": "med_azithral_500",
+    "branchId": "branch_gk2",
+    "batchNo": "AZ-8104H",
+    "rackLocation": "Schedule H1 Cabinet",
+    "qty": 34,
+    "reorderLevel": 15,
+    "expiryDate": "2028-03-31",
+    "lastUpdatedAt": "2026-12-29T13:15:00Z"
+  },
+  {
+    "batchId": "bat_cetaphil_1",
+    "medicineId": "med_cetaphil_cleanser",
+    "branchId": "branch_gk2",
+    "batchNo": "CT-6120G",
+    "rackLocation": "Derma Bay F-02",
+    "qty": 15,
+    "reorderLevel": 6,
+    "expiryDate": "2028-06-30",
+    "lastUpdatedAt": "2026-12-26T16:00:00Z"
+  },
+  {
+    "batchId": "bat_ecosprin_1",
+    "medicineId": "med_ecosprin_75",
+    "branchId": "branch_gk2",
+    "batchNo": "EC-1904C",
+    "rackLocation": "Shelf A-12",
+    "qty": 95,
+    "reorderLevel": 30,
+    "expiryDate": "2027-02-18",
+    "lastUpdatedAt": "2026-12-28T14:00:00Z"
+  }
+]

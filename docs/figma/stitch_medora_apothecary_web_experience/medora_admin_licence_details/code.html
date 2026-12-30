@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drug Licences &amp; Compliance Vault — Medora Admin Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page-canvas': '#FAF9F6',
+        'card-surface': '#FFFFFF',
+        'stone-surface': '#F1EFEA',
+        'border-architectural': '#E4E2DC',
+        'forest-pine': '#0B2E26',
+        'on-forest-pine': '#FFFFFF',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E6F4F1',
+        'on-primary-tint': '#0B2E26',
+        'accent-terracotta': '#E04F33',
+        'on-accent-terracotta': '#111817',
+        'terracotta-tint': '#FDECE8',
+        'on-terracotta-tint': '#111817',
+        'amber-turmeric': '#D97706',
+        'on-amber-turmeric': '#111817',
+        'amber-tint': '#FEF3C7',
+        'on-amber-tint': '#111817',
+        'cerulean-blue': '#0284C7',
+        'on-cerulean-blue': '#131313',
+        'cerulean-tint': '#E0F2FE',
+        'on-cerulean-tint': '#111817',
+        'ink-charcoal': '#111817',
+        'muted-slate': '#52605C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-x': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'kpi': ['"Poppins"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'kpi-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-page-canvas text-ink-charcoal font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- PERSISTENT LEFT SIDEBAR (Fixed 248px, #0B2E26 Deep Forest Pine) -->
+  <aside class="w-[248px] shrink-0 bg-forest-pine text-on-forest-pine border-r border-primary/30 flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="h-16 px-gutter-lg border-b border-primary/30 flex items-center gap-gutter-sm">
+        <svg width="30" height="30" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1"></rect>
+          <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-on-forest-pine leading-none" data-design-text-token="headline-sm">Medora</span>
+          <span class="font-label text-label-sm text-primary-tint leading-none mt-1" data-design-text-token="label-sm">Admin Console</span>
+        </div>
+      </div>
+
+      <nav aria-label="Admin Navigation" class="py-gutter-md px-gutter-sm flex flex-col gap-0.5">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-store-profile/AdminStoreProfile.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">storefront</span>
+          <span>Store Profile</span>
+        </a>
+        <a href="#licences-top" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-r-lg border-l-4 border-primary bg-primary/25 text-on-forest-pine font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-primary-tint text-label-lg" aria-hidden="true">verified_user</span>
+          <span>Drug Licence</span>
+        </a>
+        <a href="../admin-pharmacists/AdminPharmacists.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">badge</span>
+          <span>Pharmacist</span>
+        </a>
+        <a href="../admin-medicines/AdminMedicines.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">medication</span>
+          <span>Medicines</span>
+        </a>
+        <a href="../admin-stock/AdminStock.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">inventory_2</span>
+            <span>Inventory / Stock</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-terracotta-tint text-on-terracotta-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14</span>
+        </a>
+        <a href="../admin-medicines/AdminMedicines.html#pricing" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sell</span>
+          <span>Pricing</span>
+        </a>
+        <a href="../admin-qr-studio/AdminQrStudio.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">qr_code_2</span>
+          <span>QR Code</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html#section-modules" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">web</span>
+          <span>Page Builder</span>
+        </a>
+        <a href="../admin-store-profile/AdminStoreProfile.html#store-photos" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">photo_library</span>
+          <span>Media Library</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html#section-seo" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">search</span>
+          <span>SEO Settings</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">tune</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-primary/30">
+      <div class="bg-card-surface/10 border border-primary/40 rounded-lg p-gutter-sm flex items-center gap-gutter-sm">
+        <img src="images/image_1.png" alt="Dr. R. K. Verma" class="w-9 h-9 rounded-lg object-cover border border-primary/40 shrink-0">
+        <div class="min-w-0 flex-1">
+          <span class="font-label text-label-sm text-on-forest-pine truncate block" data-design-text-token="label-sm">Dr. R. K. Verma</span>
+          <span class="font-body text-[11px] text-primary-tint truncate block">Chief Pharmacist</span>
+        </div>
+        <a href="../admin-login/AdminLogin.html" aria-label="Sign out" class="text-primary-tint hover:text-on-forest-pine">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT MAIN SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- 64px TOP BAR -->
+    <header class="h-16 bg-page-canvas border-b border-border-architectural px-gutter-xl flex items-center justify-between gap-gutter-lg sticky top-0 z-30">
+      <div class="relative w-full max-w-[380px]">
+        <span class="material-symbols-outlined text-muted-slate text-label-lg absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+        <input type="text" placeholder="Search licence, form, or audit... (⌘K)" aria-label="Search licence, form, or audit" class="w-full rounded border border-border-architectural bg-card-surface pl-10 pr-gutter-md py-1.5 font-body text-body-sm text-ink-charcoal placeholder:text-muted-slate focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="../licences/LicenceDetails.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+          <span>Public /licences Live</span>
+        </a>
+
+        <button type="button" aria-label="Notifications" class="relative w-9 h-9 rounded border border-border-architectural bg-card-surface flex items-center justify-center text-ink-charcoal hover:bg-stone-surface">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-accent-terracotta absolute top-1.5 right-1.5" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" onclick="showUploadNote()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-on-accent-terracotta text-label-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-md">Add Document / Licence</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main id="licences-top" class="flex-1 p-gutter-xl flex flex-col gap-6">
+
+      <!-- PAGE HEADER -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">
+            Drug Licences &amp; Compliance Vault
+          </h1>
+          <p class="font-body text-body-md text-muted-slate mt-gutter-xs" data-design-text-token="body-md">
+            Displayed publicly on /licences for customer verification
+          </p>
+        </div>
+
+        <button type="button" onclick="showUploadNote()" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-md hover:opacity-90 transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-on-accent-terracotta text-label-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-md">Add Document / Licence</span>
+        </button>
+      </div>
+
+      <!-- ALERT BANNER (#FEF3C7 Amber tint, crisp left border) -->
+      <div class="bg-amber-tint border border-amber-turmeric/40 border-l-4 border-l-amber-turmeric rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-amber-turmeric shrink-0" aria-hidden="true">warning</span>
+          <p class="font-body text-body-sm text-on-amber-tint tabular-nums" data-design-text-token="body-sm">
+            <strong>Reminder:</strong> Form 20B Wholesale Licence renewal due in 42 days (10 Feb 2027). Upload updated PDF to avoid public badge downgrade.
+          </p>
+        </div>
+        <span id="upload-toast" hidden class="font-label text-label-sm text-primary" role="status" data-design-text-token="label-sm">PDF uploader ready.</span>
+      </div>
+
+      <!-- LICENCE DOCUMENT PDF / IMAGE UPLOAD DROPZONE -->
+      <section aria-label="Licence Document Upload" class="bg-card-surface border border-dashed border-primary/50 rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-lg bg-primary-tint flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-primary text-label-lg" aria-hidden="true">upload_file</span>
+          </div>
+          <div>
+            <span class="font-label text-label-md text-ink-charcoal block" data-design-text-token="label-md">Licence Document PDF / Image Upload Dropzone</span>
+            <span class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Drop signed Form 20, 21, 20B, or GSTIN scan (PDF, JPG, PNG • Max 10 MB)</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" onclick="showUploadNote()" class="px-gutter-md py-1.5 rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Select File</button>
+          <button type="button" onclick="showUploadNote()" class="px-gutter-md py-1.5 rounded border border-border-architectural bg-stone-surface font-label text-label-sm text-ink-charcoal hover:bg-page-canvas" data-design-text-token="label-sm">Preview Latest</button>
+        </div>
+      </section>
+
+      <!-- MANAGED LICENCE CARDS GRID (2x2 clean architectural cards) -->
+      <section aria-label="Managed Licences" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- 1. Retail Drug Licence — Form 20 -->
+        <article class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm inline-block mb-2" data-design-text-token="label-sm">Active</span>
+              <h2 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Retail Drug Licence — Form 20</h2>
+              <span class="font-label text-label-md text-ink-charcoal tabular-nums block mt-1" data-design-text-token="label-md">DL-ND/20/2026/048192</span>
+            </div>
+            <!-- PDF Scan Thumbnail Preview -->
+            <div class="w-14 h-16 rounded border border-border-architectural bg-stone-surface flex flex-col items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-primary text-label-lg" aria-hidden="true">picture_as_pdf</span>
+              <span class="font-label text-[10px] text-muted-slate mt-0.5">PDF</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm bg-stone-surface border border-border-architectural rounded p-gutter-sm font-body text-body-sm">
+            <div>
+              <span class="font-label text-label-sm text-muted-slate block" data-design-text-token="label-sm">Licence Holder Name</span>
+              <span class="font-label text-label-sm text-ink-charcoal block" data-design-text-token="label-sm">Dr. R. K. Verma (Medora Apothecary)</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-muted-slate block" data-design-text-token="label-sm">Valid Until</span>
+              <span class="font-label text-label-md text-ink-charcoal tabular-nums" data-design-text-token="label-md">31 Dec 2029</span>
+            </div>
+            <div class="col-span-2 pt-1.5 border-t border-border-architectural">
+              <span class="font-label text-label-sm text-muted-slate block" data-design-text-token="label-sm">Licensed Shop Address (Synced)</span>
+              <span class="font-body text-body-sm text-ink-charcoal block">Shop 14, Block C Market, South Extension I, New Delhi 110049</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-border-architectural">
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+              <span class="inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end" role="switch" aria-checked="true" aria-label="Show Form 20 on Public Site">
+                <span class="w-4 h-4 rounded-full bg-card-surface block"></span>
+              </span>
+              <span class="font-label text-label-sm text-ink-charcoal" data-design-text-token="label-sm">Active</span>
+            </label>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="showUploadNote()" class="px-2.5 py-1 rounded border border-border-architectural bg-stone-surface font-label text-label-sm text-ink-charcoal hover:bg-page-canvas" data-design-text-token="label-sm">Preview</button>
+              <button type="button" onclick="showUploadNote()" class="px-2.5 py-1 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-ink-charcoal hover:bg-stone-surface" data-design-text-token="label-sm">Edit</button>
+              <button type="button" onclick="showUploadNote()" class="px-2.5 py-1 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-primary hover:bg-primary-tint" data-design-text-token="label-sm">Replace Document</button>
+              <button type="button" onclick="showUploadNote()" class="px-2.5 py-1 rounded border border-accent-terracotta/40 bg-terracotta-tint font-label text-label-sm text-on-terracotta-tint" data-design-text-token="label-sm">Delete</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Schedule C & C1 Biological Licence — Form 21 -->
+        <article class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                <span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+                <span class="px-2 py-0.5 rounded-full bg-cerulean-tint text-on-cerulean-tint font-label text-label-sm" data-design-text-token="label-sm">Cold Chain Verified</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Schedule C &amp; C1 Licence — Form 21</h2>
+              <span class="font-label text-label-md text-ink-charcoal tabular-nums block mt-1" data-design-text-token="label-md">DL-ND/21/2026/048193</span>
+            </div>
+            <div class="w-14 h-16 rounded border border-border-architectural bg-stone-surface flex flex-col items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-cerulean-blue text-label-lg" aria-hidden="true">picture_as_pdf</span>
+              <span class="font-label text-[10px] text-muted-slate mt-0.5">PDF</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm bg-stone-surface border border-border-architectural rounded p-gutter-sm font-body text-body-sm">
+            <div>
+              <span class="font-label text-label-sm text-muted-slate block" data-design-text-token="label-sm">Valid Until</span>
+              <span class="font-label text-label-md text-ink-charcoal tabular-nums" data-design-text-token="label-md">31 Dec 2029</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-muted-slate block" data-design-text-token="label-sm">Issuing Authority</span>
+              <span class="font-label text-label-sm text-ink-charcoal truncate block" data-design-text-token="label-sm">Drugs Control Dept., Delhi</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-border-architectural">
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+              <span class="inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end" role="switch" aria-checked="true" aria-label="Show Form 21 on Public Site">
+                <span class="w-4 h-4 rounded-full bg-card-surface block"></span>
+              </span>
+              <span class="font-label text-label-sm text-ink-charcoal" data-design-text-token="label-sm">Show on Public Site</span>
+            </label>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-gutter-sm py-1 rounded border border-border-architectural bg-stone-surface font-label text-label-sm text-ink-charcoal hover:bg-page-canvas" data-design-text-token="label-sm">Edit</button>
+              <button type="button" onclick="showUploadNote()" class="px-gutter-sm py-1 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-primary hover:bg-primary-tint" data-design-text-token="label-sm">Replace PDF</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Wholesale Licence — Form 20B / 21B -->
+        <article class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="px-2 py-0.5 rounded-full bg-amber-tint text-on-amber-tint font-label text-label-sm inline-block mb-2" data-design-text-token="label-sm">Renew Soon</span>
+              <h2 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Wholesale Licence — Form 20B / 21B</h2>
+              <span class="font-label text-label-md text-ink-charcoal tabular-nums block mt-1" data-design-text-token="label-md">DL-ND/20B-21B/2026/019482</span>
+            </div>
+            <div class="w-14 h-16 rounded border border-border-architectural bg-stone-surface flex flex-col items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-amber-turmeric text-label-lg" aria-hidden="true">picture_as_pdf</span>
+              <span class="font-label text-[10px] text-muted-slate mt-0.5">PDF</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm bg-stone-surface border border-border-architectural rounded p-gutter-sm font-body text-body-sm">
+            <div>
+              <span class="font-label text-label-sm text-muted-slate block" data-design-text-token="label-sm">Valid Until</span>
+              <span class="font-label text-label-md text-on-amber-tint tabular-nums" data-design-text-token="label-md">10 Feb 2027</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-muted-slate block" data-design-text-token="label-sm">Issuing Authority</span>
+              <span class="font-label text-label-sm text-ink-charcoal truncate block" data-design-text-token="label-sm">Drugs Control Dept., Delhi</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-border-architectural">
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+              <span class="inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end" role="switch" aria-checked="true" aria-label="Show Form 20B on Public Site">
+                <span class="w-4 h-4 rounded-full bg-card-surface block"></span>
+              </span>
+              <span class="font-label text-label-sm text-ink-charcoal" data-design-text-token="label-sm">Show on Public Site</span>
+            </label>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-gutter-sm py-1 rounded border border-border-architectural bg-stone-surface font-label text-label-sm text-ink-charcoal hover:bg-page-canvas" data-design-text-token="label-sm">Edit</button>
+              <button type="button" onclick="showUploadNote()" class="px-gutter-sm py-1 rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Replace PDF</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. GSTIN & Shop Establishment Certificate -->
+        <article class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm inline-block mb-2" data-design-text-token="label-sm">Active</span>
+              <h2 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">GSTIN &amp; Shop Establishment Cert.</h2>
+              <span class="font-label text-label-md text-ink-charcoal tabular-nums block mt-1" data-design-text-token="label-md">07AAACM4819K1Z5</span>
+            </div>
+            <div class="w-14 h-16 rounded border border-border-architectural bg-stone-surface flex flex-col items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-primary text-label-lg" aria-hidden="true">picture_as_pdf</span>
+              <span class="font-label text-[10px] text-muted-slate mt-0.5">PDF</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm bg-stone-surface border border-border-architectural rounded p-gutter-sm font-body text-body-sm">
+            <div>
+              <span class="font-label text-label-sm text-muted-slate block" data-design-text-token="label-sm">Shop Act Reg.</span>
+              <span class="font-label text-label-md text-ink-charcoal tabular-nums truncate block" data-design-text-token="label-md">DL/SE/GK2/2011/0841</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-muted-slate block" data-design-text-token="label-sm">Issuing Authority</span>
+              <span class="font-label text-label-sm text-ink-charcoal truncate block" data-design-text-token="label-sm">GST Council / Labour Dept.</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-border-architectural">
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+              <span class="inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end" role="switch" aria-checked="true" aria-label="Show GSTIN on Public Site">
+                <span class="w-4 h-4 rounded-full bg-card-surface block"></span>
+              </span>
+              <span class="font-label text-label-sm text-ink-charcoal" data-design-text-token="label-sm">Show on Public Site</span>
+            </label>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-gutter-sm py-1 rounded border border-border-architectural bg-stone-surface font-label text-label-sm text-ink-charcoal hover:bg-page-canvas" data-design-text-token="label-sm">Edit</button>
+              <button type="button" onclick="showUploadNote()" class="px-gutter-sm py-1 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-primary hover:bg-primary-tint" data-design-text-token="label-sm">Replace PDF</button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- COMPLIANCE INSPECTION HISTORY TABLE -->
+      <section class="bg-card-surface border border-border-architectural rounded-lg overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-border-architectural flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Compliance Inspection History</h2>
+          <span class="font-label text-label-sm text-muted-slate tabular-nums" data-design-text-token="label-sm">Last audit: 18 Oct 2026</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-surface border-b border-border-architectural font-label text-label-sm text-muted-slate">
+                <th class="py-gutter-sm px-gutter-md">Inspection Date</th>
+                <th class="py-gutter-sm px-gutter-md">Inspector / Authority</th>
+                <th class="py-gutter-sm px-gutter-md">Result</th>
+                <th class="py-gutter-sm px-gutter-md">Attached Report</th>
+                <th class="py-gutter-sm px-gutter-md">Next Audit Date</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-architectural font-body text-body-sm text-ink-charcoal tabular-nums">
+              <tr>
+                <td class="py-gutter-sm px-gutter-md font-label text-label-md">18 Oct 2026</td>
+                <td class="py-gutter-sm px-gutter-md">Drugs Inspector S. K. Sharma (South Zone)</td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">Passed</span></td>
+                <td class="py-gutter-sm px-gutter-md"><a href="#licences-top" class="font-label text-label-sm text-primary hover:underline">Oct_2026_Inspection.pdf</a></td>
+                <td class="py-gutter-sm px-gutter-md text-muted-slate">18 Apr 2027</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm px-gutter-md font-label text-label-md">12 Apr 2026</td>
+                <td class="py-gutter-sm px-gutter-md">CDSCO Cold-Chain Calibration Team</td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">Passed</span></td>
+                <td class="py-gutter-sm px-gutter-md"><a href="#licences-top" class="font-label text-label-sm text-primary hover:underline">ColdChain_Apr2026.pdf</a></td>
+                <td class="py-gutter-sm px-gutter-md text-muted-slate">12 Apr 2027</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm px-gutter-md font-label text-label-md">04 Nov 2025</td>
+                <td class="py-gutter-sm px-gutter-md">Delhi State Pharmacy Council Audit</td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-amber-tint text-on-amber-tint font-label text-label-sm">Minor Note</span></td>
+                <td class="py-gutter-sm px-gutter-md"><a href="#licences-top" class="font-label text-label-sm text-primary hover:underline">DSPC_Nov2025.pdf</a></td>
+                <td class="py-gutter-sm px-gutter-md text-muted-slate">Closed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function showUploadNote() {
+      document.getElementById('upload-toast').removeAttribute('hidden');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,160 @@
+[
+  {
+    "branchId": "branch_gk2",
+    "name": "Medora Apothecary & Retail Pharmacy",
+    "shortName": "Greater Kailash II (Main)",
+    "isPrimary": true,
+    "isOpenPublic": true,
+    "establishedYear": 2011,
+    "tagline": "Trusted Neighborhood Clinical Pharmacy, Est. 2011",
+    "ownerName": "Dr. Rajesh Verma (M.Pharm)",
+    "licenceNo": "DL-ND/20/2026/048192",
+    "licenceForm21": "DL-ND/21/2026/048193",
+    "gstin": "07AABCM4821K1Z9",
+    "fssai": "13326008001429",
+    "shopActReg": "ND/SE/2011/04921",
+    "websiteUrl": "https://medorapharmacy.in",
+    "address": "M-14, Ground Floor, Greater Kailash Part II",
+    "landmark": "Near Central Market, 4 min walk from GK Metro Gate 2",
+    "cityStatePin": "New Delhi, Delhi 110048",
+    "phone": "+91 11 4082 9100",
+    "emergencyPhone": "+91 11 4082 9199",
+    "whatsapp": "+91 98110 42910",
+    "email": "care@medorapharmacy.in",
+    "complianceEmail": "compliance@medorapharmacy.in",
+    "privacyEmail": "privacy@medorapharmacy.in",
+    "description": "Licensed retail and cold-chain pharmacy in Greater Kailash Part II, New Delhi. Every strip, vial, and biologic is batch-tracked from authorized distributors and dispensed under a registered pharmacist.",
+    "logoUrl": "/favicon.svg",
+    "photos": [
+      { "slot": 1, "label": "Storefront Exterior", "url": "/images/storefront-exterior.png" },
+      { "slot": 2, "label": "Main Pharmacy Counter", "url": "/images/home-counter.png" },
+      { "slot": 3, "label": "Pharmacist Consultation Desk", "url": "/images/consultation-desk.png" },
+      { "slot": 4, "label": "Medicine Storage Racks", "url": "/images/medicine-racks.png" }
+    ],
+    "mapUrl": "https://maps.google.com/?q=28.5342,77.2428",
+    "coords": { "lat": 28.5342, "lng": 77.2428, "display": "28.5342 N, 77.2428 E" },
+    "amenities": {
+      "patientParking": true,
+      "wheelchairAccessible": true,
+      "coldChainPickup": true,
+      "emergencyDisclaimerEnabled": true
+    },
+    "hours": [
+      { "day": "Monday", "open": "08:00", "close": "23:00", "closed": false },
+      { "day": "Tuesday", "open": "08:00", "close": "23:00", "closed": false },
+      { "day": "Wednesday", "open": "08:00", "close": "23:00", "closed": false },
+      { "day": "Thursday", "open": "08:00", "close": "23:00", "closed": false },
+      { "day": "Friday", "open": "08:00", "close": "23:00", "closed": false },
+      { "day": "Saturday", "open": "08:00", "close": "23:00", "closed": false },
+      { "day": "Sunday", "open": "09:00", "close": "22:00", "closed": false }
+    ],
+    "weeklyHolidays": ["Gazetted Holidays"],
+    "coldChainFridges": [
+      { "id": "fridge_1", "name": "Fridge 1", "tempC": 4.1, "status": "OK", "lastSynced": "12 mins ago" },
+      { "id": "fridge_2", "name": "Fridge 2", "tempC": 3.8, "status": "OK", "lastSynced": "12 mins ago" }
+    ]
+  },
+  {
+    "branchId": "branch_southex",
+    "name": "Medora Apothecary, South Extension I",
+    "shortName": "South Extension I",
+    "isPrimary": false,
+    "isOpenPublic": true,
+    "establishedYear": 2018,
+    "tagline": "Clinical Retail & Chronic Refill Desk",
+    "ownerName": "Dr. Rajesh Verma (M.Pharm)",
+    "licenceNo": "DL-ND/20/2026/051044",
+    "licenceForm21": "DL-ND/21/2026/051045",
+    "gstin": "07AABCM4821K1Z9",
+    "fssai": "13326008001430",
+    "shopActReg": "ND/SE/2018/11204",
+    "websiteUrl": "https://medorapharmacy.in",
+    "address": "Shop 14, Ground Floor, Block C Market, South Extension Part I",
+    "landmark": "Opposite AIIMS Metro Gate 2",
+    "cityStatePin": "New Delhi, Delhi 110049",
+    "phone": "+91 11 4082 9200",
+    "emergencyPhone": "+91 11 4082 9299",
+    "whatsapp": "+91 98110 42911",
+    "email": "southex@medorapharmacy.in",
+    "complianceEmail": "compliance@medorapharmacy.in",
+    "privacyEmail": "privacy@medorapharmacy.in",
+    "description": "Dedicated South Extension I pharmacy serving AIIMS outpatients with verified specialty oncology, cardiac, and insulin biologics.",
+    "logoUrl": "/favicon.svg",
+    "photos": [
+      { "slot": 1, "label": "Storefront Exterior", "url": "/images/storefront-exterior.png" },
+      { "slot": 2, "label": "Main Pharmacy Counter", "url": "/images/home-counter.png" }
+    ],
+    "mapUrl": "https://maps.google.com/?q=28.5672,77.2100",
+    "coords": { "lat": 28.5672, "lng": 77.21, "display": "28.5672 N, 77.2100 E" },
+    "amenities": {
+      "patientParking": true,
+      "wheelchairAccessible": true,
+      "coldChainPickup": true,
+      "emergencyDisclaimerEnabled": true
+    },
+    "hours": [
+      { "day": "Monday", "open": "08:00", "close": "22:30", "closed": false },
+      { "day": "Tuesday", "open": "08:00", "close": "22:30", "closed": false },
+      { "day": "Wednesday", "open": "08:00", "close": "22:30", "closed": false },
+      { "day": "Thursday", "open": "08:00", "close": "22:30", "closed": false },
+      { "day": "Friday", "open": "08:00", "close": "22:30", "closed": false },
+      { "day": "Saturday", "open": "08:00", "close": "22:30", "closed": false },
+      { "day": "Sunday", "open": "09:00", "close": "21:30", "closed": false }
+    ],
+    "weeklyHolidays": ["Gazetted Holidays"],
+    "coldChainFridges": [
+      { "id": "fridge_se1", "name": "Fridge 1", "tempC": 4.3, "status": "OK", "lastSynced": "10 mins ago" }
+    ]
+  },
+  {
+    "branchId": "branch_saket",
+    "name": "Medora Apothecary, Saket Select",
+    "shortName": "Saket District Centre",
+    "isPrimary": false,
+    "isOpenPublic": true,
+    "establishedYear": 2023,
+    "tagline": "Hospital-Adjacent Dispensing Counter",
+    "ownerName": "Dr. Rajesh Verma (M.Pharm)",
+    "licenceNo": "DL-ND/20/2026/053219",
+    "licenceForm21": "DL-ND/21/2026/053220",
+    "gstin": "07AABCM4821K1Z9",
+    "fssai": "13326008001431",
+    "shopActReg": "ND/SE/2023/18402",
+    "websiteUrl": "https://medorapharmacy.in",
+    "address": "G-08, Ground Floor, District Centre, Saket",
+    "landmark": "Near Max Super Speciality Hospital",
+    "cityStatePin": "New Delhi, Delhi 110017",
+    "phone": "+91 11 4082 9300",
+    "emergencyPhone": "+91 11 4082 9399",
+    "whatsapp": "+91 98110 42912",
+    "email": "saket@medorapharmacy.in",
+    "complianceEmail": "compliance@medorapharmacy.in",
+    "privacyEmail": "privacy@medorapharmacy.in",
+    "description": "Saket pharmacy counter focused on surgical supplies, discharge prescriptions, and 24-hour cold-chain biologics.",
+    "logoUrl": "/favicon.svg",
+    "photos": [
+      { "slot": 1, "label": "Storefront Exterior", "url": "/images/storefront-exterior.png" }
+    ],
+    "mapUrl": "https://maps.google.com/?q=28.5273,77.2119",
+    "coords": { "lat": 28.5273, "lng": 77.2119, "display": "28.5273 N, 77.2119 E" },
+    "amenities": {
+      "patientParking": true,
+      "wheelchairAccessible": true,
+      "coldChainPickup": true,
+      "emergencyDisclaimerEnabled": true
+    },
+    "hours": [
+      { "day": "Monday", "open": "08:00", "close": "22:30", "closed": false },
+      { "day": "Tuesday", "open": "08:00", "close": "22:30", "closed": false },
+      { "day": "Wednesday", "open": "08:00", "close": "22:30", "closed": false },
+      { "day": "Thursday", "open": "08:00", "close": "22:30", "closed": false },
+      { "day": "Friday", "open": "08:00", "close": "22:30", "closed": false },
+      { "day": "Saturday", "open": "08:00", "close": "22:30", "closed": false },
+      { "day": "Sunday", "open": "09:00", "close": "21:00", "closed": false }
+    ],
+    "weeklyHolidays": [],
+    "coldChainFridges": [
+      { "id": "fridge_sk1", "name": "Fridge 1", "tempC": 3.9, "status": "OK", "lastSynced": "8 mins ago" }
+    ]
+  }
+]
