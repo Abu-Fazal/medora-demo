@@ -1,0 +1,57 @@
+[
+  {
+    "mediaId": "med_asset_1",
+    "filename": "pharmacist_dr_verma.jpg",
+    "category": "Pharmacist Photos",
+    "type": "image/jpeg",
+    "dimensions": "800x800",
+    "sizeBytes": 145408,
+    "url": "/images/pharmacist_verma.jpg",
+    "usedIn": ["Pharmacist Profile", "Home Spotlight"],
+    "uploadedAt": "2026-12-10T09:00:00Z"
+  },
+  {
+    "mediaId": "med_asset_2",
+    "filename": "med_augmentin.jpg",
+    "category": "Medicine Images",
+    "type": "image/jpeg",
+    "dimensions": "600x600",
+    "sizeBytes": 100352,
+    "url": "/images/med_augmentin.jpg",
+    "usedIn": ["Medicine Catalog", "Featured Stock"],
+    "uploadedAt": "2026-12-12T11:30:00Z"
+  },
+  {
+    "mediaId": "med_asset_3",
+    "filename": "storefront_exterior.jpg",
+    "category": "Store Photos",
+    "type": "image/jpeg",
+    "dimensions": "1200x800",
+    "sizeBytes": 290816,
+    "url": "/images/storefront.jpg",
+    "usedIn": ["Store Profile", "Location Page", "OG Card"],
+    "uploadedAt": "2026-12-14T14:20:00Z"
+  },
+  {
+    "mediaId": "med_asset_4",
+    "filename": "form20_dl_nd_048192.pdf",
+    "category": "Drug Licences (PDF)",
+    "type": "application/pdf",
+    "dimensions": "A4 PDF",
+    "sizeBytes": 524288,
+    "url": "/docs/form20_dl_nd_048192.pdf",
+    "usedIn": ["Drug Licence Vault", "Public /licences"],
+    "uploadedAt": "2026-12-15T10:15:00Z"
+  },
+  {
+    "mediaId": "med_asset_5",
+    "filename": "gsk_price_list_dec26.csv",
+    "category": "Manufacturer Price Lists",
+    "type": "text/csv",
+    "dimensions": "CSV Sheet",
+    "sizeBytes": 428032,
+    "url": "/docs/gsk_price_list_dec26.csv",
+    "usedIn": ["Pricing List"],
+    "uploadedAt": "2026-12-26T08:45:00Z"
+  }
+]

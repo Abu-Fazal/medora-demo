@@ -1,0 +1,1011 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Builder, Media, SEO &amp; Settings — Medora Admin Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page-canvas': '#FAF9F6',
+        'card-surface': '#FFFFFF',
+        'stone-surface': '#F1EFEA',
+        'border-architectural': '#E4E2DC',
+        'forest-pine': '#0B2E26',
+        'on-forest-pine': '#FFFFFF',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E6F4F1',
+        'on-primary-tint': '#0B2E26',
+        'accent-terracotta': '#E04F33',
+        'on-accent-terracotta': '#111817',
+        'terracotta-tint': '#FDECE8',
+        'on-terracotta-tint': '#111817',
+        'amber-turmeric': '#D97706',
+        'on-amber-turmeric': '#111817',
+        'amber-tint': '#FEF3C7',
+        'on-amber-tint': '#111817',
+        'cerulean-blue': '#0284C7',
+        'on-cerulean-blue': '#131313',
+        'cerulean-tint': '#E0F2FE',
+        'on-cerulean-tint': '#111817',
+        'ink-charcoal': '#111817',
+        'muted-slate': '#52605C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-x': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'kpi': ['"Poppins"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'kpi-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-page-canvas text-ink-charcoal font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- PERSISTENT LEFT SIDEBAR (Fixed 248px, #0B2E26 Deep Forest Pine) -->
+  <aside class="w-[248px] shrink-0 bg-forest-pine text-on-forest-pine border-r border-primary/30 flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="h-16 px-gutter-lg border-b border-primary/30 flex items-center gap-gutter-sm">
+        <svg width="30" height="30" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1"></rect>
+          <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-on-forest-pine leading-none" data-design-text-token="headline-sm">Medora</span>
+          <span class="font-label text-label-sm text-primary-tint leading-none mt-1" data-design-text-token="label-sm">Admin Console</span>
+        </div>
+      </div>
+
+      <!-- Sidebar Nav Links (12-Item Exact Navigation) -->
+      <nav aria-label="Admin Navigation" class="py-gutter-md px-gutter-sm flex flex-col gap-0.5">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-store-profile/AdminStoreProfile.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">storefront</span>
+          <span>Store Profile</span>
+        </a>
+        <a href="../admin-licences/AdminLicences.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+          <span>Drug Licence</span>
+        </a>
+        <a href="../admin-pharmacists/AdminPharmacists.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">badge</span>
+          <span>Pharmacist</span>
+        </a>
+        <a href="../admin-medicines/AdminMedicines.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">medication</span>
+          <span>Medicines</span>
+        </a>
+        <a href="../admin-stock/AdminStock.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">inventory_2</span>
+            <span>Inventory / Stock</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-terracotta-tint text-on-terracotta-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14</span>
+        </a>
+        <a href="../admin-medicines/AdminMedicines.html#pricing" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sell</span>
+          <span>Pricing</span>
+        </a>
+        <a href="../admin-qr-studio/AdminQrStudio.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">qr_code_2</span>
+          <span>QR Code</span>
+        </a>
+        <a id="nav-page-builder" href="#section-modules" onclick="switchWorkspace(&#39;page-builder&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-r-lg border-l-4 border-primary bg-primary/25 text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-primary-tint text-label-lg" aria-hidden="true">web</span>
+          <span>Page Builder</span>
+        </a>
+        <a id="nav-media-library" href="#media-library" onclick="switchWorkspace(&#39;media-library&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">photo_library</span>
+          <span>Media Library</span>
+        </a>
+        <a id="nav-seo-settings" href="#section-seo" onclick="switchWorkspace(&#39;seo-settings&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">search</span>
+          <span>SEO Settings</span>
+        </a>
+        <a id="nav-settings" href="#settings" onclick="switchWorkspace(&#39;settings&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">tune</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-primary/30">
+      <div class="bg-card-surface/10 border border-primary/40 rounded-lg p-gutter-sm flex items-center gap-gutter-sm">
+        <img src="images/image_1.png" alt="Dr. R. K. Verma" class="w-9 h-9 rounded-lg object-cover border border-primary/40 shrink-0">
+        <div class="min-w-0 flex-1">
+          <span class="font-label text-label-sm text-on-forest-pine truncate block" data-design-text-token="label-sm">Dr. R. K. Verma</span>
+          <span class="font-body text-[11px] text-primary-tint truncate block">Chief Pharmacist</span>
+        </div>
+        <a href="../admin-login/AdminLogin.html" aria-label="Sign out" class="text-primary-tint hover:text-on-forest-pine">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT MAIN SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- 64px TOP BAR -->
+    <header class="h-16 bg-page-canvas border-b border-border-architectural px-gutter-xl flex items-center justify-between gap-gutter-lg sticky top-0 z-30">
+      <div class="relative w-full max-w-[380px]">
+        <span class="material-symbols-outlined text-muted-slate text-label-lg absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+        <input type="text" placeholder="Search sections, media, SEO, or settings... (⌘K)" aria-label="Search workspace" class="w-full rounded border border-border-architectural bg-card-surface pl-10 pr-gutter-md py-1.5 font-body text-body-sm text-ink-charcoal placeholder:text-muted-slate focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="../home/HomePage.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+          <span>Public Site Live</span>
+        </a>
+
+        <button type="button" aria-label="Notifications" class="relative w-9 h-9 rounded border border-border-architectural bg-card-surface flex items-center justify-center text-ink-charcoal hover:bg-stone-surface">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-accent-terracotta absolute top-1.5 right-1.5" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" onclick="showToast(&#39;All changes saved &amp; synced.&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-on-accent-terracotta text-label-md" aria-hidden="true">save</span>
+          <span data-design-text-token="label-md">Save Changes</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main id="settings-top" class="flex-1 p-gutter-xl flex flex-col gap-6">
+
+      <!-- TOP WORKSPACE SWITCHER BAR (Page Builder | Media Library | SEO Settings | Settings) -->
+      <div class="border-b border-border-architectural flex flex-wrap items-center justify-between gap-gutter-md">
+        <div role="tablist" aria-label="Admin Site Controls" class="flex items-center gap-gutter-lg">
+          <button type="button" role="tab" id="ws-tab-page-builder" aria-selected="true" onclick="switchWorkspace(&#39;page-builder&#39;)" class="pb-3 border-b-2 border-primary font-label text-label-md text-ink-charcoal inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">web</span>
+            <span>Page Builder</span>
+          </button>
+          <button type="button" role="tab" id="ws-tab-media-library" aria-selected="false" onclick="switchWorkspace(&#39;media-library&#39;)" class="pb-3 border-b-2 border-transparent font-label text-label-md text-muted-slate hover:text-ink-charcoal inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">photo_library</span>
+            <span>Media Library</span>
+          </button>
+          <button type="button" role="tab" id="ws-tab-seo-settings" aria-selected="false" onclick="switchWorkspace(&#39;seo-settings&#39;)" class="pb-3 border-b-2 border-transparent font-label text-label-md text-muted-slate hover:text-ink-charcoal inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">search</span>
+            <span>SEO Settings</span>
+          </button>
+          <button type="button" role="tab" id="ws-tab-settings" aria-selected="false" onclick="switchWorkspace(&#39;settings&#39;)" class="pb-3 border-b-2 border-transparent font-label text-label-md text-muted-slate hover:text-ink-charcoal inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">tune</span>
+            <span>Settings</span>
+          </button>
+        </div>
+
+        <span class="pb-3 font-label text-label-sm text-muted-slate tabular-nums">Medora Public Web • v2.4</span>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- 1. PAGE BUILDER WORKSPACE                                           -->
+      <!-- =================================================================== -->
+      <section id="ws-panel-page-builder" class="flex flex-col gap-5">
+        <!-- Top Action Bar -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">
+              Page Builder
+            </h1>
+            <p class="font-body text-body-sm text-muted-slate mt-0.5">
+              Edit bilingual homepage sections, promotional banners, announcements &amp; store contact details
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <!-- Language Content Toggle (EN English | HI हिंदी) -->
+            <div class="inline-flex rounded border border-border-architectural bg-stone-surface p-0.5" role="group" aria-label="Language Content Toggle">
+              <button type="button" id="lang-en-btn" onclick="switchLang(&#39;en&#39;)" class="px-2.5 py-1 rounded bg-card-surface font-label text-label-sm text-ink-charcoal">EN English</button>
+              <button type="button" id="lang-hi-btn" onclick="switchLang(&#39;hi&#39;)" class="px-2.5 py-1 rounded font-label text-label-sm text-muted-slate hover:text-ink-charcoal">HI हिंदी</button>
+            </div>
+
+            <!-- Status Pill -->
+            <span id="pb-status-pill" class="px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">Published</span>
+
+            <a href="../home/HomePage.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-ink-charcoal hover:bg-stone-surface">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">visibility</span>
+              <span>Website Preview</span>
+            </a>
+            <button type="button" onclick="setPbStatus(&#39;Draft&#39;)" class="px-3 py-1.5 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-ink-charcoal hover:bg-stone-surface">Save Draft</button>
+            <button type="button" onclick="setPbStatus(&#39;Scheduled&#39;)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-ink-charcoal hover:bg-stone-surface">
+              <span class="material-symbols-outlined text-label-md text-amber-turmeric" aria-hidden="true">schedule</span>
+              <span>Schedule Publish</span>
+            </button>
+            <button type="button" onclick="setPbStatus(&#39;Published&#39;)" class="px-gutter-md py-1.5 rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-sm hover:opacity-90">Publish Live</button>
+          </div>
+        </div>
+
+        <!-- Internal Underline Tabs: Homepage Editor | Website Sections | Banners | Announcements | Contact Info Editor -->
+        <div class="border-b border-border-architectural flex items-center gap-6 overflow-x-auto">
+          <button type="button" id="pb-tab-homepage" onclick="switchPbTab(&#39;homepage&#39;)" class="py-2.5 border-b-2 border-primary font-label text-label-md text-ink-charcoal whitespace-nowrap">Homepage Editor</button>
+          <button type="button" id="pb-tab-sections" onclick="switchPbTab(&#39;sections&#39;)" class="py-2.5 border-b-2 border-transparent font-label text-label-md text-muted-slate hover:text-ink-charcoal whitespace-nowrap">Website Sections</button>
+          <button type="button" id="pb-tab-banners" onclick="switchPbTab(&#39;banners&#39;)" class="py-2.5 border-b-2 border-transparent font-label text-label-md text-muted-slate hover:text-ink-charcoal whitespace-nowrap">Banners</button>
+          <button type="button" id="pb-tab-announcements" onclick="switchPbTab(&#39;announcements&#39;)" class="py-2.5 border-b-2 border-transparent font-label text-label-md text-muted-slate hover:text-ink-charcoal whitespace-nowrap">Announcements</button>
+          <button type="button" id="pb-tab-contact" onclick="switchPbTab(&#39;contact&#39;)" class="py-2.5 border-b-2 border-transparent font-label text-label-md text-muted-slate hover:text-ink-charcoal whitespace-nowrap">Contact Info Editor</button>
+        </div>
+
+        <!-- PB Subpanel: Homepage Editor & Website Sections -->
+        <div id="pb-panel-homepage" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+          <!-- Left: Drag-Reorderable Section Cards (7 cols) -->
+          <div class="xl:col-span-7 flex flex-col gap-2.5">
+            <!-- Hero -->
+            <div class="bg-card-surface border-2 border-primary rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-muted-slate cursor-grab" aria-hidden="true">drag_indicator</span>
+                <div>
+                  <span class="font-label text-label-md text-ink-charcoal block">Hero Banner &amp; Live Stock Search</span>
+                  <span class="font-body text-[12px] text-muted-slate">Section 1 • Bilingual EN / HI</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="true" aria-label="Show Hero" class="inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end"><span class="w-4 h-4 rounded-full bg-card-surface block"></span></button>
+                <button type="button" onclick="selectPbSection(&#39;Hero Banner&#39;)" class="px-2.5 py-1 rounded border border-border-architectural bg-stone-surface font-label text-label-sm text-ink-charcoal hover:bg-primary-tint">Edit</button>
+              </div>
+            </div>
+
+            <!-- Compliance Strip -->
+            <div class="bg-card-surface border border-border-architectural rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-muted-slate cursor-grab" aria-hidden="true">drag_indicator</span>
+                <div>
+                  <span class="font-label text-label-md text-ink-charcoal block">Compliance Strip (Form 20/21 &amp; Cold Chain)</span>
+                  <span class="font-body text-[12px] text-muted-slate">Section 2 • Statutory Trust Bar</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="true" aria-label="Show Compliance Strip" class="inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end"><span class="w-4 h-4 rounded-full bg-card-surface block"></span></button>
+                <button type="button" onclick="selectPbSection(&#39;Compliance Strip&#39;)" class="px-2.5 py-1 rounded border border-border-architectural bg-stone-surface font-label text-label-sm text-ink-charcoal hover:bg-primary-tint">Edit</button>
+              </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="bg-card-surface border border-border-architectural rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-muted-slate cursor-grab" aria-hidden="true">drag_indicator</span>
+                <div>
+                  <span class="font-label text-label-md text-ink-charcoal block">Therapeutic Categories Grid</span>
+                  <span class="font-body text-[12px] text-muted-slate">Section 3 • 6 Active Categories</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="true" aria-label="Show Categories" class="inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end"><span class="w-4 h-4 rounded-full bg-card-surface block"></span></button>
+                <button type="button" onclick="selectPbSection(&#39;Categories Grid&#39;)" class="px-2.5 py-1 rounded border border-border-architectural bg-stone-surface font-label text-label-sm text-ink-charcoal hover:bg-primary-tint">Edit</button>
+              </div>
+            </div>
+
+            <!-- Featured Stock -->
+            <div class="bg-card-surface border border-border-architectural rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-muted-slate cursor-grab" aria-hidden="true">drag_indicator</span>
+                <div>
+                  <span class="font-label text-label-md text-ink-charcoal block">Featured Live Stock Shelf</span>
+                  <span class="font-body text-[12px] text-muted-slate">Section 4 • Auto-synced from Inventory</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="true" aria-label="Show Featured Stock" class="inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end"><span class="w-4 h-4 rounded-full bg-card-surface block"></span></button>
+                <button type="button" onclick="selectPbSection(&#39;Featured Stock&#39;)" class="px-2.5 py-1 rounded border border-border-architectural bg-stone-surface font-label text-label-sm text-ink-charcoal hover:bg-primary-tint">Edit</button>
+              </div>
+            </div>
+
+            <!-- Pharmacist Spotlight -->
+            <div class="bg-card-surface border border-border-architectural rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-muted-slate cursor-grab" aria-hidden="true">drag_indicator</span>
+                <div>
+                  <span class="font-label text-label-md text-ink-charcoal block">Pharmacist Spotlight (Dr. R. K. Verma)</span>
+                  <span class="font-body text-[12px] text-muted-slate">Section 5 • Govt Required Display</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="true" aria-label="Show Pharmacist Spotlight" class="inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end"><span class="w-4 h-4 rounded-full bg-card-surface block"></span></button>
+                <button type="button" onclick="selectPbSection(&#39;Pharmacist Spotlight&#39;)" class="px-2.5 py-1 rounded border border-border-architectural bg-stone-surface font-label text-label-sm text-ink-charcoal hover:bg-primary-tint">Edit</button>
+              </div>
+            </div>
+
+            <!-- Store Hours -->
+            <div class="bg-card-surface border border-border-architectural rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-muted-slate cursor-grab" aria-hidden="true">drag_indicator</span>
+                <div>
+                  <span class="font-label text-label-md text-ink-charcoal block">Store Hours &amp; Directions Footer</span>
+                  <span class="font-body text-[12px] text-muted-slate">Section 6 • Synced with Store Profile</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="true" aria-label="Show Store Hours" class="inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end"><span class="w-4 h-4 rounded-full bg-card-surface block"></span></button>
+                <button type="button" onclick="selectPbSection(&#39;Store Hours&#39;)" class="px-2.5 py-1 rounded border border-border-architectural bg-stone-surface font-label text-label-sm text-ink-charcoal hover:bg-primary-tint">Edit</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Bilingual EN/HI Text Editor Panel (5 cols) -->
+          <aside class="xl:col-span-5 bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between pb-gutter-sm border-b border-border-architectural">
+              <div>
+                <span class="font-label text-label-sm text-primary block">Section Editor</span>
+                <h2 id="pb-editor-title" class="font-headline text-headline-sm text-ink-charcoal">Hero Banner</h2>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-stone-surface font-label text-label-sm text-ink-charcoal">Bilingual</span>
+            </div>
+
+            <div>
+              <label for="pb-en-heading" class="block font-label text-label-sm text-ink-charcoal mb-1">English Heading (EN)</label>
+              <input id="pb-en-heading" type="text" value="Your neighborhood clinical pharmacy, transparent to the batch." class="w-full rounded border border-border-architectural bg-page-canvas px-gutter-sm py-1.5 font-body text-body-sm text-ink-charcoal">
+            </div>
+
+            <div>
+              <label for="pb-hi-heading" class="block font-label text-label-sm text-ink-charcoal mb-1">Hindi Heading (HI हिंदी)</label>
+              <input id="pb-hi-heading" type="text" value="आपकी भरोसेमंद क्लिनिकल फ़ार्मेसी — लाइव स्टॉक और लाइसेंस के साथ।" class="w-full rounded border border-border-architectural bg-page-canvas px-gutter-sm py-1.5 font-body text-body-sm text-ink-charcoal">
+            </div>
+
+            <div>
+              <label for="pb-en-sub" class="block font-label text-label-sm text-ink-charcoal mb-1">Sub-headline (EN)</label>
+              <textarea id="pb-en-sub" rows="2" class="w-full rounded border border-border-architectural bg-page-canvas px-gutter-sm py-1.5 font-body text-body-sm text-ink-charcoal">Verify live medicine availability, Form 20/21 drug licences, and consult registered pharmacists.</textarea>
+            </div>
+
+            <div>
+              <label for="pb-hi-sub" class="block font-label text-label-sm text-ink-charcoal mb-1">Sub-headline (HI हिंदी)</label>
+              <textarea id="pb-hi-sub" rows="2" class="w-full rounded border border-border-architectural bg-page-canvas px-gutter-sm py-1.5 font-body text-body-sm text-ink-charcoal">दवाओं की लाइव उपलब्धता, फॉर्म 20/21 लाइसेंस और फार्मासिस्ट परामर्श देखें।</textarea>
+            </div>
+
+            <button type="button" onclick="showToast(&#39;Section content updated.&#39;)" class="w-full py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Apply Section Copy</button>
+          </aside>
+        </div>
+
+        <!-- PB Subpanel: Banners Manager (with Schedule Start/End Dates) -->
+        <div id="pb-panel-banners" hidden class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-border-architectural">
+            <h2 class="font-headline text-headline-sm text-ink-charcoal">Hero &amp; Promotional Banners</h2>
+            <button type="button" onclick="showToast(&#39;Banner upload dialog opened.&#39;)" class="px-gutter-md py-1.5 rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-sm">+ Upload Banner</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="border border-border-architectural rounded-lg p-gutter-md flex flex-col gap-3">
+              <img src="images/image_2.png" alt="Main Counter Hero Banner" class="w-full h-32 object-cover rounded border border-border-architectural">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-ink-charcoal">Main Counter Hero</span>
+                <span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">Active</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-label text-[11px] text-muted-slate block mb-0.5">Schedule Start</label>
+                  <input type="date" value="2026-12-01" class="w-full rounded border border-border-architectural bg-page-canvas px-2 py-1 font-body text-[12px] tabular-nums">
+                </div>
+                <div>
+                  <label class="font-label text-[11px] text-muted-slate block mb-0.5">Schedule End</label>
+                  <input type="date" value="2027-01-31" class="w-full rounded border border-border-architectural bg-page-canvas px-2 py-1 font-body text-[12px] tabular-nums">
+                </div>
+              </div>
+            </div>
+            <div class="border border-border-architectural rounded-lg p-gutter-md flex flex-col gap-3">
+              <img src="images/image_3.png" alt="24x7 Winter Care Promo" class="w-full h-32 object-cover rounded border border-border-architectural">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-ink-charcoal">Winter Cold-Chain Care</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-tint text-on-amber-tint font-label text-label-sm">Scheduled</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-label text-[11px] text-muted-slate block mb-0.5">Schedule Start</label>
+                  <input type="date" value="2027-01-01" class="w-full rounded border border-border-architectural bg-page-canvas px-2 py-1 font-body text-[12px] tabular-nums">
+                </div>
+                <div>
+                  <label class="font-label text-[11px] text-muted-slate block mb-0.5">Schedule End</label>
+                  <input type="date" value="2027-02-28" class="w-full rounded border border-border-architectural bg-page-canvas px-2 py-1 font-body text-[12px] tabular-nums">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PB Subpanel: Announcements -->
+        <div id="pb-panel-announcements" hidden class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-ink-charcoal">Top Announcement Bar</h2>
+            <button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="true" aria-label="Enable announcement bar" class="inline-flex w-10 h-5 rounded-full bg-primary p-0.5 items-center justify-end"><span class="w-4 h-4 rounded-full bg-card-surface block"></span></button>
+          </div>
+          <input type="text" value="Diwali Hours: Open 9 AM – 8 PM on Sunday • View Store Hours →" class="w-full rounded border border-border-architectural bg-page-canvas px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal">
+          <div class="rounded border border-amber-turmeric/40 bg-amber-tint text-on-amber-tint px-gutter-md py-2 text-center font-label text-label-sm">
+            Diwali Hours: Open 9 AM – 8 PM on Sunday • <span class="underline">View Store Hours →</span>
+          </div>
+        </div>
+
+        <!-- PB Subpanel: Contact Info Editor -->
+        <div id="pb-panel-contact" hidden class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div>
+            <label class="block font-label text-label-sm text-ink-charcoal mb-1">Pharmacy Desk Phone</label>
+            <input type="text" value="+91 11 4082 9100" class="w-full rounded border border-border-architectural bg-page-canvas px-gutter-sm py-2 font-body text-body-sm tabular-nums">
+          </div>
+          <div>
+            <label class="block font-label text-label-sm text-ink-charcoal mb-1">WhatsApp Rx Desk</label>
+            <input type="text" value="+91 98110 42910" class="w-full rounded border border-border-architectural bg-page-canvas px-gutter-sm py-2 font-body text-body-sm tabular-nums">
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 2. MEDIA LIBRARY WORKSPACE                                          -->
+      <!-- =================================================================== -->
+      <section id="ws-panel-media-library" hidden class="flex flex-col gap-5">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">Media Library</h1>
+            <p class="font-body text-body-sm text-muted-slate mt-0.5">Manage medicine photos, pharmacist portraits, store photos, drug licences &amp; price lists</p>
+          </div>
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <div class="w-48">
+              <div class="flex items-center justify-between font-label text-[11px] text-muted-slate tabular-nums mb-1">
+                <span>Storage Used</span>
+                <span>1.8 / 10 GB</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-stone-surface overflow-hidden">
+                <div class="h-full bg-primary w-[18%]"></div>
+              </div>
+            </div>
+            <button type="button" onclick="showToast(&#39;Upload modal opened.&#39;)" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-md hover:opacity-90">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">upload</span>
+              <span>+ Upload Files</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filter Chips -->
+        <div class="bg-card-surface border border-border-architectural rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="relative w-full max-w-[280px]">
+            <span class="material-symbols-outlined text-muted-slate text-label-md absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="text" placeholder="Search files..." aria-label="Search media files" class="w-full rounded border border-border-architectural bg-page-canvas pl-9 pr-3 py-1.5 font-body text-body-sm">
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">All</button>
+            <button type="button" class="px-2.5 py-1 rounded-full bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal">Medicine Images</button>
+            <button type="button" class="px-2.5 py-1 rounded-full bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal">Pharmacist Photos</button>
+            <button type="button" class="px-2.5 py-1 rounded-full bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal">Store Photos</button>
+            <button type="button" class="px-2.5 py-1 rounded-full bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal">Drug Licences (PDF)</button>
+            <button type="button" class="px-2.5 py-1 rounded-full bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal">Manufacturer Price Lists</button>
+          </div>
+        </div>
+
+        <!-- 5-Column Visual Asset Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <article class="bg-card-surface border border-border-architectural rounded-lg overflow-hidden flex flex-col">
+            <img src="images/image_1.png" alt="Dr. R. K. Verma" class="w-full h-32 object-cover border-b border-border-architectural">
+            <div class="p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-ink-charcoal truncate">pharmacist_dr_verma.jpg</span>
+              <span class="font-body text-[11px] text-muted-slate tabular-nums">142 KB • 800×800</span>
+              <span class="px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-[10px] w-fit">Pharmacist Profile</span>
+              <div class="flex items-center justify-end gap-1 pt-1 border-t border-border-architectural">
+                <button type="button" onclick="showToast(&#39;URL copied.&#39;)" aria-label="Copy URL" class="p-1 rounded hover:bg-stone-surface text-muted-slate"><span class="material-symbols-outlined text-label-md" aria-hidden="true">content_copy</span></button>
+                <button type="button" aria-label="Replace file" class="p-1 rounded hover:bg-stone-surface text-muted-slate"><span class="material-symbols-outlined text-label-md" aria-hidden="true">sync</span></button>
+                <button type="button" aria-label="Delete file" class="p-1 rounded hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta"><span class="material-symbols-outlined text-label-md" aria-hidden="true">delete</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-card-surface border border-border-architectural rounded-lg overflow-hidden flex flex-col">
+            <img src="images/image_4.png" alt="Augmentin 625" class="w-full h-32 object-cover border-b border-border-architectural">
+            <div class="p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-ink-charcoal truncate">med_augmentin.jpg</span>
+              <span class="font-body text-[11px] text-muted-slate tabular-nums">98 KB • 600×600</span>
+              <span class="px-2 py-0.5 rounded bg-stone-surface font-label text-[10px] text-ink-charcoal w-fit">Medicine Catalog</span>
+              <div class="flex items-center justify-end gap-1 pt-1 border-t border-border-architectural">
+                <button type="button" onclick="showToast(&#39;URL copied.&#39;)" aria-label="Copy URL" class="p-1 rounded hover:bg-stone-surface text-muted-slate"><span class="material-symbols-outlined text-label-md" aria-hidden="true">content_copy</span></button>
+                <button type="button" aria-label="Replace file" class="p-1 rounded hover:bg-stone-surface text-muted-slate"><span class="material-symbols-outlined text-label-md" aria-hidden="true">sync</span></button>
+                <button type="button" aria-label="Delete file" class="p-1 rounded hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta"><span class="material-symbols-outlined text-label-md" aria-hidden="true">delete</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-card-surface border border-border-architectural rounded-lg overflow-hidden flex flex-col">
+            <img src="images/image_3.png" alt="Storefront" class="w-full h-32 object-cover border-b border-border-architectural">
+            <div class="p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-ink-charcoal truncate">storefront_exterior.jpg</span>
+              <span class="font-body text-[11px] text-muted-slate tabular-nums">284 KB • 1200×800</span>
+              <span class="px-2 py-0.5 rounded bg-stone-surface font-label text-[10px] text-ink-charcoal w-fit">Store Profile</span>
+              <div class="flex items-center justify-end gap-1 pt-1 border-t border-border-architectural">
+                <button type="button" onclick="showToast(&#39;URL copied.&#39;)" aria-label="Copy URL" class="p-1 rounded hover:bg-stone-surface text-muted-slate"><span class="material-symbols-outlined text-label-md" aria-hidden="true">content_copy</span></button>
+                <button type="button" aria-label="Replace file" class="p-1 rounded hover:bg-stone-surface text-muted-slate"><span class="material-symbols-outlined text-label-md" aria-hidden="true">sync</span></button>
+                <button type="button" aria-label="Delete file" class="p-1 rounded hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta"><span class="material-symbols-outlined text-label-md" aria-hidden="true">delete</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-card-surface border border-border-architectural rounded-lg overflow-hidden flex flex-col">
+            <div class="w-full h-32 bg-terracotta-tint/50 border-b border-border-architectural flex items-center justify-center">
+              <span class="material-symbols-outlined text-accent-terracotta text-4xl" aria-hidden="true">picture_as_pdf</span>
+            </div>
+            <div class="p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-ink-charcoal truncate">form20_licence_2026.pdf</span>
+              <span class="font-body text-[11px] text-muted-slate tabular-nums">1.2 MB • PDF</span>
+              <span class="px-2 py-0.5 rounded bg-amber-tint text-on-amber-tint font-label text-[10px] w-fit">Drug Licence</span>
+              <div class="flex items-center justify-end gap-1 pt-1 border-t border-border-architectural">
+                <button type="button" onclick="showToast(&#39;URL copied.&#39;)" aria-label="Copy URL" class="p-1 rounded hover:bg-stone-surface text-muted-slate"><span class="material-symbols-outlined text-label-md" aria-hidden="true">content_copy</span></button>
+                <button type="button" aria-label="Replace file" class="p-1 rounded hover:bg-stone-surface text-muted-slate"><span class="material-symbols-outlined text-label-md" aria-hidden="true">sync</span></button>
+                <button type="button" aria-label="Delete file" class="p-1 rounded hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta"><span class="material-symbols-outlined text-label-md" aria-hidden="true">delete</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-card-surface border border-border-architectural rounded-lg overflow-hidden flex flex-col">
+            <div class="w-full h-32 bg-cerulean-tint/50 border-b border-border-architectural flex items-center justify-center">
+              <span class="material-symbols-outlined text-cerulean-blue text-4xl" aria-hidden="true">table_chart</span>
+            </div>
+            <div class="p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-ink-charcoal truncate">gsk_price_list_dec26.csv</span>
+              <span class="font-body text-[11px] text-muted-slate tabular-nums">418 KB • CSV</span>
+              <span class="px-2 py-0.5 rounded bg-cerulean-tint text-on-cerulean-tint font-label text-[10px] w-fit">Pricing List</span>
+              <div class="flex items-center justify-end gap-1 pt-1 border-t border-border-architectural">
+                <button type="button" onclick="showToast(&#39;URL copied.&#39;)" aria-label="Copy URL" class="p-1 rounded hover:bg-stone-surface text-muted-slate"><span class="material-symbols-outlined text-label-md" aria-hidden="true">content_copy</span></button>
+                <button type="button" aria-label="Replace file" class="p-1 rounded hover:bg-stone-surface text-muted-slate"><span class="material-symbols-outlined text-label-md" aria-hidden="true">sync</span></button>
+                <button type="button" aria-label="Delete file" class="p-1 rounded hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta"><span class="material-symbols-outlined text-label-md" aria-hidden="true">delete</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 3. SEO SETTINGS WORKSPACE                                           -->
+      <!-- =================================================================== -->
+      <section id="ws-panel-seo-settings" hidden class="flex flex-col gap-5">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">SEO Settings</h1>
+            <p class="font-body text-body-sm text-muted-slate mt-0.5">Configure search metadata, Open Graph social cards &amp; XML sitemap indexing</p>
+          </div>
+          <div class="w-full lg:w-72">
+            <label for="seo-page-select" class="sr-only">Select Public Page</label>
+            <select id="seo-page-select" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-label text-label-sm text-ink-charcoal">
+              <option selected>Apply to: Global Default</option>
+              <option>Home Page (/)</option>
+              <option>Medicines Listing (/medicines)</option>
+              <option>Drug Licences (/licences)</option>
+              <option>Pharmacist Details (/pharmacist)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Form (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="seo-title-input" class="font-label text-label-sm text-ink-charcoal">SEO Title</label>
+                  <span id="seo-title-count" class="font-label text-label-sm text-muted-slate tabular-nums">54 / 60</span>
+                </div>
+                <input id="seo-title-input" type="text" value="Medora Apothecary &amp; Retail Pharmacy — New Delhi" oninput="updateSeoPreview()" class="w-full rounded border border-border-architectural bg-page-canvas px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal">
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="seo-desc-input" class="font-label text-label-sm text-ink-charcoal">Meta Description</label>
+                  <span id="seo-desc-count" class="font-label text-label-sm text-muted-slate tabular-nums">138 / 160</span>
+                </div>
+                <textarea id="seo-desc-input" rows="2" oninput="updateSeoPreview()" class="w-full rounded border border-border-architectural bg-page-canvas px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal">Licensed retail pharmacy in South Extension, New Delhi. Check live medicine stock, verify drug licences, and consult registered pharmacists.</textarea>
+              </div>
+
+              <div>
+                <label for="seo-canonical" class="block font-label text-label-sm text-ink-charcoal mb-1">Canonical URL</label>
+                <input id="seo-canonical" type="url" value="https://medorapharmacy.in/" class="w-full rounded border border-border-architectural bg-page-canvas px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal tabular-nums">
+              </div>
+
+              <!-- OG Image Upload Dropzone -->
+              <div class="border-2 border-dashed border-primary bg-primary-tint/20 rounded-lg p-gutter-md flex items-center gap-gutter-md">
+                <img src="images/image_3.png" alt="OG Preview" class="w-20 h-14 object-cover rounded border border-border-architectural shrink-0">
+                <div class="flex-1 min-w-0">
+                  <span class="font-label text-label-sm text-ink-charcoal block">Open Graph (OG) Image</span>
+                  <span class="font-body text-[12px] text-muted-slate block">Recommended 1200×630px JPG/PNG</span>
+                </div>
+                <button type="button" class="px-3 py-1.5 rounded bg-card-surface border border-border-architectural font-label text-label-sm text-ink-charcoal hover:bg-stone-surface">Upload</button>
+              </div>
+            </div>
+
+            <!-- Sitemap Management Card -->
+            <div class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-ink-charcoal">Sitemap Management</h2>
+                  <span class="font-body text-[12px] text-muted-slate tabular-nums">https://medorapharmacy.in/sitemap.xml • Last Generated: 30 Dec 2026, 08:15 AM</span>
+                </div>
+                <button type="button" onclick="showToast(&#39;sitemap.xml regenerated (12,491 URLs).&#39;)" class="px-3 py-1.5 rounded bg-forest-pine text-on-forest-pine font-label text-label-sm hover:opacity-90">Regenerate Sitemap</button>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-border-architectural">
+                <span class="font-label text-label-sm text-ink-charcoal">Auto-update sitemap when medicines are added</span>
+                <button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="true" aria-label="Auto-update sitemap" class="inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end"><span class="w-4 h-4 rounded-full bg-card-surface block"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Google Search Snippet & Social Share Card Preview (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-2">
+              <span class="font-label text-label-sm text-muted-slate">Google Search Snippet Preview</span>
+              <span class="font-body text-[12px] text-primary tabular-nums">https://medorapharmacy.in</span>
+              <h3 id="seo-preview-title" class="font-headline text-headline-sm text-cerulean-blue leading-snug">Medora Apothecary &amp; Retail Pharmacy — New Delhi</h3>
+              <p id="seo-preview-desc" class="font-body text-body-sm text-muted-slate">Licensed retail pharmacy in South Extension, New Delhi. Check live medicine stock, verify drug licences, and consult registered pharmacists.</p>
+            </div>
+
+            <div class="bg-card-surface border border-border-architectural rounded-lg overflow-hidden flex flex-col">
+              <img src="images/image_3.png" alt="Social Share Card" class="w-full h-40 object-cover border-b border-border-architectural">
+              <div class="p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-[11px] text-muted-slate uppercase tracking-wider">Social Share Card Preview</span>
+                <span class="font-headline text-label-md text-ink-charcoal">Medora Apothecary &amp; Retail Pharmacy — New Delhi</span>
+                <span class="font-body text-body-sm text-muted-slate">Check live medicine stock, verify Form 20/21 drug licences, and consult registered pharmacists.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 4. SETTINGS WORKSPACE                                               -->
+      <!-- =================================================================== -->
+      <section id="ws-panel-settings" hidden class="flex flex-col gap-5">
+        <div>
+          <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">Settings</h1>
+          <p class="font-body text-body-sm text-muted-slate mt-0.5">Theme tokens, role permissions, password security, audit logs &amp; backups</p>
+        </div>
+
+        <!-- Internal Underline Tabs -->
+        <div class="border-b border-border-architectural flex items-center gap-6 overflow-x-auto">
+          <button type="button" id="set-tab-theme" onclick="switchSettingsTab(&#39;theme&#39;)" class="py-2.5 border-b-2 border-primary font-label text-label-md text-ink-charcoal whitespace-nowrap">Theme &amp; Colors</button>
+          <button type="button" id="set-tab-roles" onclick="switchSettingsTab(&#39;roles&#39;)" class="py-2.5 border-b-2 border-transparent font-label text-label-md text-muted-slate hover:text-ink-charcoal whitespace-nowrap">Roles &amp; Permissions</button>
+          <button type="button" id="set-tab-security" onclick="switchSettingsTab(&#39;security&#39;)" class="py-2.5 border-b-2 border-transparent font-label text-label-md text-muted-slate hover:text-ink-charcoal whitespace-nowrap">Security &amp; Password</button>
+          <button type="button" id="set-tab-logs" onclick="switchSettingsTab(&#39;logs&#39;)" class="py-2.5 border-b-2 border-transparent font-label text-label-md text-muted-slate hover:text-ink-charcoal whitespace-nowrap">Activity Logs</button>
+          <button type="button" id="set-tab-backup" onclick="switchSettingsTab(&#39;backup&#39;)" class="py-2.5 border-b-2 border-transparent font-label text-label-md text-muted-slate hover:text-ink-charcoal whitespace-nowrap">Backup &amp; Data</button>
+        </div>
+
+        <!-- Settings Tab 1: Theme & Colors -->
+        <div id="set-panel-theme" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-ink-charcoal">Website Color Tokens</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+              <div class="border border-border-architectural rounded-lg p-2.5 flex items-center gap-2">
+                <span class="w-6 h-6 rounded bg-forest-pine shrink-0"></span>
+                <div><span class="font-label text-[11px] block">Primary Pine</span><span class="font-body text-[11px] text-muted-slate tabular-nums">#0B2E26</span></div>
+              </div>
+              <div class="border border-border-architectural rounded-lg p-2.5 flex items-center gap-2">
+                <span class="w-6 h-6 rounded bg-primary shrink-0"></span>
+                <div><span class="font-label text-[11px] block">Emerald</span><span class="font-body text-[11px] text-muted-slate tabular-nums">#0F766E</span></div>
+              </div>
+              <div class="border border-border-architectural rounded-lg p-2.5 flex items-center gap-2">
+                <span class="w-6 h-6 rounded bg-accent-terracotta shrink-0"></span>
+                <div><span class="font-label text-[11px] block">Terracotta</span><span class="font-body text-[11px] text-muted-slate tabular-nums">#E04F33</span></div>
+              </div>
+              <div class="border border-border-architectural rounded-lg p-2.5 flex items-center gap-2">
+                <span class="w-6 h-6 rounded bg-page-canvas border border-border-architectural shrink-0"></span>
+                <div><span class="font-label text-[11px] block">Canvas</span><span class="font-body text-[11px] text-muted-slate tabular-nums">#FAF9F6</span></div>
+              </div>
+            </div>
+            <div class="bg-stone-surface border border-border-architectural rounded-lg p-3 flex items-center justify-between">
+              <span class="font-label text-label-sm text-ink-charcoal">Typography Lock</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">Poppins + Geist Locked</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-3">
+            <span class="font-label text-label-sm text-muted-slate">Live Mini Preview</span>
+            <div class="bg-page-canvas border border-border-architectural rounded-lg p-4 flex flex-col gap-3">
+              <h3 class="font-headline text-headline-sm text-ink-charcoal">Augmentin 625 Duo</h3>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-sm">Primary CTA</span>
+                <span class="px-2.5 py-1 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">In-Stock</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Tab 2: Roles & Permissions -->
+        <div id="set-panel-roles" hidden class="bg-card-surface border border-border-architectural rounded-lg overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-surface border-b border-border-architectural font-label text-label-sm text-muted-slate">
+                <th class="py-2.5 px-gutter-md">Role</th>
+                <th class="py-2.5 px-gutter-md text-center">Medicines</th>
+                <th class="py-2.5 px-gutter-md text-center">Stock</th>
+                <th class="py-2.5 px-gutter-md text-center">Pricing</th>
+                <th class="py-2.5 px-gutter-md text-center">Licences</th>
+                <th class="py-2.5 px-gutter-md text-center">Publish</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-architectural font-body text-body-sm text-ink-charcoal">
+              <tr>
+                <td class="py-3 px-gutter-md font-label">Super Admin (Dr. R. K. Verma)</td>
+                <td class="py-3 px-gutter-md text-center text-primary">Full</td>
+                <td class="py-3 px-gutter-md text-center text-primary">Full</td>
+                <td class="py-3 px-gutter-md text-center text-primary">Full</td>
+                <td class="py-3 px-gutter-md text-center text-primary">Full</td>
+                <td class="py-3 px-gutter-md text-center text-primary">Full</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-md font-label">Pharmacist (Priya Nair)</td>
+                <td class="py-3 px-gutter-md text-center text-primary">Edit</td>
+                <td class="py-3 px-gutter-md text-center text-primary">Full</td>
+                <td class="py-3 px-gutter-md text-center text-muted-slate">View</td>
+                <td class="py-3 px-gutter-md text-center text-muted-slate">View</td>
+                <td class="py-3 px-gutter-md text-center text-muted-slate">—</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-md font-label">Staff Editor (Arvind Mehta)</td>
+                <td class="py-3 px-gutter-md text-center text-primary">Edit</td>
+                <td class="py-3 px-gutter-md text-center text-primary">Edit</td>
+                <td class="py-3 px-gutter-md text-center text-muted-slate">—</td>
+                <td class="py-3 px-gutter-md text-center text-muted-slate">—</td>
+                <td class="py-3 px-gutter-md text-center text-muted-slate">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Settings Tab 3: Security & Password -->
+        <div id="set-panel-security" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6 bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-3">
+            <h2 class="font-headline text-headline-sm text-ink-charcoal">Admin Password Change</h2>
+            <div>
+              <label class="block font-label text-label-sm mb-1">Current Password</label>
+              <input type="password" value="••••••••••••" class="w-full rounded border border-border-architectural bg-page-canvas px-3 py-1.5">
+            </div>
+            <div>
+              <label class="block font-label text-label-sm mb-1">New Password</label>
+              <input type="password" value="Medora@2026#Rx" class="w-full rounded border border-border-architectural bg-page-canvas px-3 py-1.5">
+              <div class="w-full h-1.5 bg-stone-surface rounded-full mt-1.5 overflow-hidden"><div class="h-full bg-primary w-4/5"></div></div>
+            </div>
+            <div>
+              <label class="block font-label text-label-sm mb-1">Confirm Password</label>
+              <input type="password" value="Medora@2026#Rx" class="w-full rounded border border-border-architectural bg-page-canvas px-3 py-1.5">
+            </div>
+            <button type="button" onclick="showToast(&#39;Admin password updated.&#39;)" class="px-gutter-md py-2 rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-sm w-fit">Update Password</button>
+          </div>
+          <div class="lg:col-span-6 bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-3">
+            <h2 class="font-headline text-headline-sm text-ink-charcoal">Active Sessions</h2>
+            <div class="border border-border-architectural rounded-lg p-3 flex items-center justify-between">
+              <div><span class="font-label text-label-sm block">Billing Counter Terminal 1 (Chrome)</span><span class="font-body text-[12px] text-muted-slate tabular-nums">New Delhi • Current Session</span></div>
+              <span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-[11px]">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Tab 4: Activity Logs -->
+        <div id="set-panel-logs" hidden class="bg-card-surface border border-border-architectural rounded-lg overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-surface border-b border-border-architectural font-label text-label-sm text-muted-slate">
+                <th class="py-2.5 px-gutter-md">Timestamp</th>
+                <th class="py-2.5 px-gutter-md">User</th>
+                <th class="py-2.5 px-gutter-md">Module</th>
+                <th class="py-2.5 px-gutter-md">Action</th>
+                <th class="py-2.5 px-gutter-md">Detail</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-architectural font-body text-body-sm text-ink-charcoal tabular-nums">
+              <tr>
+                <td class="py-2.5 px-gutter-md text-muted-slate">30 Dec 2026, 08:15 AM</td>
+                <td class="py-2.5 px-gutter-md font-label">Dr. R. K. Verma</td>
+                <td class="py-2.5 px-gutter-md">Pricing</td>
+                <td class="py-2.5 px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-[11px]">Updated</span></td>
+                <td class="py-2.5 px-gutter-md">Augmentin 625 Duo selling price ₹205 → ₹198</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-gutter-md text-muted-slate">29 Dec 2026, 05:40 PM</td>
+                <td class="py-2.5 px-gutter-md font-label">Priya Nair</td>
+                <td class="py-2.5 px-gutter-md">Page Builder</td>
+                <td class="py-2.5 px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-cerulean-tint text-on-cerulean-tint font-label text-[11px]">Published</span></td>
+                <td class="py-2.5 px-gutter-md">Updated bilingual Hindi hero copy</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Settings Tab 5: Backup & Data -->
+        <div id="set-panel-backup" hidden class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-3">
+            <h2 class="font-headline text-headline-sm text-ink-charcoal">Backup &amp; Restore</h2>
+            <p class="font-body text-body-sm text-muted-slate">Download a full snapshot of medicines, stock batches, licences, and website settings.</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="showToast(&#39;Downloading Full Backup ZIP...&#39;)" class="px-gutter-md py-2 rounded bg-forest-pine text-on-forest-pine font-label text-label-sm">Download Full Backup ZIP</button>
+              <button type="button" onclick="showToast(&#39;Select backup ZIP to restore.&#39;)" class="px-gutter-md py-2 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-ink-charcoal">Restore from Backup file</button>
+            </div>
+          </div>
+          <div class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-3">
+            <h2 class="font-headline text-headline-sm text-ink-charcoal">Data Export / Import</h2>
+            <p class="font-body text-body-sm text-muted-slate">Export or import structured CSV/JSON sheets for Medicines, Stock, and Pricing.</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="showToast(&#39;Exported Medicines CSV.&#39;)" class="px-3 py-1.5 rounded border border-border-architectural bg-stone-surface font-label text-label-sm">Export Medicines CSV</button>
+              <button type="button" onclick="showToast(&#39;Exported Stock JSON.&#39;)" class="px-3 py-1.5 rounded border border-border-architectural bg-stone-surface font-label text-label-sm">Export Stock JSON</button>
+              <button type="button" onclick="showToast(&#39;Exported Pricing CSV.&#39;)" class="px-3 py-1.5 rounded border border-border-architectural bg-stone-surface font-label text-label-sm">Export Pricing CSV</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="settings-toast" hidden class="fixed bottom-5 right-5 bg-forest-pine text-on-forest-pine border border-primary/40 rounded-lg px-gutter-md py-2.5 font-label text-label-sm z-50" role="status"></div>
+
+    </main>
+  </div>
+
+  <script>
+    function switchWorkspace(ws) {
+      var list = ['page-builder', 'media-library', 'seo-settings', 'settings'];
+      list.forEach(function(item) {
+        var panel = document.getElementById('ws-panel-' + item);
+        var tab = document.getElementById('ws-tab-' + item);
+        var nav = document.getElementById('nav-' + item);
+        if (item === ws) {
+          panel.removeAttribute('hidden');
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('border-primary', 'text-ink-charcoal');
+          tab.classList.remove('border-transparent', 'text-muted-slate');
+          nav.className = 'flex items-center gap-gutter-sm px-gutter-md py-2 rounded-r-lg border-l-4 border-primary bg-primary/25 text-on-forest-pine font-label text-label-md transition-colors duration-state-change';
+        } else {
+          panel.setAttribute('hidden', '');
+          tab.setAttribute('aria-selected', 'false');
+          tab.classList.remove('border-primary', 'text-ink-charcoal');
+          tab.classList.add('border-transparent', 'text-muted-slate');
+          nav.className = 'flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change';
+        }
+      });
+    }
+
+    function switchPbTab(tab) {
+      var panels = ['homepage', 'banners', 'announcements', 'contact'];
+      var tabs = ['homepage', 'sections', 'banners', 'announcements', 'contact'];
+      tabs.forEach(function(t) {
+        var b = document.getElementById('pb-tab-' + t);
+        b.classList.toggle('border-primary', t === tab);
+        b.classList.toggle('text-ink-charcoal', t === tab);
+        b.classList.toggle('border-transparent', t !== tab);
+        b.classList.toggle('text-muted-slate', t !== tab);
+      });
+      var target = tab === 'sections' ? 'homepage' : tab;
+      panels.forEach(function(p) {
+        var el = document.getElementById('pb-panel-' + p);
+        if (p === target) el.removeAttribute('hidden');
+        else el.setAttribute('hidden', '');
+      });
+    }
+
+    function switchSettingsTab(tab) {
+      var tabs = ['theme', 'roles', 'security', 'logs', 'backup'];
+      tabs.forEach(function(t) {
+        var b = document.getElementById('set-tab-' + t);
+        var p = document.getElementById('set-panel-' + t);
+        b.classList.toggle('border-primary', t === tab);
+        b.classList.toggle('text-ink-charcoal', t === tab);
+        b.classList.toggle('border-transparent', t !== tab);
+        b.classList.toggle('text-muted-slate', t !== tab);
+        if (t === tab) p.removeAttribute('hidden');
+        else p.setAttribute('hidden', '');
+      });
+    }
+
+    function switchLang(lang) {
+      var en = document.getElementById('lang-en-btn');
+      var hi = document.getElementById('lang-hi-btn');
+      if (lang === 'hi') {
+        hi.className = 'px-2.5 py-1 rounded bg-card-surface font-label text-label-sm text-ink-charcoal';
+        en.className = 'px-2.5 py-1 rounded font-label text-label-sm text-muted-slate hover:text-ink-charcoal';
+      } else {
+        en.className = 'px-2.5 py-1 rounded bg-card-surface font-label text-label-sm text-ink-charcoal';
+        hi.className = 'px-2.5 py-1 rounded font-label text-label-sm text-muted-slate hover:text-ink-charcoal';
+      }
+    }
+
+    function setPbStatus(status) {
+      var pill = document.getElementById('pb-status-pill');
+      pill.textContent = status;
+      showToast('Page Builder status: ' + status);
+    }
+
+    function selectPbSection(name) {
+      document.getElementById('pb-editor-title').textContent = name;
+    }
+
+    function toggleSwitch(btn) {
+      var next = btn.getAttribute('aria-checked') !== 'true';
+      btn.setAttribute('aria-checked', String(next));
+      var knob = btn.querySelector('span');
+      if (next) {
+        btn.className = 'inline-flex w-9 h-5 rounded-full bg-primary p-0.5 items-center justify-end shrink-0';
+        knob.className = 'w-4 h-4 rounded-full bg-card-surface block';
+      } else {
+        btn.className = 'inline-flex w-9 h-5 rounded-full bg-stone-surface border border-border-architectural p-0.5 items-center justify-start shrink-0';
+        knob.className = 'w-4 h-4 rounded-full bg-muted-slate block';
+      }
+    }
+
+    function updateSeoPreview() {
+      var t = document.getElementById('seo-title-input').value;
+      var d = document.getElementById('seo-desc-input').value;
+      document.getElementById('seo-title-count').textContent = t.length + ' / 60';
+      document.getElementById('seo-desc-count').textContent = d.length + ' / 160';
+      document.getElementById('seo-preview-title').textContent = t;
+      document.getElementById('seo-preview-desc').textContent = d;
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById('settings-toast');
+      t.textContent = msg;
+      t.removeAttribute('hidden');
+      setTimeout(function() { t.setAttribute('hidden', ''); }, 2600);
+    }
+
+    if (window.location.hash === '#media-library') switchWorkspace('media-library');
+    else if (window.location.hash === '#section-seo') switchWorkspace('seo-settings');
+    else if (window.location.hash === '#settings') switchWorkspace('settings');
+  </script>
+
+
+</body></html>

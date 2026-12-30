@@ -1,0 +1,711 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Profile &amp; Location — Medora Admin Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page-canvas': '#FAF9F6',
+        'card-surface': '#FFFFFF',
+        'stone-surface': '#F1EFEA',
+        'border-architectural': '#E4E2DC',
+        'forest-pine': '#0B2E26',
+        'on-forest-pine': '#FFFFFF',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E6F4F1',
+        'on-primary-tint': '#0B2E26',
+        'accent-terracotta': '#E04F33',
+        'on-accent-terracotta': '#111817',
+        'terracotta-tint': '#FDECE8',
+        'on-terracotta-tint': '#111817',
+        'amber-turmeric': '#D97706',
+        'on-amber-turmeric': '#111817',
+        'amber-tint': '#FEF3C7',
+        'on-amber-tint': '#111817',
+        'cerulean-blue': '#0284C7',
+        'on-cerulean-blue': '#131313',
+        'cerulean-tint': '#E0F2FE',
+        'on-cerulean-tint': '#111817',
+        'ink-charcoal': '#111817',
+        'muted-slate': '#52605C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-x': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'kpi': ['"Poppins"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'kpi-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-page-canvas text-ink-charcoal font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- PERSISTENT LEFT SIDEBAR (Fixed 248px, #0B2E26 Deep Forest Pine) -->
+  <aside class="w-[248px] shrink-0 bg-forest-pine text-on-forest-pine border-r border-primary/30 flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="h-16 px-gutter-lg border-b border-primary/30 flex items-center gap-gutter-sm">
+        <svg width="30" height="30" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1"></rect>
+          <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-on-forest-pine leading-none" data-design-text-token="headline-sm">Medora</span>
+          <span class="font-label text-label-sm text-primary-tint leading-none mt-1" data-design-text-token="label-sm">Admin Console</span>
+        </div>
+      </div>
+
+      <nav aria-label="Admin Navigation" class="py-gutter-md px-gutter-sm flex flex-col gap-0.5">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#store-profile-top" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-r-lg border-l-4 border-primary bg-primary/25 text-on-forest-pine font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-primary-tint text-label-lg" aria-hidden="true">storefront</span>
+          <span>Store Profile</span>
+        </a>
+        <a href="../admin-licences/AdminLicences.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+          <span>Drug Licence</span>
+        </a>
+        <a href="../admin-pharmacists/AdminPharmacists.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">badge</span>
+          <span>Pharmacist</span>
+        </a>
+        <a href="../admin-medicines/AdminMedicines.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">medication</span>
+          <span>Medicines</span>
+        </a>
+        <a href="../admin-stock/AdminStock.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">inventory_2</span>
+            <span>Inventory / Stock</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-terracotta-tint text-on-terracotta-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14</span>
+        </a>
+        <a href="../admin-medicines/AdminMedicines.html#pricing" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sell</span>
+          <span>Pricing</span>
+        </a>
+        <a href="../admin-qr-studio/AdminQrStudio.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">qr_code_2</span>
+          <span>QR Code</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html#section-modules" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">web</span>
+          <span>Page Builder</span>
+        </a>
+        <a href="#store-photos" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">photo_library</span>
+          <span>Media Library</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html#section-seo" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">search</span>
+          <span>SEO Settings</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">tune</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-primary/30">
+      <div class="bg-card-surface/10 border border-primary/40 rounded-lg p-gutter-sm flex items-center gap-gutter-sm">
+        <img src="images/image_1.png" alt="Dr. R. K. Verma" class="w-9 h-9 rounded-lg object-cover border border-primary/40 shrink-0">
+        <div class="min-w-0 flex-1">
+          <span class="font-label text-label-sm text-on-forest-pine truncate block" data-design-text-token="label-sm">Dr. R. K. Verma</span>
+          <span class="font-body text-[11px] text-primary-tint truncate block">Chief Pharmacist</span>
+        </div>
+        <a href="../admin-login/AdminLogin.html" aria-label="Sign out" class="text-primary-tint hover:text-on-forest-pine">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT MAIN SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- 64px TOP BAR -->
+    <header class="h-16 bg-page-canvas border-b border-border-architectural px-gutter-xl flex items-center justify-between gap-gutter-lg sticky top-0 z-30">
+      <div class="relative w-full max-w-[380px]">
+        <span class="material-symbols-outlined text-muted-slate text-label-lg absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+        <input type="text" placeholder="Search store hours, address, or settings... (⌘K)" aria-label="Search store settings" class="w-full rounded border border-border-architectural bg-card-surface pl-10 pr-gutter-md py-1.5 font-body text-body-sm text-ink-charcoal placeholder:text-muted-slate focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="../store-location/StoreLocation.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+          <span>Public /store-location Live</span>
+        </a>
+
+        <button type="button" aria-label="Notifications" class="relative w-9 h-9 rounded border border-border-architectural bg-card-surface flex items-center justify-center text-ink-charcoal hover:bg-stone-surface">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-accent-terracotta absolute top-1.5 right-1.5" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" onclick="publishProfile()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-on-accent-terracotta text-label-md" aria-hidden="true">publish</span>
+          <span data-design-text-token="label-md">Save &amp; Publish</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main id="store-profile-top" class="flex-1 p-gutter-xl flex flex-col gap-6">
+
+      <!-- BRANCH SWITCHER BAR (Multiple Branches) -->
+      <section aria-label="Branch Switcher" class="bg-card-surface border border-border-architectural rounded-lg px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Active Branch:</span>
+          <select aria-label="Switch active branch" onchange="showToast(&#39;Switched to &#39; + this.value)" class="rounded border border-border-architectural bg-stone-surface px-gutter-sm py-1.5 font-label text-label-sm text-ink-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+            <option selected>Main Branch — South Extension I (DL-ND/20/2026/048192)</option>
+            <option>Branch 2 — Greater Kailash II (DL-ND/20/2026/051044)</option>
+            <option>Branch 3 — Saket Select (DL-ND/20/2026/053219)</option>
+          </select>
+        </div>
+        <button type="button" onclick="showToast(&#39;New branch onboarding form opened.&#39;)" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-primary hover:bg-primary-tint" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">add_business</span>
+          <span>Add Branch</span>
+        </button>
+      </section>
+
+      <!-- PAGE HEADER -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">
+            Store Profile &amp; Location
+          </h1>
+          <p class="font-body text-body-md text-muted-slate mt-gutter-xs" data-design-text-token="body-md">
+            Changes sync immediately to the public Store Location, Contact, and Footer blocks
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <span id="profile-toast" hidden class="px-gutter-sm py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm" role="status" data-design-text-token="label-sm">
+            Profile published to /store-location.
+          </span>
+          <button type="button" onclick="resetProfile()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-border-architectural bg-card-surface font-label text-label-md text-ink-charcoal hover:bg-stone-surface transition-colors duration-state-change" data-design-text-token="label-md">
+            Discard Changes
+          </button>
+          <button type="button" onclick="publishProfile()" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-on-accent-terracotta text-label-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-md">Save &amp; Publish Profile</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-COLUMN EDITORIAL FORM LAYOUT (62% Left Forms / 38% Right Live Preview) -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN: 4 STACKED CONFIGURATION CARDS -->
+        <div class="xl:col-span-7 flex flex-col gap-6">
+
+          <!-- 1. BRAND IDENTITY CARD -->
+          <section aria-labelledby="brand-identity-heading" class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between pb-gutter-sm border-b border-border-architectural">
+              <div>
+                <h2 id="brand-identity-heading" class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">1. Brand &amp; Legal Identity</h2>
+                <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Medical store name, owner, editorial tagline, logos, and counter URL</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm shrink-0 whitespace-nowrap" data-design-text-token="label-sm">Public Header</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div>
+                <label for="input-store-name" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">Medical Store Name</label>
+                <input id="input-store-name" type="text" value="Medora Apothecary &amp; Retail Pharmacy" oninput="syncPreview()" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div>
+                <label for="input-owner-name" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">Owner / Founder Name</label>
+                <input id="input-owner-name" type="text" value="Dr. R. K. Verma (M.Pharm)" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div>
+                <label for="input-tagline" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">Tagline</label>
+                <input id="input-tagline" type="text" value="Trusted Neighborhood Clinical Pharmacy • Est. 2011" oninput="syncPreview()" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div>
+                <label for="input-counter-url" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">Public Counter Website URL</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="input-counter-url" type="url" readonly value="https://medorapharmacy.in" class="flex-1 rounded border border-border-architectural bg-stone-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal tabular-nums">
+                  <button type="button" onclick="navigator.clipboard &amp;&amp; navigator.clipboard.writeText(&#39;https://medorapharmacy.in&#39;); showToast(&#39;Counter URL copied.&#39;);" class="px-2.5 py-2 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-ink-charcoal hover:bg-stone-surface">Copy</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-about" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">Short About Summary</label>
+              <textarea id="input-about" rows="2" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal focus:border-primary focus:ring-1 focus:ring-primary">Licensed retail and cold-chain pharmacy in South Extension, New Delhi. Every prescription is verified by a registered pharmacist before dispensing.</textarea>
+            </div>
+
+            <!-- Logo Uploader Previews -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="bg-stone-surface border border-border-architectural rounded-lg p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-11 h-11 rounded-lg bg-forest-pine flex items-center justify-center shrink-0">
+                    <svg width="24" height="24" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1"></rect>
+                      <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-ink-charcoal block" data-design-text-token="label-sm">Square Mark</span>
+                    <span class="font-body text-[11px] text-muted-slate tabular-nums">512×512 SVG</span>
+                  </div>
+                </div>
+                <button type="button" onclick="showToast(&#39;Square mark uploader ready.&#39;)" class="px-gutter-sm py-1 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-ink-charcoal hover:bg-page-canvas" data-design-text-token="label-sm">Replace</button>
+              </div>
+
+              <div class="bg-stone-surface border border-border-architectural rounded-lg p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="px-2.5 py-1.5 rounded bg-card-surface border border-border-architectural flex items-center gap-1.5 shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+                    <span class="font-headline text-label-md text-ink-charcoal">Medora</span>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-ink-charcoal block" data-design-text-token="label-sm">Horizontal Wordmark</span>
+                    <span class="font-body text-[11px] text-muted-slate tabular-nums">1200×320 PNG</span>
+                  </div>
+                </div>
+                <button type="button" onclick="showToast(&#39;Wordmark uploader ready.&#39;)" class="px-gutter-sm py-1 rounded border border-border-architectural bg-card-surface font-label text-label-sm text-ink-charcoal hover:bg-page-canvas" data-design-text-token="label-sm">Replace</button>
+              </div>
+            </div>
+
+            <!-- Storefront Photo Gallery Uploader (4 Slots) -->
+            <div id="store-photos">
+              <span class="block font-label text-label-sm text-ink-charcoal mb-2" data-design-text-token="label-sm">Shop Photographs Gallery (4 Slots)</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                <div class="border border-border-architectural rounded-lg overflow-hidden bg-stone-surface">
+                  <img src="images/image_2.png" alt="Storefront Exterior" class="w-full h-24 object-cover">
+                  <div class="px-2 py-1 flex items-center justify-between">
+                    <span class="font-label text-[11px] text-ink-charcoal truncate">1. Exterior</span>
+                    <button type="button" onclick="showToast(&#39;Slot 1 photo selected.&#39;)" class="font-label text-[11px] text-primary hover:underline">Edit</button>
+                  </div>
+                </div>
+                <div class="border border-border-architectural rounded-lg overflow-hidden bg-stone-surface">
+                  <img src="images/image_3.png" alt="Main Pharmacy Counter" class="w-full h-24 object-cover">
+                  <div class="px-2 py-1 flex items-center justify-between">
+                    <span class="font-label text-[11px] text-ink-charcoal truncate">2. Counter</span>
+                    <button type="button" onclick="showToast(&#39;Slot 2 photo selected.&#39;)" class="font-label text-[11px] text-primary hover:underline">Edit</button>
+                  </div>
+                </div>
+                <div class="border border-border-architectural rounded-lg overflow-hidden bg-stone-surface">
+                  <img src="images/image_4.png" alt="Pharmacist Consultation Desk" class="w-full h-24 object-cover">
+                  <div class="px-2 py-1 flex items-center justify-between">
+                    <span class="font-label text-[11px] text-ink-charcoal truncate">3. Consult</span>
+                    <button type="button" onclick="showToast(&#39;Slot 3 photo selected.&#39;)" class="font-label text-[11px] text-primary hover:underline">Edit</button>
+                  </div>
+                </div>
+                <div class="border border-border-architectural rounded-lg overflow-hidden bg-stone-surface">
+                  <img src="images/image_5.png" alt="Medicine Storage Racks" class="w-full h-24 object-cover">
+                  <div class="px-2 py-1 flex items-center justify-between">
+                    <span class="font-label text-[11px] text-ink-charcoal truncate">4. Storage</span>
+                    <button type="button" onclick="showToast(&#39;Slot 4 photo selected.&#39;)" class="font-label text-[11px] text-primary hover:underline">Edit</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. CONTACT & EMERGENCY DESKS -->
+          <section aria-labelledby="contact-desks-heading" class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between pb-gutter-sm border-b border-border-architectural">
+              <div>
+                <h2 id="contact-desks-heading" class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">2. Contact &amp; Emergency Desks</h2>
+                <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Direct telephone lines, WhatsApp Rx desk, and statutory medical disclaimer</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-terracotta-tint text-on-terracotta-tint font-label text-label-sm" data-design-text-token="label-sm">Live Desk</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div>
+                <label for="input-phone" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">Primary Store Phone</label>
+                <input id="input-phone" type="tel" value="+91 11 4082 9100" oninput="syncPreview()" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div>
+                <label for="input-emergency-phone" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">Emergency Desk Phone</label>
+                <input id="input-emergency-phone" type="tel" value="+91 11 4082 9199" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div>
+                <label for="input-whatsapp" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">Prescription WhatsApp Number</label>
+                <input id="input-whatsapp" type="tel" value="+91 98110 42910" oninput="syncPreview()" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div>
+                <label for="input-email" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">Official Email</label>
+                <input id="input-email" type="email" value="care@medoraapothecary.in" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </div>
+
+            <!-- Dedicated Emergency Contact Info Card -->
+            <div class="bg-terracotta-tint/50 border border-accent-terracotta/40 rounded-lg p-gutter-md flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-ink-charcoal inline-flex items-center gap-1.5" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-accent-terracotta text-label-lg" aria-hidden="true">emergency</span>
+                  <span>Emergency Contact Info (After-Hours &amp; 112 / 102)</span>
+                </span>
+                <button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="true" aria-label="Toggle 112/102 disclaimer" class="inline-flex w-10 h-5 rounded-full bg-primary p-0.5 items-center justify-end shrink-0 transition-colors duration-state-change">
+                  <span class="w-4 h-4 rounded-full bg-card-surface block"></span>
+                </button>
+              </div>
+              <p class="font-body text-body-sm text-ink-charcoal tabular-nums" data-design-text-token="body-sm">
+                On-call Pharmacist Desk: <strong>+91 11 4082 9199</strong> • Acute medical emergencies: dial <strong>112 / 102</strong> immediately.
+              </p>
+            </div>
+          </section>
+
+          <!-- 3. ADDRESS & COORDINATES -->
+          <section aria-labelledby="address-heading" class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-gutter-sm border-b border-border-architectural">
+              <div>
+                <h2 id="address-heading" class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">3. Location &amp; Coordinates</h2>
+                <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Licensed shop address synced with Drug Licence Form 20 &amp; GPS pin</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Synced with Drug Licence</span>
+            </div>
+
+            <div>
+              <label for="input-street" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">Licensed Shop Address</label>
+              <input id="input-street" type="text" value="Shop 14, Ground Floor, Block C Market, South Extension Part I" oninput="syncPreview()" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div>
+                <label for="input-landmark" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">Landmark</label>
+                <input id="input-landmark" type="text" value="Opposite AIIMS Metro Gate 2" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div>
+                <label for="input-city-pin" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">City, State &amp; PIN Code</label>
+                <input id="input-city-pin" type="text" value="New Delhi, Delhi 110049" oninput="syncPreview()" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div>
+                <label for="input-coords" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">Latitude / Longitude</label>
+                <input id="input-coords" type="text" value="28.5672° N, 77.2100° E" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div>
+                <label for="input-maps-url" class="block font-label text-label-sm text-ink-charcoal mb-1.5" data-design-text-token="label-sm">Google Maps Location URL</label>
+                <input id="input-maps-url" type="url" value="https://maps.google.com/?q=28.5672,77.2100" class="w-full rounded border border-border-architectural bg-card-surface px-gutter-sm py-2 font-body text-body-sm text-ink-charcoal tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </div>
+
+            <!-- Pin Preview Strip -->
+            <div class="bg-stone-surface border border-border-architectural rounded-lg px-gutter-md py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-accent-terracotta text-label-lg" aria-hidden="true">pin_drop</span>
+                <span class="font-label text-label-sm text-ink-charcoal tabular-nums">Pin Preview: 28.5672° N, 77.2100° E (South Extension I)</span>
+              </div>
+              <a href="../store-location/StoreLocation.html" class="font-label text-label-sm text-primary hover:underline">Verify on Map →</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="bg-stone-surface border border-border-architectural rounded-lg p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-primary text-label-lg" aria-hidden="true">local_parking</span>
+                  <span class="font-label text-label-sm text-ink-charcoal whitespace-nowrap" data-design-text-token="label-sm">Patient Parking</span>
+                </div>
+                <button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="true" aria-label="Toggle parking availability" class="inline-flex w-10 h-5 rounded-full bg-primary p-0.5 items-center justify-end shrink-0 transition-colors duration-state-change">
+                  <span class="w-4 h-4 rounded-full bg-card-surface block"></span>
+                </button>
+              </div>
+              <div class="bg-stone-surface border border-border-architectural rounded-lg p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-primary text-label-lg" aria-hidden="true">accessible</span>
+                  <span class="font-label text-label-sm text-ink-charcoal" data-design-text-token="label-sm">Wheelchair Accessible Ramp</span>
+                </div>
+                <button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="true" aria-label="Toggle wheelchair accessibility" class="inline-flex w-10 h-5 rounded-full bg-primary p-0.5 items-center justify-end shrink-0 transition-colors duration-state-change">
+                  <span class="w-4 h-4 rounded-full bg-card-surface block"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. WEEKLY OPERATING HOURS & HOLIDAYS -->
+          <section aria-labelledby="hours-heading" class="bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-border-architectural">
+              <div>
+                <h2 id="hours-heading" class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">4. Weekly Operating Hours &amp; Holidays</h2>
+                <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Store opening times &amp; weekly holidays synced to live status badges</p>
+              </div>
+              <button type="button" onclick="showToast(&#39;24×7 Holiday Exception rule added for Jan 26, 2027.&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded border border-border-architectural bg-amber-tint text-on-amber-tint font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">event_available</span>
+                <span>24×7 Holiday Exception</span>
+              </button>
+            </div>
+
+            <!-- Weekly Holidays Multi-Select Toggles -->
+            <div class="bg-stone-surface border border-border-architectural rounded-lg p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-ink-charcoal" data-design-text-token="label-sm">Weekly Holidays (Multi-Select):</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="this.classList.toggle(&#39;bg-terracotta-tint&#39;); this.classList.toggle(&#39;text-on-terracotta-tint&#39;);" class="px-2.5 py-1 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm text-ink-charcoal">Mon</button>
+                <button type="button" onclick="this.classList.toggle(&#39;bg-terracotta-tint&#39;); this.classList.toggle(&#39;text-on-terracotta-tint&#39;);" class="px-2.5 py-1 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm text-ink-charcoal">Tue</button>
+                <button type="button" onclick="this.classList.toggle(&#39;bg-terracotta-tint&#39;); this.classList.toggle(&#39;text-on-terracotta-tint&#39;);" class="px-2.5 py-1 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm text-ink-charcoal">Wed</button>
+                <button type="button" onclick="this.classList.toggle(&#39;bg-terracotta-tint&#39;); this.classList.toggle(&#39;text-on-terracotta-tint&#39;);" class="px-2.5 py-1 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm text-ink-charcoal">Thu</button>
+                <button type="button" onclick="this.classList.toggle(&#39;bg-terracotta-tint&#39;); this.classList.toggle(&#39;text-on-terracotta-tint&#39;);" class="px-2.5 py-1 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm text-ink-charcoal">Fri</button>
+                <button type="button" onclick="this.classList.toggle(&#39;bg-terracotta-tint&#39;); this.classList.toggle(&#39;text-on-terracotta-tint&#39;);" class="px-2.5 py-1 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm text-ink-charcoal">Sat</button>
+                <button type="button" onclick="this.classList.toggle(&#39;bg-terracotta-tint&#39;); this.classList.toggle(&#39;text-on-terracotta-tint&#39;);" class="px-2.5 py-1 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm text-ink-charcoal">Sun</button>
+                <button type="button" onclick="this.classList.toggle(&#39;bg-terracotta-tint&#39;); this.classList.toggle(&#39;text-on-terracotta-tint&#39;);" class="px-2.5 py-1 rounded-full bg-terracotta-tint border border-accent-terracotta/40 font-label text-label-sm text-on-terracotta-tint">Gazetted Holidays</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto border border-border-architectural rounded-lg">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-stone-surface border-b border-border-architectural font-label text-label-sm text-muted-slate">
+                  <tr>
+                    <th class="py-2 px-gutter-sm">Day</th>
+                    <th class="py-2 px-gutter-sm">Opens</th>
+                    <th class="py-2 px-gutter-sm">Closes</th>
+                    <th class="py-2 px-gutter-sm text-right">Closed</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border-architectural font-body text-body-sm text-ink-charcoal tabular-nums">
+                  <tr>
+                    <td class="py-2 px-gutter-sm font-label text-label-sm">Monday</td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="08:00" aria-label="Monday open time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="22:30" aria-label="Monday close time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm text-right"><button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="false" aria-label="Monday closed toggle" class="inline-flex w-9 h-5 rounded-full bg-stone-surface border border-border-architectural p-0.5 items-center justify-start"><span class="w-3.5 h-3.5 rounded-full bg-muted-slate block"></span></button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-gutter-sm font-label text-label-sm">Tuesday</td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="08:00" aria-label="Tuesday open time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="22:30" aria-label="Tuesday close time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm text-right"><button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="false" aria-label="Tuesday closed toggle" class="inline-flex w-9 h-5 rounded-full bg-stone-surface border border-border-architectural p-0.5 items-center justify-start"><span class="w-3.5 h-3.5 rounded-full bg-muted-slate block"></span></button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-gutter-sm font-label text-label-sm">Wednesday</td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="08:00" aria-label="Wednesday open time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="22:30" aria-label="Wednesday close time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm text-right"><button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="false" aria-label="Wednesday closed toggle" class="inline-flex w-9 h-5 rounded-full bg-stone-surface border border-border-architectural p-0.5 items-center justify-start"><span class="w-3.5 h-3.5 rounded-full bg-muted-slate block"></span></button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-gutter-sm font-label text-label-sm">Thursday</td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="08:00" aria-label="Thursday open time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="22:30" aria-label="Thursday close time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm text-right"><button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="false" aria-label="Thursday closed toggle" class="inline-flex w-9 h-5 rounded-full bg-stone-surface border border-border-architectural p-0.5 items-center justify-start"><span class="w-3.5 h-3.5 rounded-full bg-muted-slate block"></span></button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-gutter-sm font-label text-label-sm">Friday</td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="08:00" aria-label="Friday open time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="22:30" aria-label="Friday close time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm text-right"><button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="false" aria-label="Friday closed toggle" class="inline-flex w-9 h-5 rounded-full bg-stone-surface border border-border-architectural p-0.5 items-center justify-start"><span class="w-3.5 h-3.5 rounded-full bg-muted-slate block"></span></button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-gutter-sm font-label text-label-sm">Saturday</td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="08:00" aria-label="Saturday open time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="22:30" aria-label="Saturday close time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm text-right"><button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="false" aria-label="Saturday closed toggle" class="inline-flex w-9 h-5 rounded-full bg-stone-surface border border-border-architectural p-0.5 items-center justify-start"><span class="w-3.5 h-3.5 rounded-full bg-muted-slate block"></span></button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-gutter-sm font-label text-label-sm">Sunday</td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="09:00" aria-label="Sunday open time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm"><input type="time" value="21:00" aria-label="Sunday close time" class="rounded border border-border-architectural bg-card-surface px-2 py-1 text-body-sm tabular-nums"></td>
+                    <td class="py-2 px-gutter-sm text-right"><button type="button" onclick="toggleSwitch(this)" role="switch" aria-checked="false" aria-label="Sunday closed toggle" class="inline-flex w-9 h-5 rounded-full bg-stone-surface border border-border-architectural p-0.5 items-center justify-start"><span class="w-3.5 h-3.5 rounded-full bg-muted-slate block"></span></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN: STICKY LIVE PUBLIC PREVIEW CARD (38%) -->
+        <aside aria-label="Live Public Store Card Preview" class="xl:col-span-5 xl:sticky xl:top-24 bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-border-architectural">
+            <div>
+              <h2 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Live Public Preview</h2>
+              <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Rendered as seen on /store-location</p>
+            </div>
+            <a href="../store-location/StoreLocation.html" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">
+              <span>Open Page</span>
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+
+          <!-- MINI PUBLIC STORE CARD -->
+          <div class="bg-page-canvas border border-border-architectural rounded-lg overflow-hidden">
+            <div class="relative h-44 bg-stone-surface">
+              <img src="images/image_2.png" alt="Medora South Extension Storefront" class="w-full h-full object-cover">
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm inline-flex items-center gap-1.5" data-design-text-token="label-sm">
+                  <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+                  <span>Open Now • Closes 10:30 PM</span>
+                </span>
+              </div>
+              <div class="absolute bottom-3 left-3">
+                <span class="px-2.5 py-1 rounded bg-forest-pine text-on-forest-pine font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                  DL-ND/20/2026/048192
+                </span>
+              </div>
+            </div>
+
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <div>
+                <h3 id="preview-store-name" class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">
+                  Medora Apothecary &amp; Retail Pharmacy
+                </h3>
+                <p id="preview-tagline" class="font-body text-body-sm text-muted-slate mt-0.5" data-design-text-token="body-sm">
+                  Trusted Neighborhood Clinical Pharmacy • Est. 2011
+                </p>
+              </div>
+
+              <div class="bg-card-surface border border-border-architectural rounded p-gutter-sm flex flex-col gap-2 text-body-sm">
+                <div class="flex items-start gap-gutter-xs">
+                  <span class="material-symbols-outlined text-primary text-label-lg shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                  <div>
+                    <span id="preview-street" class="font-body text-body-sm text-ink-charcoal block">Shop 14, Ground Floor, Block C Market, South Extension Part I</span>
+                    <span id="preview-city-pin" class="font-body text-body-sm text-muted-slate tabular-nums">New Delhi, Delhi 110049</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-xs pt-2 border-t border-border-architectural">
+                  <span class="material-symbols-outlined text-primary text-label-lg shrink-0" aria-hidden="true">call</span>
+                  <span id="preview-phone" class="font-label text-label-sm text-ink-charcoal tabular-nums">+91 11 4082 9100</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs pt-2 border-t border-border-architectural">
+                  <span class="material-symbols-outlined text-primary text-label-lg shrink-0" aria-hidden="true">chat</span>
+                  <span class="font-body text-body-sm text-muted-slate">WhatsApp Rx:</span>
+                  <span id="preview-whatsapp" class="font-label text-label-sm text-ink-charcoal tabular-nums">+91 98110 42910</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm inline-flex items-center gap-1" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">local_parking</span>
+                  <span>Patient Parking</span>
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-cerulean-tint text-on-cerulean-tint font-label text-label-sm inline-flex items-center gap-1" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">accessible</span>
+                  <span>Wheelchair Ramp</span>
+                </span>
+              </div>
+
+              <div class="bg-stone-surface border border-border-architectural rounded p-gutter-sm flex items-center justify-between font-body text-body-sm tabular-nums">
+                <span class="font-label text-label-sm text-ink-charcoal">Mon–Sat Hours</span>
+                <span class="text-muted-slate">08:00 AM – 10:30 PM</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function syncPreview() {
+      document.getElementById('preview-store-name').textContent = document.getElementById('input-store-name').value || 'Medora Apothecary';
+      document.getElementById('preview-tagline').textContent = document.getElementById('input-tagline').value || '';
+      document.getElementById('preview-street').textContent = document.getElementById('input-street').value || '';
+      document.getElementById('preview-city-pin').textContent = document.getElementById('input-city-pin').value || '';
+      document.getElementById('preview-phone').textContent = document.getElementById('input-phone').value || '';
+      document.getElementById('preview-whatsapp').textContent = document.getElementById('input-whatsapp').value || '';
+    }
+
+    function toggleSwitch(btn) {
+      const checked = btn.getAttribute('aria-checked') === 'true';
+      const next = !checked;
+      btn.setAttribute('aria-checked', String(next));
+      const knob = btn.querySelector('span');
+      if (next) {
+        btn.className = 'inline-flex w-10 h-5 rounded-full bg-primary p-0.5 items-center justify-end shrink-0 transition-colors duration-state-change';
+        knob.className = 'w-4 h-4 rounded-full bg-card-surface block';
+      } else {
+        btn.className = 'inline-flex w-10 h-5 rounded-full bg-stone-surface border border-border-architectural p-0.5 items-center justify-start shrink-0 transition-colors duration-state-change';
+        knob.className = 'w-4 h-4 rounded-full bg-muted-slate block';
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('profile-toast');
+      toast.textContent = msg;
+      toast.hidden = false;
+    }
+
+    function publishProfile() {
+      showToast('Profile saved & published to /store-location.');
+    }
+
+    function resetProfile() {
+      document.getElementById('input-store-name').value = 'Medora Apothecary & Retail Pharmacy';
+      document.getElementById('input-tagline').value = 'Trusted Neighborhood Clinical Pharmacy • Est. 2011';
+      document.getElementById('input-street').value = 'Shop 14, Ground Floor, Block C Market, South Extension Part I';
+      document.getElementById('input-city-pin').value = 'New Delhi, Delhi 110049';
+      document.getElementById('input-phone').value = '+91 11 4082 9100';
+      document.getElementById('input-whatsapp').value = '+91 98110 42910';
+      syncPreview();
+      showToast('Reverted unsaved edits.');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,134 @@
+[
+  {
+    "categoryId": "cat_cardiac_diabetes",
+    "name": "Cardiac & Diabetes",
+    "slug": "cardiac-diabetes",
+    "accentToken": "primary-tint",
+    "description": "Chronic care refills, statins, antihypertensives, and oral hypoglycemics",
+    "displaySkuCount": 1840,
+    "featuredOnHome": true,
+    "sortOrder": 1,
+    "visible": true
+  },
+  {
+    "categoryId": "cat_pediatric",
+    "name": "Pediatric Care",
+    "slug": "pediatric-care",
+    "accentToken": "amber-tint",
+    "description": "Infant drops, syrups, nebulizers, and ORS hydration",
+    "displaySkuCount": 620,
+    "featuredOnHome": true,
+    "sortOrder": 2,
+    "visible": true
+  },
+  {
+    "categoryId": "cat_cold_chain",
+    "name": "Cold-Chain Insulin",
+    "slug": "cold-chain-insulin",
+    "accentToken": "cerulean-tint",
+    "description": "2C to 8C prefilled insulin pens, vials, and temperature-logged biologics",
+    "displaySkuCount": 145,
+    "featuredOnHome": true,
+    "sortOrder": 3,
+    "visible": true
+  },
+  {
+    "categoryId": "cat_otc",
+    "name": "Everyday OTC",
+    "slug": "everyday-otc",
+    "accentToken": "stone-surface",
+    "description": "Fever, pain relief, antacids, and daily multivitamins",
+    "displaySkuCount": 3120,
+    "featuredOnHome": true,
+    "sortOrder": 4,
+    "visible": true
+  },
+  {
+    "categoryId": "cat_first_aid",
+    "name": "First Aid & Surgical",
+    "slug": "first-aid-surgical",
+    "accentToken": "terracotta-tint",
+    "description": "Sterile dressings, BP monitors, glucometers, and home diagnostics",
+    "displaySkuCount": 890,
+    "featuredOnHome": true,
+    "sortOrder": 5,
+    "visible": true
+  },
+  {
+    "categoryId": "cat_dermatology",
+    "name": "Dermatology",
+    "slug": "dermatology",
+    "accentToken": "forest-pine",
+    "description": "Clinically prescribed topical retinoids, barrier creams, and SPF",
+    "displaySkuCount": 740,
+    "featuredOnHome": true,
+    "sortOrder": 6,
+    "visible": true
+  },
+  {
+    "categoryId": "cat_antibiotics",
+    "name": "Antibiotics & Anti-Infectives",
+    "slug": "antibiotics",
+    "accentToken": "terracotta-tint",
+    "description": "Schedule H and H1 prescription antibacterial courses",
+    "displaySkuCount": 1420,
+    "featuredOnHome": false,
+    "sortOrder": 7,
+    "visible": true
+  },
+  {
+    "categoryId": "cat_gastro",
+    "name": "Gastro & Digestive",
+    "slug": "gastro",
+    "accentToken": "primary-tint",
+    "description": "PPIs, prokinetics, probiotics, and liver care formulations",
+    "displaySkuCount": 1640,
+    "featuredOnHome": false,
+    "sortOrder": 8,
+    "visible": true
+  },
+  {
+    "categoryId": "cat_vitamins",
+    "name": "Vitamins & Supplements",
+    "slug": "vitamins-supplements",
+    "accentToken": "amber-tint",
+    "description": "Calcium, Vitamin D3, B12, iron, and bone health supplements",
+    "displaySkuCount": 1150,
+    "featuredOnHome": false,
+    "sortOrder": 9,
+    "visible": true
+  },
+  {
+    "categoryId": "cat_respiratory",
+    "name": "Respiratory Care",
+    "slug": "respiratory",
+    "accentToken": "cerulean-tint",
+    "description": "Inhalers, rotacaps, spacers, and nebulizer respules",
+    "displaySkuCount": 490,
+    "featuredOnHome": false,
+    "sortOrder": 10,
+    "visible": true
+  },
+  {
+    "categoryId": "cat_diagnostics",
+    "name": "Diagnostic Devices",
+    "slug": "diagnostics",
+    "accentToken": "stone-surface",
+    "description": "Digital BP monitors, test strips, pulse oximeters, and thermometers",
+    "displaySkuCount": 377,
+    "featuredOnHome": false,
+    "sortOrder": 11,
+    "visible": true
+  },
+  {
+    "categoryId": "cat_travel_kits",
+    "name": "Seasonal & Travel Kits",
+    "slug": "travel-kits",
+    "accentToken": "stone-surface",
+    "description": "Curated travel first-aid and seasonal wellness kits",
+    "displaySkuCount": 48,
+    "featuredOnHome": false,
+    "sortOrder": 12,
+    "visible": false
+  }
+]

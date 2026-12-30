@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Stock &amp; Batch Inventory — Medora Admin Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page-canvas': '#FAF9F6',
+        'card-surface': '#FFFFFF',
+        'stone-surface': '#F1EFEA',
+        'border-architectural': '#E4E2DC',
+        'forest-pine': '#0B2E26',
+        'on-forest-pine': '#FFFFFF',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E6F4F1',
+        'on-primary-tint': '#0B2E26',
+        'accent-terracotta': '#E04F33',
+        'on-accent-terracotta': '#111817',
+        'terracotta-tint': '#FDECE8',
+        'on-terracotta-tint': '#111817',
+        'amber-turmeric': '#D97706',
+        'on-amber-turmeric': '#111817',
+        'amber-tint': '#FEF3C7',
+        'on-amber-tint': '#111817',
+        'cerulean-blue': '#0284C7',
+        'on-cerulean-blue': '#131313',
+        'cerulean-tint': '#E0F2FE',
+        'on-cerulean-tint': '#111817',
+        'ink-charcoal': '#111817',
+        'muted-slate': '#52605C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-x': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'kpi': ['"Poppins"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'kpi-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-page-canvas text-ink-charcoal font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- PERSISTENT LEFT SIDEBAR (Fixed 248px, #0B2E26 Deep Forest Pine) -->
+  <aside class="w-[248px] shrink-0 bg-forest-pine text-on-forest-pine border-r border-primary/30 flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="h-16 px-gutter-lg border-b border-primary/30 flex items-center gap-gutter-sm">
+        <svg width="30" height="30" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1"></rect>
+          <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-on-forest-pine leading-none" data-design-text-token="headline-sm">Medora</span>
+          <span class="font-label text-label-sm text-primary-tint leading-none mt-1" data-design-text-token="label-sm">Admin Console</span>
+        </div>
+      </div>
+
+      <!-- Sidebar Nav Links (12-Item Exact Navigation) -->
+      <nav aria-label="Admin Navigation" class="py-gutter-md px-gutter-sm flex flex-col gap-0.5">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-store-profile/AdminStoreProfile.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">storefront</span>
+          <span>Store Profile</span>
+        </a>
+        <a href="../admin-licences/AdminLicences.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+          <span>Drug Licence</span>
+        </a>
+        <a href="../admin-pharmacists/AdminPharmacists.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">badge</span>
+          <span>Pharmacist</span>
+        </a>
+        <a href="../admin-medicines/AdminMedicines.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">medication</span>
+          <span>Medicines</span>
+        </a>
+        <a href="#stock-top" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2 rounded-r-lg border-l-4 border-primary bg-primary/25 text-on-forest-pine font-label text-label-md" data-design-text-token="label-md">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary-tint text-label-lg" aria-hidden="true">inventory_2</span>
+            <span>Inventory / Stock</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-terracotta-tint text-on-terracotta-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14</span>
+        </a>
+        <a href="../admin-medicines/AdminMedicines.html#pricing" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sell</span>
+          <span>Pricing</span>
+        </a>
+        <a href="../admin-qr-studio/AdminQrStudio.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">qr_code_2</span>
+          <span>QR Code</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html#section-modules" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">web</span>
+          <span>Page Builder</span>
+        </a>
+        <a href="../admin-store-profile/AdminStoreProfile.html#store-photos" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">photo_library</span>
+          <span>Media Library</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html#section-seo" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">search</span>
+          <span>SEO Settings</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-lg border-l-4 border-transparent text-primary-tint hover:bg-primary/15 hover:text-on-forest-pine font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">tune</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-primary/30">
+      <div class="bg-card-surface/10 border border-primary/40 rounded-lg p-gutter-sm flex items-center gap-gutter-sm">
+        <img src="images/image_1.png" alt="Dr. R. K. Verma" class="w-9 h-9 rounded-lg object-cover border border-primary/40 shrink-0">
+        <div class="min-w-0 flex-1">
+          <span class="font-label text-label-sm text-on-forest-pine truncate block" data-design-text-token="label-sm">Dr. R. K. Verma</span>
+          <span class="font-body text-[11px] text-primary-tint truncate block">Chief Pharmacist</span>
+        </div>
+        <a href="../admin-login/AdminLogin.html" aria-label="Sign out" class="text-primary-tint hover:text-on-forest-pine">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT MAIN SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- 64px TOP BAR -->
+    <header class="h-16 bg-page-canvas border-b border-border-architectural px-gutter-xl flex items-center justify-between gap-gutter-lg sticky top-0 z-30">
+      <div class="relative w-full max-w-[380px]">
+        <span class="material-symbols-outlined text-muted-slate text-label-lg absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+        <input type="text" placeholder="Search SKU, batch, or rack... (⌘K)" aria-label="Search SKU, batch, or rack" class="w-full rounded border border-border-architectural bg-card-surface pl-10 pr-gutter-md py-1.5 font-body text-body-sm text-ink-charcoal placeholder:text-muted-slate focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="../home/HomePage.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+          <span>Public Site Live</span>
+        </a>
+
+        <button type="button" aria-label="Notifications" class="relative w-9 h-9 rounded border border-border-architectural bg-card-surface flex items-center justify-center text-ink-charcoal hover:bg-stone-surface">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-accent-terracotta absolute top-1.5 right-1.5" aria-hidden="true"></span>
+        </button>
+
+        <a href="../admin-medicines/AdminMedicines.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-on-accent-terracotta text-label-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-md">Add Medicine</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main id="stock-top" class="flex-1 p-gutter-xl flex flex-col gap-5">
+
+      <!-- WEEKLY STOCK UPDATE COMPLIANCE BAR -->
+      <section aria-label="Weekly Stock Update Compliance" class="bg-amber-tint border border-amber-turmeric/40 rounded-lg px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-amber-turmeric text-label-lg shrink-0" aria-hidden="true">fact_check</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="weekly-audit-badge" class="px-2 py-0.5 rounded-full bg-card-surface border border-amber-turmeric/40 font-label text-label-sm text-on-amber-tint">Weekly Audit Status: Pending</span>
+            <span class="font-body text-body-sm text-on-amber-tint tabular-nums">Last Updated: <strong id="weekly-last-updated" class="font-label">28 Dec 2026</strong></span>
+          </div>
+        </div>
+        <button type="button" id="mark-weekly-btn" onclick="markWeeklyDone()" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded bg-forest-pine text-on-forest-pine font-label text-label-sm hover:opacity-90">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+          <span>Mark Weekly Update Done</span>
+        </button>
+      </section>
+
+      <!-- PAGE HEADER -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-ink-charcoal" data-design-text-token="headline-lg">
+            Live Stock &amp; Batch Inventory
+          </h1>
+          <p class="font-label text-label-md text-muted-slate tabular-nums mt-gutter-xs" data-design-text-token="label-md">
+            Internal batch numbers, expiry tracking &amp; real-time shelf quantities
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <button type="button" onclick="showStockToast(&#39;Excel/CSV Bulk Upload sheet ready.&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-card-surface border border-border-architectural font-label text-label-md text-ink-charcoal hover:bg-stone-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-md">Excel/CSV Bulk Upload</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-on-accent-terracotta text-label-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Log New Batch</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STATUS SUMMARY FILTER TABS (5 clickable cards) -->
+      <section aria-label="Batch Status Filters" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+        <button type="button" onclick="selectTab(this)" class="status-tab text-left bg-card-surface border-2 border-primary rounded-lg p-gutter-md flex flex-col gap-1">
+          <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">All Batches</span>
+          <span class="font-kpi text-headline-md text-ink-charcoal tabular-nums" data-design-text-token="headline-md">3,412</span>
+        </button>
+
+        <button type="button" onclick="selectTab(this)" class="status-tab text-left bg-card-surface border border-border-architectural rounded-lg p-gutter-md flex flex-col gap-1 hover:border-primary">
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">In-Stock</span>
+          <span class="font-kpi text-headline-md text-ink-charcoal tabular-nums" data-design-text-token="headline-md">3,190</span>
+        </button>
+
+        <button type="button" onclick="selectTab(this)" class="status-tab text-left bg-amber-tint border border-amber-turmeric/40 rounded-lg p-gutter-md flex flex-col gap-1 hover:border-amber-turmeric">
+          <span class="font-label text-label-sm text-on-amber-tint" data-design-text-token="label-sm">Low Stock</span>
+          <span class="font-kpi text-headline-md text-on-amber-tint tabular-nums" data-design-text-token="headline-md">38</span>
+        </button>
+
+        <button type="button" onclick="selectTab(this)" class="status-tab text-left bg-terracotta-tint border border-accent-terracotta/40 rounded-lg p-gutter-md flex flex-col gap-1 hover:border-accent-terracotta">
+          <span class="font-label text-label-sm text-on-terracotta-tint" data-design-text-token="label-sm">Expiring ≤ 30 Days</span>
+          <span class="font-kpi text-headline-md text-on-terracotta-tint tabular-nums" data-design-text-token="headline-md">14</span>
+        </button>
+
+        <button type="button" onclick="selectTab(this)" class="status-tab text-left bg-stone-surface border border-border-architectural rounded-lg p-gutter-md flex flex-col gap-1 hover:border-ink-charcoal">
+          <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Out-of-Stock</span>
+          <span class="font-kpi text-headline-md text-ink-charcoal tabular-nums" data-design-text-token="headline-md">9</span>
+        </button>
+      </section>
+
+      <!-- BULK STOCK UPDATE ACTION BAR -->
+      <section aria-label="Bulk Stock Update" class="bg-forest-pine text-on-forest-pine border border-primary/40 rounded-lg px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary-tint text-label-lg" aria-hidden="true">checklist</span>
+          <span class="font-label text-label-md tabular-nums">Bulk Stock Update: <strong id="selected-count">2 rows selected</strong></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <input type="number" placeholder="Set Qty" aria-label="Bulk set quantity" class="w-24 rounded border border-primary/40 bg-card-surface/10 px-2.5 py-1 font-body text-body-sm text-on-forest-pine placeholder:text-primary-tint tabular-nums">
+          <select aria-label="Bulk status" class="rounded border border-primary/40 bg-forest-pine px-2.5 py-1 font-label text-label-sm text-on-forest-pine">
+            <option>Set Status: In-Stock</option>
+            <option>Set Status: Out-of-Stock</option>
+          </select>
+          <input type="text" placeholder="Expiry (e.g. Dec 2027)" aria-label="Bulk expiry date" class="w-40 rounded border border-primary/40 bg-card-surface/10 px-2.5 py-1 font-body text-body-sm text-on-forest-pine placeholder:text-primary-tint tabular-nums">
+          <button type="button" onclick="showStockToast(&#39;Bulk stock update applied to selected batches.&#39;)" class="px-gutter-md py-1 rounded bg-accent-terracotta text-on-accent-terracotta font-label text-label-sm hover:opacity-90">Apply Bulk Update</button>
+        </div>
+      </section>
+
+      <!-- BATCH-LEVEL INVENTORY TABLE -->
+      <section class="bg-card-surface border border-border-architectural rounded-lg overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-surface border-b border-border-architectural font-label text-label-sm text-muted-slate">
+                <th class="py-gutter-sm px-gutter-sm w-10"><input type="checkbox" aria-label="Select all batches" class="rounded border-border-architectural text-primary focus:ring-primary"></th>
+                <th class="py-gutter-sm px-gutter-md">Medicine &amp; Strength</th>
+                <th class="py-gutter-sm px-gutter-md">Batch Number (Internal)</th>
+                <th class="py-gutter-sm px-gutter-md">Expiry Date (Internal)</th>
+                <th class="py-gutter-sm px-gutter-md">Internal Stock Quantity</th>
+                <th class="py-gutter-sm px-gutter-md">Stock Status</th>
+                <th class="py-gutter-sm px-gutter-md">Last-Updated Date</th>
+                <th class="py-gutter-sm px-gutter-md text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-architectural font-body text-body-sm text-ink-charcoal tabular-nums">
+
+              <!-- Row 1: Selected -->
+              <tr class="bg-primary-tint/25 hover:bg-stone-surface/60">
+                <td class="py-gutter-sm px-gutter-sm"><input type="checkbox" checked aria-label="Select Augmentin 625 Duo" class="rounded border-border-architectural text-primary focus:ring-primary"></td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="font-label text-label-md text-ink-charcoal block">Augmentin 625 Duo • 625mg</span>
+                  <span class="font-body text-[12px] text-muted-slate">Tablet • Strip of 10</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded bg-stone-surface border border-border-architectural font-label text-label-sm">AG-2610C</span></td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">Nov 2027</span></td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <div class="inline-flex items-center border border-border-architectural rounded bg-page-canvas">
+                    <button type="button" onclick="stepQty(&#39;qty-1&#39;, -1)" aria-label="Decrease Augmentin qty" class="px-2 py-0.5 text-ink-charcoal hover:bg-stone-surface">−</button>
+                    <span id="qty-1" class="px-2.5 py-0.5 font-label text-label-sm border-x border-border-architectural">4</span>
+                    <button type="button" onclick="stepQty(&#39;qty-1&#39;, 1)" aria-label="Increase Augmentin qty" class="px-2 py-0.5 text-ink-charcoal hover:bg-stone-surface">+</button>
+                  </div>
+                </td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">In-Stock</span></td>
+                <td class="py-gutter-sm px-gutter-md text-muted-slate">28 Dec 2026</td>
+                <td class="py-gutter-sm px-gutter-md text-right whitespace-nowrap">
+                  <button type="button" onclick="showStockToast(&#39;Augmentin batch updated.&#39;)" class="px-2 py-1 rounded bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal hover:bg-primary-tint">Update</button>
+                  <button type="button" onclick="deleteBatch(this)" aria-label="Delete Augmentin batch" class="p-1 rounded hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta ml-1"><span class="material-symbols-outlined text-label-md" aria-hidden="true">delete</span></button>
+                </td>
+              </tr>
+
+              <!-- Row 2: Selected + Expiring Soon Terracotta -->
+              <tr class="bg-primary-tint/25 hover:bg-stone-surface/60">
+                <td class="py-gutter-sm px-gutter-sm"><input type="checkbox" checked aria-label="Select Pan-D Capsule" class="rounded border-border-architectural text-primary focus:ring-primary"></td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="font-label text-label-md text-ink-charcoal block">Pan-D Capsule PR • 40mg/30mg</span>
+                  <span class="font-body text-[12px] text-muted-slate">Capsule • Strip of 15</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded bg-stone-surface border border-border-architectural font-label text-label-sm">AM26B</span></td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-terracotta-tint text-on-terracotta-tint font-label text-label-sm">17 Jan 2027</span></td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <div class="inline-flex items-center border border-border-architectural rounded bg-page-canvas">
+                    <button type="button" onclick="stepQty(&#39;qty-2&#39;, -1)" aria-label="Decrease Pan-D qty" class="px-2 py-0.5 text-ink-charcoal hover:bg-stone-surface">−</button>
+                    <span id="qty-2" class="px-2.5 py-0.5 font-label text-label-sm border-x border-border-architectural">12</span>
+                    <button type="button" onclick="stepQty(&#39;qty-2&#39;, 1)" aria-label="Increase Pan-D qty" class="px-2 py-0.5 text-ink-charcoal hover:bg-stone-surface">+</button>
+                  </div>
+                </td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">In-Stock</span></td>
+                <td class="py-gutter-sm px-gutter-md text-muted-slate">28 Dec 2026</td>
+                <td class="py-gutter-sm px-gutter-md text-right whitespace-nowrap">
+                  <button type="button" onclick="showStockToast(&#39;Pan-D batch updated.&#39;)" class="px-2 py-1 rounded bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal hover:bg-primary-tint">Update</button>
+                  <button type="button" onclick="deleteBatch(this)" aria-label="Delete Pan-D batch" class="p-1 rounded hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta ml-1"><span class="material-symbols-outlined text-label-md" aria-hidden="true">delete</span></button>
+                </td>
+              </tr>
+
+              <!-- Row 3: Cold Chain In-Stock -->
+              <tr class="hover:bg-stone-surface/60">
+                <td class="py-gutter-sm px-gutter-sm"><input type="checkbox" aria-label="Select Lantus SoloStar" class="rounded border-border-architectural text-primary focus:ring-primary"></td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="font-label text-label-md text-ink-charcoal block">Lantus SoloStar Pen • 100 IU/ml</span>
+                  <span class="font-body text-[12px] text-muted-slate">Injection Pen • Cold Chain 2–8°C</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded bg-stone-surface border border-border-architectural font-label text-label-sm">LN-4012F</span></td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">Sep 2027</span></td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <div class="inline-flex items-center border border-border-architectural rounded bg-page-canvas">
+                    <button type="button" onclick="stepQty(&#39;qty-3&#39;, -1)" aria-label="Decrease Lantus qty" class="px-2 py-0.5 text-ink-charcoal hover:bg-stone-surface">−</button>
+                    <span id="qty-3" class="px-2.5 py-0.5 font-label text-label-sm border-x border-border-architectural">24</span>
+                    <button type="button" onclick="stepQty(&#39;qty-3&#39;, 1)" aria-label="Increase Lantus qty" class="px-2 py-0.5 text-ink-charcoal hover:bg-stone-surface">+</button>
+                  </div>
+                </td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">In-Stock</span></td>
+                <td class="py-gutter-sm px-gutter-md text-muted-slate">27 Dec 2026</td>
+                <td class="py-gutter-sm px-gutter-md text-right whitespace-nowrap">
+                  <button type="button" onclick="showStockToast(&#39;Lantus batch updated.&#39;)" class="px-2 py-1 rounded bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal hover:bg-primary-tint">Update</button>
+                  <button type="button" onclick="deleteBatch(this)" aria-label="Delete Lantus batch" class="p-1 rounded hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta ml-1"><span class="material-symbols-outlined text-label-md" aria-hidden="true">delete</span></button>
+                </td>
+              </tr>
+
+              <!-- Row 4: Amber 1-3m Expiry -->
+              <tr class="hover:bg-stone-surface/60">
+                <td class="py-gutter-sm px-gutter-sm"><input type="checkbox" aria-label="Select Shelcal 500" class="rounded border-border-architectural text-primary focus:ring-primary"></td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="font-label text-label-md text-ink-charcoal block">Shelcal 500 Tablet • 500mg</span>
+                  <span class="font-body text-[12px] text-muted-slate">Tablet • Strip of 15</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded bg-stone-surface border border-border-architectural font-label text-label-sm">SH-8821B</span></td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-amber-tint text-on-amber-tint font-label text-label-sm">Mar 2027</span></td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <div class="inline-flex items-center border border-border-architectural rounded bg-page-canvas">
+                    <button type="button" onclick="stepQty(&#39;qty-4&#39;, -1)" aria-label="Decrease Shelcal qty" class="px-2 py-0.5 text-ink-charcoal hover:bg-stone-surface">−</button>
+                    <span id="qty-4" class="px-2.5 py-0.5 font-label text-label-sm border-x border-border-architectural">32</span>
+                    <button type="button" onclick="stepQty(&#39;qty-4&#39;, 1)" aria-label="Increase Shelcal qty" class="px-2 py-0.5 text-ink-charcoal hover:bg-stone-surface">+</button>
+                  </div>
+                </td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">In-Stock</span></td>
+                <td class="py-gutter-sm px-gutter-md text-muted-slate">26 Dec 2026</td>
+                <td class="py-gutter-sm px-gutter-md text-right whitespace-nowrap">
+                  <button type="button" onclick="showStockToast(&#39;Shelcal batch updated.&#39;)" class="px-2 py-1 rounded bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal hover:bg-primary-tint">Update</button>
+                  <button type="button" onclick="deleteBatch(this)" aria-label="Delete Shelcal batch" class="p-1 rounded hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta ml-1"><span class="material-symbols-outlined text-label-md" aria-hidden="true">delete</span></button>
+                </td>
+              </tr>
+
+              <!-- Row 5: Out-of-Stock -->
+              <tr class="hover:bg-stone-surface/60">
+                <td class="py-gutter-sm px-gutter-sm"><input type="checkbox" aria-label="Select Telma 40" class="rounded border-border-architectural text-primary focus:ring-primary"></td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="font-label text-label-md text-ink-charcoal block">Telma 40 Tablet • 40mg</span>
+                  <span class="font-body text-[12px] text-muted-slate">Tablet • Strip of 15</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded bg-stone-surface border border-border-architectural font-label text-label-sm">TL-3091K</span></td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">Aug 2027</span></td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <div class="inline-flex items-center border border-border-architectural rounded bg-page-canvas">
+                    <button type="button" onclick="stepQty(&#39;qty-6&#39;, -1)" aria-label="Decrease Telma qty" class="px-2 py-0.5 text-ink-charcoal hover:bg-stone-surface">−</button>
+                    <span id="qty-6" class="px-2.5 py-0.5 font-label text-label-sm border-x border-border-architectural">0</span>
+                    <button type="button" onclick="stepQty(&#39;qty-6&#39;, 1)" aria-label="Increase Telma qty" class="px-2 py-0.5 text-ink-charcoal hover:bg-stone-surface">+</button>
+                  </div>
+                </td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-2 py-0.5 rounded-full bg-terracotta-tint text-on-terracotta-tint font-label text-label-sm">Out-of-Stock</span></td>
+                <td class="py-gutter-sm px-gutter-md text-muted-slate">25 Dec 2026</td>
+                <td class="py-gutter-sm px-gutter-md text-right whitespace-nowrap">
+                  <button type="button" onclick="showStockToast(&#39;Telma batch updated.&#39;)" class="px-2 py-1 rounded bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal hover:bg-primary-tint">Update</button>
+                  <button type="button" onclick="deleteBatch(this)" aria-label="Delete Telma batch" class="p-1 rounded hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta ml-1"><span class="material-symbols-outlined text-label-md" aria-hidden="true">delete</span></button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BOTTOM AUDIT STRIP: RECENT STOCK ADJUSTMENTS LOG + COLD-CHAIN WIDGET -->
+      <section id="audit-log" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Recent Stock Adjustments Log (8 cols) -->
+        <article class="lg:col-span-8 bg-card-surface border border-border-architectural rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-border-architectural">
+            <h2 class="font-headline text-headline-sm text-ink-charcoal" data-design-text-token="headline-sm">Recent Stock Adjustments Log</h2>
+            <span class="font-label text-label-sm text-muted-slate tabular-nums" data-design-text-token="label-sm">Last 3 entries</span>
+          </div>
+
+          <div class="divide-y divide-border-architectural font-body text-body-sm">
+            <div class="py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-2 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">Supplier Delivery</span>
+                <span class="font-label text-label-md text-ink-charcoal">Dolo 650mg (+120 strips)</span>
+              </div>
+              <span class="font-label text-label-sm text-muted-slate tabular-nums">Arvind Mehta • 11:42 AM</span>
+            </div>
+
+            <div class="py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-2 py-0.5 rounded-full bg-terracotta-tint text-on-terracotta-tint font-label text-label-sm">Damaged Return</span>
+                <span class="font-label text-label-md text-ink-charcoal">Pan-D Capsule (-2 strips)</span>
+              </div>
+              <span class="font-label text-label-sm text-muted-slate tabular-nums">Priya Nair • 10:15 AM</span>
+            </div>
+
+            <div class="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-2 py-0.5 rounded-full bg-cerulean-tint text-on-cerulean-tint font-label text-label-sm">Counter Reconciliation</span>
+                <span class="font-label text-label-md text-ink-charcoal">Lantus SoloStar (+18 pens)</span>
+              </div>
+              <span class="font-label text-label-sm text-muted-slate tabular-nums">Dr. R. K. Verma • 09:05 AM</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cold-Chain Fridge Temperature Mini Widget (4 cols, Cerulean Card) -->
+        <article id="cold-chain-widget" class="lg:col-span-4 bg-cerulean-tint border border-cerulean-blue/30 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-cerulean-blue" aria-hidden="true">ac_unit</span>
+              <h2 class="font-headline text-headline-sm text-on-cerulean-tint" data-design-text-token="headline-sm">Cold-Chain Fridges</h2>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm text-primary" data-design-text-token="label-sm">2°C–8°C Range</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="bg-card-surface border border-border-architectural rounded-lg p-gutter-sm">
+              <span class="font-label text-label-sm text-muted-slate block" data-design-text-token="label-sm">Fridge 1</span>
+              <span class="font-kpi text-headline-md text-ink-charcoal tabular-nums" data-design-text-token="headline-md">4.1°C</span>
+              <span class="font-label text-label-sm text-primary block" data-design-text-token="label-sm">OK • Logged</span>
+            </div>
+            <div class="bg-card-surface border border-border-architectural rounded-lg p-gutter-sm">
+              <span class="font-label text-label-sm text-muted-slate block" data-design-text-token="label-sm">Fridge 2</span>
+              <span class="font-kpi text-headline-md text-ink-charcoal tabular-nums" data-design-text-token="headline-md">3.8°C</span>
+              <span class="font-label text-label-sm text-primary block" data-design-text-token="label-sm">OK • Logged</span>
+            </div>
+          </div>
+
+          <span class="font-body text-[12px] text-on-cerulean-tint tabular-nums">Auto-sensor sync every 15 mins • Backup UPS active</span>
+        </article>
+
+      </section>
+
+      <div id="stock-toast" hidden class="fixed bottom-5 right-5 bg-forest-pine text-on-forest-pine border border-primary/40 rounded-lg px-gutter-md py-2.5 font-label text-label-sm z-50" role="status"></div>
+
+    </main>
+  </div>
+
+  <script>
+    function selectTab(btn) {
+      var tabs = document.querySelectorAll('.status-tab');
+      tabs.forEach(function(t) {
+        t.classList.remove('border-2', 'border-primary');
+        t.classList.add('border', 'border-border-architectural');
+      });
+      btn.classList.remove('border', 'border-border-architectural');
+      btn.classList.add('border-2', 'border-primary');
+    }
+
+    function stepQty(id, delta) {
+      var el = document.getElementById(id);
+      var current = parseInt(el.textContent, 10) || 0;
+      var next = Math.max(0, current + delta);
+      el.textContent = String(next);
+    }
+
+    function markWeeklyDone() {
+      var badge = document.getElementById('weekly-audit-badge');
+      var dateEl = document.getElementById('weekly-last-updated');
+      var btn = document.getElementById('mark-weekly-btn');
+      badge.textContent = 'Weekly Audit Status: Completed';
+      badge.className = 'px-2 py-0.5 rounded-full bg-primary-tint border border-primary/30 font-label text-label-sm text-on-primary-tint';
+      dateEl.textContent = '30 Dec 2026';
+      btn.textContent = 'Completed for This Week';
+      showStockToast('Weekly stock audit marked as Completed.');
+    }
+
+    function deleteBatch(btn) {
+      var row = btn.closest('tr');
+      if (row) row.remove();
+      showStockToast('Batch record removed.');
+    }
+
+    function showStockToast(msg) {
+      var t = document.getElementById('stock-toast');
+      t.textContent = msg;
+      t.removeAttribute('hidden');
+      setTimeout(function() { t.setAttribute('hidden', ''); }, 2600);
+    }
+  </script>
+
+
+</body></html>

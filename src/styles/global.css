@@ -1,0 +1,271 @@
+/* Global Reset, Typography & Layout Primitives */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: var(--color-page-canvas);
+  color: var(--color-ink-charcoal);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-page-canvas);
+  color: var(--color-ink-charcoal);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--color-ink-charcoal);
+  letter-spacing: -0.025em;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* Typography Scale (Poppins + Geist) */
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.headline-lg {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.headline-md {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.headline-sm {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.33;
+  letter-spacing: -0.02em;
+}
+
+.kpi-lg {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.body-md {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.label-lg {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.label-md {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.38;
+}
+
+.label-sm {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.33;
+  letter-spacing: 0.01em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Container & Section Rhythm */
+.medora-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-x-desktop);
+}
+
+.medora-section {
+  padding-block: var(--space-16);
+}
+
+.medora-card {
+  background-color: var(--color-card-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.will-change-transform {
+  will-change: transform;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skeleton Shimmer (Flat subtle stone pulse) */
+@keyframes medora-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.medora-skeleton {
+  background-color: var(--color-stone-surface);
+  border-radius: var(--radius-sm);
+  animation: medora-pulse 1.5s ease-in-out infinite;
+}
+
+@media (max-width: 1024px) {
+  .medora-container {
+    padding-inline: var(--page-x-tablet);
+  }
+}
+
+@media (max-width: 768px) {
+  .medora-container {
+    padding-inline: var(--page-x-mobile);
+  }
+
+  .medora-section {
+    padding-block: var(--space-12);
+  }
+
+  .display-xl {
+    font-size: 32px;
+  }
+
+  .headline-lg {
+    font-size: 28px;
+  }
+
+  .headline-md {
+    font-size: 20px;
+  }
+
+  .headline-sm {
+    font-size: 16px;
+  }
+
+  .kpi-lg {
+    font-size: 24px;
+  }
+
+  .body-lg {
+    font-size: 16px;
+  }
+}
+
+@media (pointer: coarse) {
+  .medora-cursor {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .medora-cursor {
+    display: none !important;
+  }
+}

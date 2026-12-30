@@ -1,0 +1,62 @@
+[
+  {
+    "logId": "log_101",
+    "actor": "Dr. R. K. Verma",
+    "role": "SUPER_ADMIN",
+    "module": "Pricing",
+    "action": "UPDATE",
+    "entityId": "med_augmentin_625",
+    "summary": "Augmentin 625 Duo selling price updated from Rs 205.00 to Rs 198.00",
+    "timestamp": "2026-12-30T08:15:00Z"
+  },
+  {
+    "logId": "log_102",
+    "actor": "Arvind Mehta",
+    "role": "STAFF_EDITOR",
+    "module": "Inventory",
+    "action": "UPDATE",
+    "entityId": "bat_dolo_1",
+    "summary": "Supplier delivery logged: Dolo 650 Tablet (+120 strips, Batch DL-9482A)",
+    "timestamp": "2026-12-30T06:12:00Z"
+  },
+  {
+    "logId": "log_103",
+    "actor": "Priya Nair",
+    "role": "PHARMACIST",
+    "module": "Inventory",
+    "action": "UPDATE",
+    "entityId": "bat_aug_1",
+    "summary": "Counter dispensing reconciliation: Augmentin 625 Duo (-16 strips)",
+    "timestamp": "2026-12-30T05:48:00Z"
+  },
+  {
+    "logId": "log_104",
+    "actor": "Arvind Mehta",
+    "role": "STAFF_EDITOR",
+    "module": "Inventory",
+    "action": "UPDATE",
+    "entityId": "bat_lantus_1",
+    "summary": "Cold-chain batch verified: Lantus SoloStar Pen (+18 pens, Fridge #1 at 4.1C)",
+    "timestamp": "2026-12-30T05:05:00Z"
+  },
+  {
+    "logId": "log_105",
+    "actor": "Priya Nair",
+    "role": "PHARMACIST",
+    "module": "Page Builder",
+    "action": "PUBLISH",
+    "entityId": "sec_hero",
+    "summary": "Published bilingual English and Hindi hero section copy",
+    "timestamp": "2026-12-29T17:40:00Z"
+  },
+  {
+    "logId": "log_106",
+    "actor": "Dr. R. K. Verma",
+    "role": "SUPER_ADMIN",
+    "module": "Licences",
+    "action": "UPDATE",
+    "entityId": "lic_form20",
+    "summary": "Verified Form 20 & Form 21 public compliance registry timestamps",
+    "timestamp": "2026-12-24T14:10:00Z"
+  }
+]
