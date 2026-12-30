@@ -94,6 +94,30 @@ export const licenceService = {
     return this.update(licenceId, { publicVisible: !target.publicVisible });
   },
 
+  addInspection(licenceId, payload) {
+    const target = this.list().find((l) => l.licenceId === licenceId) || this.list()[0];
+    if (!target) return { ok: false };
+    const entry = {
+      inspectionId: `insp_${Date.now()}`,
+      date: payload.date || new Date().toISOString().slice(0, 10),
+      inspector: payload.inspector || 'Drugs Inspector (South Zone)',
+      result: payload.result || 'Passed',
+      reportName: payload.reportName || `Audit_${Date.now()}.pdf`,
+      nextAuditDate: payload.nextAuditDate || '2027-06-30'
+    };
+    const nextInspections = [entry, ...(Array.isArray(target.inspections) ? target.inspections : [])];
+    const res = this.update(target.licenceId, { inspections: nextInspections });
+    if (res.ok) {
+      auditService.log({
+        module: 'Licences',
+        action: 'CREATE',
+        entityId: entry.inspectionId,
+        summary: `Logged compliance inspection (${entry.result}) by ${entry.inspector}`
+      });
+    }
+    return { ok: res.ok, data: entry };
+  },
+
   remove(licenceId) {
     const target = this.list().find((l) => l.licenceId === licenceId);
     const res = storageAdapter.updateItems(

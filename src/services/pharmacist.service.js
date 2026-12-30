@@ -38,7 +38,7 @@ export const pharmacistService = {
     const item = {
       pharmacistId: `ph_${Date.now()}`,
       branchId: 'branch_gk2',
-      photoUrl: '/images/pharmacist_verma.jpg',
+      photoUrl: '/images/pharmacist-verma.png',
       languages: ['English', 'Hindi'],
       specializations: ['Prescription Verification'],
       isPrimaryPublic: false,

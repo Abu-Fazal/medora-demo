@@ -116,6 +116,16 @@ export default function LicencePdfModal({ licence, branch, onClose }) {
           )}
         </div>
 
+        {licence.documentPreviewUrl && licence.documentPreviewUrl.startsWith('data:image/') && (
+          <div className="rounded-lg border border-border-architectural overflow-hidden bg-card-surface">
+            <img
+              src={licence.documentPreviewUrl}
+              alt={`Uploaded scan for ${licence.title}`}
+              className="w-full max-h-[300px] object-contain bg-stone-surface"
+            />
+          </div>
+        )}
+
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border-architectural text-body-sm">
           <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-primary">
             <CheckCircle2 size={15} aria-hidden="true" />
