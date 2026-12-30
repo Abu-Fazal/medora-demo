@@ -1,0 +1,120 @@
+{
+  "version": "1.0.0",
+  "project": "medora-demo",
+  "workspaceJail": {
+    "enabled": true,
+    "allowArtifactDirectory": false
+  },
+  "blockGitAndGithub": {
+    "enabled": true,
+    "blockReadOnlyGit": true
+  },
+  "confirmAllCommands": {
+    "enabled": true
+  },
+  "confirmDeletes": {
+    "enabled": true
+  },
+  "protectGuardrails": {
+    "enabled": true,
+    "protectedPaths": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "GEMINI.md",
+      ".github/copilot-instructions.md",
+      ".agents/hooks.json",
+      ".agents/rules/",
+      ".claude/settings.json",
+      ".codex/hooks.json",
+      ".clinerules/hooks/",
+      ".githooks/",
+      "scripts/guardrails/"
+    ]
+  },
+  "protectSecrets": {
+    "enabled": true,
+    "blockedFileNames": [
+      ".env",
+      ".env.local",
+      ".env.development",
+      ".env.production",
+      ".env.test",
+      "credentials.json",
+      "service-account.json",
+      "id_rsa",
+      "id_ed25519"
+    ],
+    "allowedFileNames": [
+      ".env.example",
+      ".env.sample",
+      ".env.template"
+    ],
+    "blockedExtensions": [
+      ".pem",
+      ".key",
+      ".p12",
+      ".pfx",
+      ".jks"
+    ]
+  },
+  "frontendDemoOnly": {
+    "enabled": true,
+    "blockedExtensions": [
+      ".sql",
+      ".sqlite",
+      ".sqlite3",
+      ".db"
+    ],
+    "blockedPathSegments": [
+      "backend/",
+      "server/",
+      "prisma/",
+      "migrations/"
+    ],
+    "blockedFileNames": [
+      "dockerfile",
+      "docker-compose.yml",
+      "docker-compose.yaml",
+      "drizzle.config.ts",
+      "drizzle.config.js",
+      "ormconfig.json",
+      "server.js",
+      "server.ts",
+      "server.mjs",
+      "server.cjs"
+    ],
+    "blockedPackages": [
+      "express",
+      "fastify",
+      "koa",
+      "@hapi/hapi",
+      "@nestjs/core",
+      "@nestjs/common",
+      "prisma",
+      "@prisma/client",
+      "drizzle-orm",
+      "mongoose",
+      "mongodb",
+      "pg",
+      "mysql",
+      "mysql2",
+      "sqlite3",
+      "better-sqlite3",
+      "typeorm",
+      "sequelize",
+      "knex",
+      "firebase-admin",
+      "@supabase/supabase-js",
+      "ioredis",
+      "redis",
+      "bcrypt",
+      "bcryptjs",
+      "jsonwebtoken",
+      "passport"
+    ]
+  },
+  "demoQualityCheck": {
+    "enabled": true,
+    "checkOnStop": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/guardrails/guardrail.mjs --agent codex --event PreToolUse",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

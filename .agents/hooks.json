@@ -1,0 +1,24 @@
+{
+  "medora-guardrails": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../scripts/guardrails/guardrail.mjs --agent antigravity --event PreToolUse",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ../scripts/guardrails/guardrail.mjs --agent antigravity --event Stop",
+        "timeout": 15
+      }
+    ]
+  }
+}
