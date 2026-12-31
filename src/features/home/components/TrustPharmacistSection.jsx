@@ -2,8 +2,13 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { PUBLIC_ROUTES } from '../../../core/config/routes';
 import { formatDateDDMMMYYYY } from '../../../core/utils/formatters';
-import { ScrollReveal } from '../../../shared/animations';
-import { Badge, Button } from '../../../shared/ui';
+import {
+  ClipMediaReveal,
+  CropTextReveal,
+  CubertoButton,
+  ScrollStaggerGroup
+} from '../../../shared/animations';
+import { Badge } from '../../../shared/ui';
 
 export default function TrustPharmacistSection({ copy, branch, licences = [], primaryPharmacist }) {
   const form20 = licences.find((l) => l.formType === '20') || licences[0];
@@ -15,22 +20,33 @@ export default function TrustPharmacistSection({ copy, branch, licences = [], pr
       className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 py-12 lg:py-16 2xl:py-20"
     >
       <div className="mb-8">
-        <h2 className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal">
-          {copy?.heading || 'Why Patients Trust Medora'}
-        </h2>
-        <p className="font-body text-body-md text-muted-slate mt-1.5">
-          {copy?.subheading ||
-            'Transparent statutory licensing paired with direct access to our registered clinical pharmacist.'}
-        </p>
+        <CropTextReveal
+          as="h2"
+          variant="heading"
+          text={copy?.heading || 'Why Patients Trust Medora'}
+          className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal"
+        />
+        <CropTextReveal
+          as="p"
+          variant="paragraph"
+          delay={0.14}
+          text={
+            copy?.subheading ||
+            'Transparent statutory licensing paired with direct access to our registered clinical pharmacist.'
+          }
+          className="font-body text-body-md text-muted-slate mt-1.5"
+        />
       </div>
 
-      <ScrollReveal
+      <ScrollStaggerGroup
         selector=".trust-card"
-        stagger={0.1}
+        y={56}
+        duration={1.65}
+        stagger={0.14}
         className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch"
       >
         {/* Left: Framed Drug Licence Verification Preview Card */}
-        <div className="trust-card bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 lg:p-8 flex flex-col justify-between gap-6 min-w-0">
+        <div className="trust-card cb-bento-card bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-5 sm:p-6 lg:p-8 flex flex-col justify-between gap-6 min-w-0">
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-architectural pb-4">
               <div className="flex items-center gap-2">
@@ -39,7 +55,9 @@ export default function TrustPharmacistSection({ copy, branch, licences = [], pr
                   Drug Licence Verification
                 </span>
               </div>
-              <Badge variant="primary">Active · Verified</Badge>
+              <Badge variant="primary" dot>
+                Active · Verified
+              </Badge>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-stone-surface border border-border-architectural rounded-lg p-4">
@@ -80,10 +98,14 @@ export default function TrustPharmacistSection({ copy, branch, licences = [], pr
           <div className="pt-4 border-t border-border-architectural flex flex-wrap items-center justify-between gap-3">
             <Link
               to={PUBLIC_ROUTES.LICENCES}
-              className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline"
+              className="group inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline"
             >
               <span>Inspect Full Licence Details</span>
-              <ArrowRight size={16} aria-hidden="true" />
+              <ArrowRight
+                size={16}
+                aria-hidden="true"
+                className="transition-transform duration-500 ease-out group-hover:translate-x-1"
+              />
             </Link>
             <span className="font-label text-label-sm text-muted-slate">Public Record</span>
           </div>
@@ -92,20 +114,18 @@ export default function TrustPharmacistSection({ copy, branch, licences = [], pr
         {/* Right: Lead Pharmacist Portrait Card */}
         <div
           id="pharmacist"
-          className="trust-card bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 lg:p-8 flex flex-col justify-between gap-6 min-w-0"
+          className="trust-card cb-bento-card bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-5 sm:p-6 lg:p-8 flex flex-col justify-between gap-6 min-w-0"
         >
           <div className="flex flex-col sm:flex-row items-start gap-5">
-            <img
+            <ClipMediaReveal
               src={primaryPharmacist?.photoUrl || '/images/pharmacist-verma.png'}
+              fallbackSrc="/images/pharmacist-verma.png"
               alt={`${primaryPharmacist?.name || 'Dr. Rajesh Verma'}, Lead Pharmacist at Medora Apothecary`}
+              delay={0.12}
+              enableParallax={false}
               loading="lazy"
               data-cursor="PROFILE"
-              onError={(e) => {
-                if (e.currentTarget.getAttribute('src') !== '/images/pharmacist-verma.png') {
-                  e.currentTarget.src = '/images/pharmacist-verma.png';
-                }
-              }}
-              className="w-24 h-24 sm:w-28 sm:h-28 rounded-lg object-cover border border-border-architectural shrink-0 bg-stone-surface"
+              className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl border border-border-architectural shrink-0 bg-stone-surface"
             />
             <div className="flex flex-col gap-1.5 min-w-0 flex-1">
               <Badge variant="cerulean" className="self-start">
@@ -150,13 +170,18 @@ export default function TrustPharmacistSection({ copy, branch, licences = [], pr
           </div>
 
           <div className="pt-4 border-t border-border-architectural flex flex-wrap items-center justify-between gap-4">
-            <Button as={Link} to={PUBLIC_ROUTES.PHARMACIST} variant="secondary" size="md">
+            <CubertoButton
+              as={Link}
+              to={PUBLIC_ROUTES.PHARMACIST}
+              variant="forest"
+              className="px-4 py-2.5 text-label-md"
+            >
               Meet Our Pharmacist
-            </Button>
+            </CubertoButton>
             <span className="font-label text-label-sm text-muted-slate">Walk-in &amp; Tele-desk</span>
           </div>
         </div>
-      </ScrollReveal>
+      </ScrollStaggerGroup>
     </section>
   );
 }

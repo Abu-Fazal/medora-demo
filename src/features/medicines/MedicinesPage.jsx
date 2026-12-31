@@ -15,7 +15,7 @@ import { paginate } from '../../core/algorithms/pagination.algo';
 import { debounce } from '../../core/utils/debounce';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { inventoryService, medicineService, storeService } from '../../services';
-import { PageTransition, TextMaskReveal } from '../../shared/animations';
+import { CardReveal, CropTextReveal, CubertoButton, PageTransition } from '../../shared/animations';
 import { Button, Drawer, EmptyState } from '../../shared/ui';
 import CatalogFilterSidebar from './components/CatalogFilterSidebar';
 import CatalogGridView from './components/CatalogGridView';
@@ -300,17 +300,25 @@ export default function MedicinesPage() {
 
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="min-w-0 flex-1">
-                <TextMaskReveal immediate>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h1 className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.18] text-ink-charcoal">
-                      Medicine &amp; Live Stock Catalog
-                    </h1>
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-tint text-on-primary-tint border border-primary/20 font-label text-label-sm tabular-nums shrink-0">
-                      <span className="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true" />
-                      <span>Stock synced live · {allPublicMedicines.length} SKUs</span>
+                <div className="flex flex-wrap items-center gap-3">
+                  <CropTextReveal
+                    as="h1"
+                    variant="heading"
+                    immediate
+                    delay={0.04}
+                    text="Medicine & Live Stock Catalog"
+                    accentPhrase="Live Stock"
+                    accentClassName="text-primary"
+                    className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.18] font-bold tracking-[-0.025em] text-ink-charcoal"
+                  />
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-tint text-on-primary-tint border border-primary/20 font-label text-label-sm tabular-nums shrink-0">
+                    <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-60" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
                     </span>
-                  </div>
-                </TextMaskReveal>
+                    <span>Stock synced live · {allPublicMedicines.length} SKUs</span>
+                  </span>
+                </div>
               </div>
 
               {/* Grid vs Compact Table Toggle */}
@@ -349,44 +357,48 @@ export default function MedicinesPage() {
             </div>
 
             {/* Omnibox Search Bar (Inverted-Index + 120ms Debounce) */}
-            <form
-              onSubmit={handleSearchSubmit}
-              className="flex flex-col sm:flex-row sm:items-center bg-card-surface border border-border-architectural rounded-lg p-2 sm:p-1.5 sm:pl-4 gap-2 focus-within:border-primary focus-within:shadow-focus transition-all max-w-3xl"
-            >
-              <div className="flex items-center gap-2 flex-1 min-w-0 px-1 sm:px-0">
-                <Search size={18} className="text-muted-slate shrink-0" aria-hidden="true" />
-                <input
-                  id="catalog-search-input"
-                  type="search"
-                  value={inputQuery}
-                  onChange={(e) => handleQueryChange(e.target.value)}
-                  aria-label="Search by Brand Name, Salt Composition, or Manufacturer"
-                  placeholder="Search by Brand Name, Salt Composition, or Manufacturer (e.g. Amoxycillin, GSK, Lantus)..."
-                  className="w-full min-w-0 border-0 bg-transparent text-ink-charcoal placeholder:text-muted-slate font-body text-[14px] sm:text-body-md focus:outline-none py-1.5"
-                />
-                {inputQuery && (
-                  <button
-                    type="button"
-                    aria-label="Clear catalog search"
-                    onClick={() => {
-                      scheduleSearch.cancel();
-                      setInputQuery('');
-                      setDebouncedQuery('');
-                      setPage(1);
-                    }}
-                    className="p-1.5 text-muted-slate hover:text-ink-charcoal bg-transparent border-0 cursor-pointer shrink-0"
-                  >
-                    <X size={15} />
-                  </button>
-                )}
-              </div>
-              <button
-                type="submit"
-                className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-lg transition-colors duration-state-change cursor-pointer border-0"
+            <CardReveal immediate delay={0.18} y={26} duration={1.25} className="w-full max-w-3xl">
+              <form
+                onSubmit={handleSearchSubmit}
+                className="flex flex-col sm:flex-row sm:items-center bg-card-surface border border-border-architectural hover:border-primary/60 rounded-xl p-2 sm:p-1.5 sm:pl-4 gap-2 focus-within:border-primary focus-within:shadow-focus transition-all"
               >
-                Filter Catalog
-              </button>
-            </form>
+                <div className="flex items-center gap-2 flex-1 min-w-0 px-1 sm:px-0">
+                  <Search size={18} className="text-muted-slate shrink-0" aria-hidden="true" />
+                  <input
+                    id="catalog-search-input"
+                    type="search"
+                    value={inputQuery}
+                    onChange={(e) => handleQueryChange(e.target.value)}
+                    aria-label="Search by Brand Name, Salt Composition, or Manufacturer"
+                    placeholder="Search by Brand Name, Salt Composition, or Manufacturer (e.g. Amoxycillin, GSK, Lantus)..."
+                    className="w-full min-w-0 border-0 bg-transparent text-ink-charcoal placeholder:text-muted-slate font-body text-[14px] sm:text-body-md focus:outline-none py-1.5"
+                  />
+                  {inputQuery && (
+                    <button
+                      type="button"
+                      aria-label="Clear catalog search"
+                      onClick={() => {
+                        scheduleSearch.cancel();
+                        setInputQuery('');
+                        setDebouncedQuery('');
+                        setPage(1);
+                      }}
+                      className="p-1.5 text-muted-slate hover:text-ink-charcoal bg-transparent border-0 cursor-pointer shrink-0"
+                    >
+                      <X size={15} />
+                    </button>
+                  )}
+                </div>
+                <CubertoButton
+                  type="submit"
+                  variant="accent"
+                  icon={<Search size={15} aria-hidden="true" />}
+                  className="w-full sm:w-auto shrink-0 px-5 py-2.5 text-label-md"
+                >
+                  Filter Catalog
+                </CubertoButton>
+              </form>
+            </CardReveal>
           </div>
         </section>
 
@@ -399,16 +411,18 @@ export default function MedicinesPage() {
               className="hidden lg:block w-[280px] xl:w-[296px] shrink-0 sticky top-[92px] bg-card-surface border border-border-architectural rounded-xl p-6 max-h-[calc(100vh-112px)] overflow-y-auto"
               data-lenis-prevent
             >
-              <CatalogFilterSidebar
-                filters={filters}
-                onToggleFacet={handleToggleFacet}
-                onResetAll={handleResetAll}
-                facetCounts={facetCounts}
-                categories={categories}
-                manufacturers={manufacturers}
-                dosageForms={dosageForms}
-                activeFilterCount={activeFilterCount}
-              />
+              <CardReveal immediate delay={0.22} y={24} duration={1.25}>
+                <CatalogFilterSidebar
+                  filters={filters}
+                  onToggleFacet={handleToggleFacet}
+                  onResetAll={handleResetAll}
+                  facetCounts={facetCounts}
+                  categories={categories}
+                  manufacturers={manufacturers}
+                  dosageForms={dosageForms}
+                  activeFilterCount={activeFilterCount}
+                />
+              </CardReveal>
             </aside>
 
             {/* Fluid Right Catalog Column */}
@@ -508,19 +522,21 @@ export default function MedicinesPage() {
               )}
 
               {/* Low-Stock & On-Request Policy Strip */}
-              <div className="bg-amber-tint border border-border-architectural rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-start sm:items-center gap-2.5">
-                  <Info size={18} className="text-on-amber-tint shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-                  <p className="font-body text-body-sm text-on-amber-tint leading-relaxed">
-                    <strong>Low-Stock &amp; On-Request Policy:</strong> Items marked{' '}
-                    <em>On Request</em> are sourced directly from authorized C&amp;F distributors
-                    within 24 hours after Rx verification.
-                  </p>
+              <CardReveal y={32} duration={1.25}>
+                <div className="bg-amber-tint border border-border-architectural rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-start sm:items-center gap-2.5">
+                    <Info size={18} className="text-on-amber-tint shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+                    <p className="font-body text-body-sm text-on-amber-tint leading-relaxed">
+                      <strong>Low-Stock &amp; On-Request Policy:</strong> Items marked{' '}
+                      <em>On Request</em> are sourced directly from authorized C&amp;F distributors
+                      within 24 hours after Rx verification.
+                    </p>
+                  </div>
+                  <span className="font-label text-label-sm font-semibold text-on-amber-tint tabular-nums shrink-0">
+                    {stockSummary.lowStock || 0} Low-Stock Alert{stockSummary.lowStock === 1 ? '' : 's'}
+                  </span>
                 </div>
-                <span className="font-label text-label-sm font-semibold text-on-amber-tint tabular-nums shrink-0">
-                  {stockSummary.lowStock || 0} Low-Stock Alert{stockSummary.lowStock === 1 ? '' : 's'}
-                </span>
-              </div>
+              </CardReveal>
 
               {/* Pagination Controls */}
               {paged.totalItems > 0 && (

@@ -7,7 +7,12 @@ import { PUBLIC_ROUTES } from '../../core/config/routes';
 import { formatDateDDMMMYYYY } from '../../core/utils/formatters';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { authService, licenceService, storeService } from '../../services';
-import { PageTransition, TextMaskReveal } from '../../shared/animations';
+import {
+  AdminStaggerGrid,
+  AdminStaggerItem,
+  PageTransition,
+  TextMaskReveal
+} from '../../shared/animations';
 import { Button, EmptyState, Modal, RoleAccessBanner } from '../../shared/ui';
 import LicencePdfModal from './components/LicencePdfModal';
 import LicenceUploadDropzone from './components/admin/LicenceUploadDropzone';
@@ -367,28 +372,31 @@ export default function AdminLicencesPage() {
             />
           </div>
         ) : (
-          <section
+          <AdminStaggerGrid
+            as="section"
+            stagger={0.05}
             aria-label="Managed Licences"
             className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6"
           >
             {visibleLicences.map((lic) => (
-              <LicenceCrudCard
-                key={lic.licenceId}
-                licence={lic}
-                onTogglePublic={handleTogglePublic}
-                onPreview={setPreviewLicence}
-                onEdit={handleOpenEdit}
-                onReplaceDocument={handleAttachDocument}
-                onDelete={(target) => {
-                  if (!canDeleteLicences) {
-                    toast.error('Only Super Admin can delete statutory licences.');
-                    return;
-                  }
-                  setDeleteTarget(target);
-                }}
-              />
+              <AdminStaggerItem key={lic.licenceId} className="flex">
+                <LicenceCrudCard
+                  licence={lic}
+                  onTogglePublic={handleTogglePublic}
+                  onPreview={setPreviewLicence}
+                  onEdit={handleOpenEdit}
+                  onReplaceDocument={handleAttachDocument}
+                  onDelete={(target) => {
+                    if (!canDeleteLicences) {
+                      toast.error('Only Super Admin can delete statutory licences.');
+                      return;
+                    }
+                    setDeleteTarget(target);
+                  }}
+                />
+              </AdminStaggerItem>
             ))}
-          </section>
+          </AdminStaggerGrid>
         )}
 
         {/* 5. Compliance Inspection History Table */}

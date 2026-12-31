@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarDays, Expand, MessageSquare, Snowflake, Users } from 'lucide-react';
 import { PUBLIC_ROUTES } from '../../../core/config/routes';
-import { MagneticButton, ParallaxFrame, ScrollReveal } from '../../../shared/animations';
+import { CardReveal, ClipMediaReveal, CropTextReveal, CubertoButton } from '../../../shared/animations';
 import { Modal } from '../../../shared/ui';
 
 const DEFAULT_HOURS = [
@@ -64,43 +64,44 @@ export default function HoursAndStorefrontSection({ branch }) {
       aria-label="Weekly Operating Hours and Storefront Photo"
       className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 pb-14 lg:pb-20"
     >
-      <ScrollReveal
-        selector=".location-bottom-card"
-        stagger={0.08}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
-      >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
         {/* Left: Weekly Operating Hours Table (7 cols) */}
-        <div className="location-bottom-card lg:col-span-7 bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 lg:p-8 flex flex-col justify-between min-w-0">
-          <div>
-            <div className="flex flex-wrap items-start sm:items-center justify-between gap-3 pb-4 border-b border-border-architectural mb-4">
-              <div>
-                <h2 className="font-display text-[24px] sm:text-[30px] lg:text-headline-lg text-ink-charcoal leading-tight">
-                  Weekly Operating Hours
-                </h2>
-                <p className="font-body text-body-sm text-muted-slate mt-1">
-                  Licensed pharmacist on duty during all open hours.
-                </p>
+        <CardReveal y={48} duration={1.5} className="lg:col-span-7 flex min-w-0">
+          <div className="w-full bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 lg:p-8 flex flex-col justify-between min-w-0">
+            <div>
+              <div className="flex flex-wrap items-start sm:items-center justify-between gap-3 pb-4 border-b border-border-architectural mb-4">
+                <div>
+                  <CropTextReveal
+                    as="h2"
+                    text="Weekly Operating Hours"
+                    accentPhrase="Operating Hours"
+                    accentClassName="text-primary"
+                    className="font-display text-[24px] sm:text-[30px] lg:text-headline-lg text-ink-charcoal leading-tight"
+                  />
+                  <p className="font-body text-body-sm text-muted-slate mt-1">
+                    Licensed pharmacist on duty during all open hours.
+                  </p>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm font-semibold shrink-0">
+                  {openEveryDay ? 'Open 365 Days' : 'Scheduled Weekly Hours'}
+                </span>
               </div>
-              <span className="px-3 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm font-semibold shrink-0">
-                {openEveryDay ? 'Open 365 Days' : 'Scheduled Weekly Hours'}
-              </span>
-            </div>
 
-            <div className="divide-y divide-border-architectural" role="list" aria-label="Operating hours by day">
-              {hours.map((row) => {
-                const isToday = row.day?.toLowerCase() === todayName.toLowerCase();
-                const rangeText = row.closed
-                  ? 'Closed'
-                  : `${formatTime12h(row.open)} – ${formatTime12h(row.close)}`;
+              <div className="divide-y divide-border-architectural" role="list" aria-label="Operating hours by day">
+                {hours.map((row) => {
+                  const isToday = row.day?.toLowerCase() === todayName.toLowerCase();
+                  const rangeText = row.closed
+                    ? 'Closed'
+                    : `${formatTime12h(row.open)} – ${formatTime12h(row.close)}`;
 
-                return (
-                  <div
-                    key={row.day}
-                    role="listitem"
-                    className={`py-3 px-3 flex flex-wrap items-center justify-between gap-2 transition-colors ${
-                      isToday ? 'rounded-lg bg-primary-tint my-1 border border-primary/20' : ''
-                    }`}
-                  >
+                  return (
+                    <div
+                      key={row.day}
+                      role="listitem"
+                      className={`py-3 px-3 flex flex-wrap items-center justify-between gap-2 transition-colors ${
+                        isToday ? 'rounded-lg bg-primary-tint my-1 border border-primary/20' : 'adm-row'
+                      }`}
+                    >
                     <div className="flex items-center gap-2.5">
                       <span
                         className={`font-label text-label-md ${
@@ -155,15 +156,17 @@ export default function HoursAndStorefrontSection({ branch }) {
             )}
           </div>
         </div>
+        </CardReveal>
 
         {/* Right: Storefront Photo Card (5 cols) */}
-        <article className="location-bottom-card lg:col-span-5 bg-card-surface border border-border-architectural rounded-xl overflow-hidden flex flex-col min-w-0">
+        <CardReveal delay={0.1} y={48} duration={1.5} className="lg:col-span-5 flex min-w-0">
+        <article className="cb-bento-card w-full bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl overflow-hidden flex flex-col min-w-0">
           <div className="relative aspect-[16/10] bg-stone-surface border-b border-border-architectural group">
-            <ParallaxFrame
+            <ClipMediaReveal
               src={primaryPhoto}
               fallbackSrc="/images/storefront-exterior.png"
               alt={`${branch?.name || 'Medora Apothecary'} green and pine storefront exterior`}
-              speed={10}
+              parallaxSpeed={8}
               className="w-full h-full"
             />
 
@@ -192,18 +195,19 @@ export default function HoursAndStorefrontSection({ branch }) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-border-architectural">
-              <MagneticButton
+              <CubertoButton
                 as={Link}
                 to={PUBLIC_ROUTES.CONTACT}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-md font-semibold transition-colors duration-state-change"
+                variant="accent"
+                icon={<MessageSquare size={15} aria-hidden="true" />}
+                className="px-4 py-2.5 text-label-md"
               >
-                <MessageSquare size={15} aria-hidden="true" />
-                <span>Message Store Desk</span>
-              </MagneticButton>
+                Message Store Desk
+              </CubertoButton>
 
               <Link
                 to={PUBLIC_ROUTES.PHARMACIST}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-stone-surface border border-border-architectural hover:bg-page-canvas text-ink-charcoal font-label text-label-md font-semibold transition-colors duration-state-change"
+                className="adm-press inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-stone-surface border border-border-architectural hover:bg-page-canvas hover:border-primary/40 text-ink-charcoal font-label text-label-md font-semibold"
               >
                 <Users size={15} className="text-primary" aria-hidden="true" />
                 <span>Meet Duty Pharmacists</span>
@@ -211,7 +215,8 @@ export default function HoursAndStorefrontSection({ branch }) {
             </div>
           </div>
         </article>
-      </ScrollReveal>
+        </CardReveal>
+      </div>
 
       {/* Full-Resolution Storefront Lightbox Modal */}
       <Modal

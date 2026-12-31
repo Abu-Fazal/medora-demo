@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import toast from 'react-hot-toast';
 import { ArrowRight, Building2, CalendarClock, Check, CircleCheck } from 'lucide-react';
 import { ADMIN_ROUTES } from '../../../core/config/routes';
 import { inventoryService } from '../../../services';
-import { TextMaskReveal } from '../../../shared/animations';
+import { ADMIN_MOTION, TextMaskReveal } from '../../../shared/animations';
 
 const TIMEFRAMES = [
   { key: 'today', label: 'Today' },
@@ -69,9 +70,9 @@ export default function DashboardHeaderBar({
 
         <Link
           to={ADMIN_ROUTES.STORE_PROFILE}
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal hover:bg-page-canvas transition-colors shrink-0"
+          className="adm-press group inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-surface border border-border-architectural hover:border-primary/50 font-label text-label-sm text-ink-charcoal hover:bg-page-canvas shrink-0"
         >
-          <Building2 size={14} className="text-primary shrink-0" aria-hidden="true" />
+          <Building2 size={14} className="adm-icon text-primary shrink-0" aria-hidden="true" />
           <span>{branch?.shortName || 'Greater Kailash II (Main)'}</span>
           <span
             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${
@@ -81,7 +82,7 @@ export default function DashboardHeaderBar({
             }`}
           >
             <span
-              className={`w-1.5 h-1.5 rounded-full ${isOpen ? 'bg-primary' : 'bg-accent-terracotta'}`}
+              className={`w-1.5 h-1.5 rounded-full ${isOpen ? 'bg-primary animate-pulse' : 'bg-accent-terracotta'}`}
               aria-hidden="true"
             />
             {isOpen ? 'Active Branch' : 'Paused'}
@@ -132,7 +133,7 @@ export default function DashboardHeaderBar({
             <button
               type="button"
               onClick={handleMarkWeeklyAuditDone}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-card-surface border border-border-architectural text-ink-charcoal hover:bg-stone-surface font-label text-label-sm font-semibold cursor-pointer transition-colors"
+              className="adm-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-card-surface border border-border-architectural hover:border-primary/50 text-ink-charcoal hover:bg-stone-surface font-label text-label-sm font-semibold cursor-pointer"
             >
               <Check size={14} className="text-primary" aria-hidden="true" />
               <span>Mark Audit Done</span>
@@ -140,10 +141,10 @@ export default function DashboardHeaderBar({
           )}
           <Link
             to={ADMIN_ROUTES.INVENTORY}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-sm font-semibold transition-colors"
+            className="adm-press group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-sm font-semibold"
           >
             <span>Update Stock Now</span>
-            <ArrowRight size={14} aria-hidden="true" />
+            <ArrowRight size={14} aria-hidden="true" className="adm-arrow" />
           </Link>
         </div>
       </section>
@@ -174,13 +175,21 @@ export default function DashboardHeaderBar({
                 type="button"
                 aria-pressed={active}
                 onClick={() => onTimeframeChange(item.key)}
-                className={`px-3.5 py-1.5 rounded font-label text-label-sm font-semibold border-0 cursor-pointer transition-colors ${
+                className={`relative px-3.5 py-1.5 rounded font-label text-label-sm font-semibold border-0 cursor-pointer transition-colors duration-150 ${
                   active
-                    ? 'bg-primary text-on-primary'
+                    ? 'text-on-primary'
                     : 'bg-transparent text-muted-slate hover:text-ink-charcoal hover:bg-stone-surface'
                 }`}
               >
-                {item.label}
+                {active && (
+                  <motion.span
+                    layoutId="dashboard-timeframe-pill"
+                    transition={ADMIN_MOTION.springPill}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded bg-primary pointer-events-none"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
               </button>
             );
           })}

@@ -9,7 +9,12 @@ import {
   Thermometer
 } from 'lucide-react';
 import { storeService } from '../../../services';
-import { MagneticButton, ScrollReveal } from '../../../shared/animations';
+import {
+  CardReveal,
+  CropTextReveal,
+  CubertoButton,
+  ScrollStaggerGroup
+} from '../../../shared/animations';
 import { Button, Input, Modal } from '../../../shared/ui';
 
 export default function ColdChainAuditSection({ branch }) {
@@ -41,8 +46,9 @@ export default function ColdChainAuditSection({ branch }) {
       return;
     }
     const res = storeService.submitInquiry({
+      branchId: branch?.branchId || 'branch_gk2',
       fullName: form.fullName.trim(),
-      phone: form.phone.trim(),
+      contact: form.phone.trim(),
       topic: `Compliance Report: ${form.issueType}`,
       message: form.details.trim()
     });
@@ -58,13 +64,19 @@ export default function ColdChainAuditSection({ branch }) {
       className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 pb-12 lg:pb-16 2xl:pb-20 flex flex-col gap-8"
     >
       {/* 3-Card Cold-Chain & Anti-Counterfeit Audit Strip */}
-      <ScrollReveal
+      <ScrollStaggerGroup
         selector=".audit-card"
-        stagger={0.08}
+        y={52}
+        duration={1.55}
+        stagger={0.1}
         className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
       >
-        <div className="audit-card bg-card-surface border border-border-architectural rounded-xl p-6 flex flex-col gap-2.5">
-          <QrCode size={22} className="text-primary" aria-hidden="true" />
+        <div className="audit-card cb-bento-card group bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-6 flex flex-col gap-2.5">
+          <QrCode
+            size={22}
+            className="text-primary transition-transform duration-500 ease-out group-hover:scale-110"
+            aria-hidden="true"
+          />
           <h3 className="font-display text-headline-sm text-ink-charcoal">Batch Traceability</h3>
           <p className="font-body text-body-sm text-muted-slate leading-relaxed">
             Every GST bill prints manufacturer batch number, HSN code, and exact expiry month for
@@ -72,8 +84,12 @@ export default function ColdChainAuditSection({ branch }) {
           </p>
         </div>
 
-        <div className="audit-card bg-card-surface border border-border-architectural rounded-xl p-6 flex flex-col gap-2.5">
-          <Thermometer size={22} className="text-cerulean-blue" aria-hidden="true" />
+        <div className="audit-card cb-bento-card group bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-6 flex flex-col gap-2.5">
+          <Thermometer
+            size={22}
+            className="text-cerulean-blue transition-transform duration-500 ease-out group-hover:scale-110"
+            aria-hidden="true"
+          />
           <h3 className="font-display text-headline-sm text-ink-charcoal">
             Temperature Log Records
           </h3>
@@ -86,8 +102,12 @@ export default function ColdChainAuditSection({ branch }) {
           </span>
         </div>
 
-        <div className="audit-card bg-card-surface border border-border-architectural rounded-xl p-6 flex flex-col gap-2.5">
-          <Award size={22} className="text-amber-turmeric" aria-hidden="true" />
+        <div className="audit-card cb-bento-card group bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-6 flex flex-col gap-2.5">
+          <Award
+            size={22}
+            className="text-amber-turmeric transition-transform duration-500 ease-out group-hover:scale-110"
+            aria-hidden="true"
+          />
           <h3 className="font-display text-headline-sm text-ink-charcoal">
             Authorized Stockist Certificate
           </h3>
@@ -96,10 +116,10 @@ export default function ColdChainAuditSection({ branch }) {
             C&amp;Fs.
           </p>
         </div>
-      </ScrollReveal>
+      </ScrollStaggerGroup>
 
       {/* Terracotta Compliance Notice Callout */}
-      <ScrollReveal>
+      <CardReveal y={52} duration={1.6}>
         <div className="bg-accent-terracotta rounded-xl p-4 sm:p-6 border border-border-architectural">
           <div className="bg-card-surface border border-border-architectural rounded-lg p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="flex items-start gap-3.5 min-w-0">
@@ -109,27 +129,36 @@ export default function ColdChainAuditSection({ branch }) {
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <h3 className="font-display text-[20px] sm:text-headline-md text-ink-charcoal leading-snug">
-                  Notice a compliance issue? Report directly
-                </h3>
-                <p className="font-body text-body-sm text-muted-slate mt-1 leading-relaxed">
-                  Report any packaging anomaly, billing discrepancy, or cold-chain concern directly
-                  to our Compliance Officer ({branch?.complianceEmail || 'compliance@medorapharmacy.in'}).
-                </p>
+                <CropTextReveal
+                  as="h3"
+                  variant="heading"
+                  text="Notice a compliance issue? Report directly"
+                  accentPhrase="Report directly"
+                  accentClassName="text-primary"
+                  className="font-display text-[20px] sm:text-headline-md text-ink-charcoal leading-snug"
+                />
+                <CropTextReveal
+                  as="p"
+                  variant="paragraph"
+                  delay={0.14}
+                  text={`Report any packaging anomaly, billing discrepancy, or cold-chain concern directly to our Compliance Officer (${branch?.complianceEmail || 'compliance@medorapharmacy.in'}).`}
+                  className="font-body text-body-sm text-muted-slate mt-1 leading-relaxed"
+                />
               </div>
             </div>
 
-            <MagneticButton
+            <CubertoButton
               type="button"
+              variant="accent"
               onClick={() => setReportOpen(true)}
-              className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-lg transition-colors duration-state-change cursor-pointer border-0"
+              trailingIcon={<ArrowRight size={16} aria-hidden="true" />}
+              className="w-full md:w-auto shrink-0 px-5 py-2.5 text-label-lg"
             >
-              <span>Submit Compliance Report</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </MagneticButton>
+              Submit Compliance Report
+            </CubertoButton>
           </div>
         </div>
-      </ScrollReveal>
+      </CardReveal>
 
       {/* Direct Compliance Officer Report Modal */}
       <Modal

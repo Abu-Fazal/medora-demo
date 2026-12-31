@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Copy, ExternalLink } from 'lucide-react';
 import { formatDateDDMMMYYYY } from '../../../core/utils/formatters';
+import { CardReveal, CropTextReveal } from '../../../shared/animations';
 import { Badge, Button, DataTable, Modal } from '../../../shared/ui';
 
 export default function VerificationLedgerTable({ licences = [], branch }) {
@@ -124,16 +125,24 @@ export default function VerificationLedgerTable({ licences = [], branch }) {
   return (
     <section className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 pb-12 lg:pb-16">
       <div className="mb-6">
-        <h2 className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal">
-          Compliance Verification Ledger
-        </h2>
-        <p className="font-body text-body-md text-muted-slate mt-1.5">
-          Complete registry of state and central statutory filings synced live from Medora&apos;s
-          compliance vault.
-        </p>
+        <CropTextReveal
+          as="h2"
+          variant="heading"
+          text="Compliance Verification Ledger"
+          className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal"
+        />
+        <CropTextReveal
+          as="p"
+          variant="paragraph"
+          delay={0.14}
+          text="Complete registry of state and central statutory filings synced live from Medora's compliance vault."
+          className="font-body text-body-md text-muted-slate mt-1.5"
+        />
       </div>
 
-      <DataTable columns={columns} rows={rows} rowKey="id" />
+      <CardReveal y={36} duration={1.35}>
+        <DataTable columns={columns} rows={rows} rowKey="id" />
+      </CardReveal>
 
       <Modal
         open={Boolean(portalRow)}

@@ -38,7 +38,9 @@ export default function BulkStockUpdateBar({
   return (
     <section
       aria-label="Bulk Stock Update Controls"
-      className="bg-forest-pine text-on-forest-pine border border-primary/40 rounded-lg px-4 sm:px-5 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+      className={`bg-forest-pine text-on-forest-pine border border-primary/40 rounded-lg px-4 sm:px-5 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3 transition-all duration-200 ${
+        selectedCount > 0 ? 'ring-1 ring-primary/60 shadow-sm' : ''
+      }`}
     >
       <div className="flex items-center gap-2.5">
         <ListChecks size={17} className="text-primary-tint shrink-0" aria-hidden="true" />
@@ -52,7 +54,7 @@ export default function BulkStockUpdateBar({
           <button
             type="button"
             onClick={onClearSelection}
-            className="inline-flex items-center gap-0.5 font-label text-[11px] text-primary-tint hover:text-on-forest-pine bg-transparent border-0 p-0 cursor-pointer"
+            className="adm-press inline-flex items-center gap-0.5 font-label text-[11px] text-primary-tint hover:text-on-forest-pine bg-transparent border-0 p-0 cursor-pointer"
           >
             <X size={12} aria-hidden="true" />
             <span>Clear</span>
@@ -93,7 +95,7 @@ export default function BulkStockUpdateBar({
         <button
           type="submit"
           disabled={selectedCount === 0}
-          className="px-3.5 py-1.5 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover disabled:opacity-50 text-on-accent-terracotta font-label text-label-sm font-semibold border-0 cursor-pointer disabled:cursor-not-allowed transition-colors"
+          className="adm-press px-3.5 py-1.5 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover disabled:opacity-50 text-on-accent-terracotta font-label text-label-sm font-semibold border-0 cursor-pointer disabled:cursor-not-allowed"
         >
           Apply Bulk Update
         </button>

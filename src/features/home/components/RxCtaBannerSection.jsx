@@ -4,8 +4,15 @@ import { AnimatePresence, motion } from 'motion/react';
 import toast from 'react-hot-toast';
 import { ArrowRight, CheckCircle2, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { PUBLIC_ROUTES } from '../../../core/config/routes';
+import { getTodayHoursSummary } from '../../../core/utils/formatters';
 import { storeService } from '../../../services';
-import { MOTION_EASE, MOTION_SPRING, MagneticButton, ScrollReveal } from '../../../shared/animations';
+import {
+  CardReveal,
+  CropTextReveal,
+  CubertoButton,
+  MOTION_EASE,
+  MOTION_SPRING
+} from '../../../shared/animations';
 import { Badge, Button, Input, Modal } from '../../../shared/ui';
 
 const CHANNELS = [
@@ -28,6 +35,7 @@ export default function RxCtaBannerSection({ copy, branch }) {
   const phoneDisplay = branch?.phone || '+91 11 4082 9100';
   const whatsappDisplay = branch?.whatsapp || '+91 98110 42910';
   const telHref = `tel:${phoneDisplay.replace(/\s+/g, '')}`;
+  const todayHours = getTodayHoursSummary(branch);
 
   const handleSubmitRx = (e) => {
     e.preventDefault();
@@ -36,9 +44,11 @@ export default function RxCtaBannerSection({ copy, branch }) {
       return;
     }
     const res = storeService.submitInquiry({
+      branchId: branch?.branchId || 'branch_gk2',
       fullName: formState.fullName.trim(),
-      phone: formState.phone.trim(),
+      contact: formState.phone.trim(),
       topic: 'Priority Rx / Stock Check',
+      medicineName: formState.medicineQuery.trim(),
       message: formState.medicineQuery.trim() || 'Prescription verification requested',
       rxFileName: formState.rxFileName || ''
     });
@@ -59,20 +69,31 @@ export default function RxCtaBannerSection({ copy, branch }) {
       id="rx-banner"
       className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 pb-12 lg:pb-16 2xl:pb-20"
     >
-      <ScrollReveal>
+      <CardReveal y={56} duration={1.65}>
         <div className="bg-accent-terracotta rounded-xl p-4 sm:p-6 lg:p-8 border border-border-architectural">
           <div className="bg-card-surface border border-border-architectural rounded-lg p-5 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div className="lg:col-span-6 flex flex-col gap-3 min-w-0">
               <Badge variant="terracotta" className="self-start">
                 Priority Dispensing Desk
               </Badge>
-              <h2 className="font-display text-[24px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[38px] leading-[1.2] text-ink-charcoal">
-                {copy?.heading || 'Need a medicine urgently or checking rare stock?'}
-              </h2>
-              <p className="font-body text-body-md text-muted-slate leading-relaxed">
-                {copy?.subheading ||
-                  'Share your prescription or salt name directly with our counter team for immediate batch confirmation and 45-minute South Delhi dispatch.'}
-              </p>
+              <CropTextReveal
+                as="h2"
+                variant="heading"
+                text={copy?.heading || 'Need a medicine urgently or checking rare stock?'}
+                accentPhrase="checking rare stock?"
+                accentClassName="text-primary"
+                className="font-display text-[24px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[38px] leading-[1.2] text-ink-charcoal"
+              />
+              <CropTextReveal
+                as="p"
+                variant="paragraph"
+                delay={0.16}
+                text={
+                  copy?.subheading ||
+                  'Share your prescription or salt name directly with our counter team for immediate batch confirmation and 45-minute South Delhi dispatch.'
+                }
+                className="font-body text-body-md text-muted-slate leading-relaxed"
+              />
             </div>
 
             <div className="lg:col-span-6 flex flex-col gap-4 min-w-0">
@@ -116,10 +137,10 @@ export default function RxCtaBannerSection({ copy, branch }) {
                   <motion.div
                     key="whatsapp"
                     role="tabpanel"
-                    initial={{ opacity: 0, y: 6 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.18, ease: MOTION_EASE }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.24, ease: MOTION_EASE }}
                     className="bg-stone-surface border border-border-architectural rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="min-w-0">
@@ -130,15 +151,16 @@ export default function RxCtaBannerSection({ copy, branch }) {
                         {whatsappDisplay} · Avg. reply in 4 mins
                       </p>
                     </div>
-                    <MagneticButton
+                    <CubertoButton
                       type="button"
+                      variant="primary"
                       onClick={() => setModalOpen(true)}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer border-0 shrink-0"
+                      icon={<MessageCircle size={15} aria-hidden="true" />}
+                      trailingIcon={<ArrowRight size={15} aria-hidden="true" />}
+                      className="w-full sm:w-auto px-5 py-2.5 text-label-md shrink-0"
                     >
-                      <MessageCircle size={16} aria-hidden="true" />
-                      <span>Message Counter</span>
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </MagneticButton>
+                      Message Counter
+                    </CubertoButton>
                   </motion.div>
                 )}
 
@@ -146,10 +168,10 @@ export default function RxCtaBannerSection({ copy, branch }) {
                   <motion.div
                     key="call"
                     role="tabpanel"
-                    initial={{ opacity: 0, y: 6 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.18, ease: MOTION_EASE }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.24, ease: MOTION_EASE }}
                     className="bg-stone-surface border border-border-architectural rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="min-w-0">
@@ -157,18 +179,19 @@ export default function RxCtaBannerSection({ copy, branch }) {
                         Speak to Pharmacist Desk
                       </p>
                       <p className="font-body text-body-sm text-muted-slate tabular-nums mt-1">
-                        {phoneDisplay} · 8:00 AM - 11:00 PM
+                        {phoneDisplay} · {todayHours}
                       </p>
                     </div>
-                    <MagneticButton
+                    <CubertoButton
                       as="a"
                       href={telHref}
+                      variant="primary"
                       data-cursor="CALL"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors duration-state-change shrink-0"
+                      trailingIcon={<Phone size={15} aria-hidden="true" />}
+                      className="w-full sm:w-auto px-5 py-2.5 text-label-md shrink-0"
                     >
-                      <span>Call Now</span>
-                      <Phone size={15} aria-hidden="true" />
-                    </MagneticButton>
+                      Call Now
+                    </CubertoButton>
                   </motion.div>
                 )}
 
@@ -176,10 +199,10 @@ export default function RxCtaBannerSection({ copy, branch }) {
                   <motion.div
                     key="visit"
                     role="tabpanel"
-                    initial={{ opacity: 0, y: 6 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.18, ease: MOTION_EASE }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.24, ease: MOTION_EASE }}
                     className="bg-stone-surface border border-border-architectural rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="min-w-0">
@@ -191,21 +214,22 @@ export default function RxCtaBannerSection({ copy, branch }) {
                         {branch?.cityStatePin || 'New Delhi 110048'}
                       </p>
                     </div>
-                    <MagneticButton
+                    <CubertoButton
                       as={Link}
                       to={PUBLIC_ROUTES.LOCATION}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors duration-state-change shrink-0"
+                      variant="primary"
+                      trailingIcon={<MapPin size={15} aria-hidden="true" />}
+                      className="w-full sm:w-auto px-5 py-2.5 text-label-md shrink-0"
                     >
-                      <span>Get Directions</span>
-                      <MapPin size={15} aria-hidden="true" />
-                    </MagneticButton>
+                      Get Directions
+                    </CubertoButton>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
           </div>
         </div>
-      </ScrollReveal>
+      </CardReveal>
 
       {/* Interactive Prescription / Rare Stock Inquiry Modal */}
       <Modal

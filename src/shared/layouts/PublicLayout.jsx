@@ -1,12 +1,13 @@
 import { Suspense, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import { FileUp, Lock, MapPin, Menu, Phone, UserRound, X } from 'lucide-react';
 import { ENTITIES } from '../../core/config/constants';
 import { ADMIN_ROUTES, PUBLIC_NAV_LINKS, PUBLIC_ROUTES } from '../../core/config/routes';
 import { getFooterHoursSummary, getTodayHoursSummary } from '../../core/utils/formatters';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { authService, storeService } from '../../services';
-import { CustomCursor, SmoothScrollProvider } from '../animations';
+import { ADMIN_MOTION, CustomCursor, MOTION_EASE, SmoothScrollProvider } from '../animations';
 import { Button, PageSkeleton } from '../ui';
 
 const CONTAINER_CLS =
@@ -14,7 +15,14 @@ const CONTAINER_CLS =
 
 function MedoraLogoMark({ inverted = false }) {
   return (
-    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+    <svg
+      width="34"
+      height="34"
+      viewBox="0 0 34 34"
+      fill="none"
+      aria-hidden="true"
+      className="transition-transform duration-200 hover:rotate-3 shrink-0"
+    >
       <rect
         x="0.5"
         y="0.5"
@@ -75,7 +83,7 @@ export default function PublicLayout() {
                 <span
                   aria-hidden="true"
                   className={`w-2 h-2 rounded-full inline-block shrink-0 ${
-                    isOpen ? 'bg-primary-tint' : 'bg-amber-turmeric'
+                    isOpen ? 'bg-primary-tint animate-pulse' : 'bg-amber-turmeric'
                   }`}
                 />
                 <span className="font-label text-[11px] sm:text-label-sm tabular-nums">
@@ -136,14 +144,24 @@ export default function PublicLayout() {
                   to={item.to}
                   end={item.to === PUBLIC_ROUTES.HOME}
                   className={({ isActive }) =>
-                    `font-label text-label-lg py-1.5 border-b-2 transition-colors duration-state-change whitespace-nowrap ${
-                      isActive
-                        ? 'text-primary border-primary'
-                        : 'text-ink-charcoal border-transparent hover:text-primary'
+                    `relative font-label text-label-lg py-1.5 transition-colors duration-150 whitespace-nowrap ${
+                      isActive ? 'text-primary' : 'text-ink-charcoal hover:text-primary'
                     }`
                   }
                 >
-                  {item.label}
+                  {({ isActive }) => (
+                    <>
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <motion.span
+                          layoutId="public-nav-active-bar"
+                          transition={ADMIN_MOTION.springPill}
+                          aria-hidden="true"
+                          className="absolute left-0 right-0 -bottom-px h-0.5 bg-primary rounded-full pointer-events-none"
+                        />
+                      )}
+                    </>
+                  )}
                 </NavLink>
               ))}
             </nav>
@@ -188,51 +206,59 @@ export default function PublicLayout() {
             </div>
           </div>
 
-          {mobileMenuOpen && (
-            <nav
-              aria-label="Mobile Navigation"
-              className="lg:hidden border-t border-border-architectural bg-card-surface p-4 flex flex-col gap-1.5"
-            >
-              {PUBLIC_NAV_LINKS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === PUBLIC_ROUTES.HOME}
-                  className={({ isActive }) =>
-                    `px-3 py-2.5 rounded font-label text-label-lg transition-colors ${
-                      isActive
-                        ? 'bg-primary-tint text-on-primary-tint'
-                        : 'text-ink-charcoal hover:bg-stone-surface'
-                    }`
-                  }
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-              <Link
-                to={PUBLIC_ROUTES.LOCATION}
-                className="px-3 py-2.5 rounded font-label text-label-lg text-ink-charcoal hover:bg-stone-surface"
-                onClick={() => setMobileMenuOpen(false)}
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.nav
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.22, ease: MOTION_EASE }}
+                aria-label="Mobile Navigation"
+                className="lg:hidden overflow-hidden border-t border-border-architectural bg-card-surface"
               >
-                Store Location
-              </Link>
-              <Link
-                to={userSession?.authenticated ? PUBLIC_ROUTES.ACCOUNT : PUBLIC_ROUTES.LOGIN}
-                className="px-3 py-2.5 rounded font-label text-label-lg text-primary hover:bg-primary-tint"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {userSession?.authenticated ? `My Portal (${patientFirstName})` : 'Patient Login / Book'}
-              </Link>
-              <Link
-                to={ADMIN_ROUTES.LOGIN}
-                className="px-3 py-2.5 rounded font-label text-label-lg text-muted-slate hover:bg-stone-surface"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Admin Login
-              </Link>
-            </nav>
-          )}
+                <div className="p-4 flex flex-col gap-1.5">
+                  {PUBLIC_NAV_LINKS.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.to === PUBLIC_ROUTES.HOME}
+                      className={({ isActive }) =>
+                        `px-3 py-2.5 rounded font-label text-label-lg transition-colors ${
+                          isActive
+                            ? 'bg-primary-tint text-on-primary-tint'
+                            : 'text-ink-charcoal hover:bg-stone-surface'
+                        }`
+                      }
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.label}
+                    </NavLink>
+                  ))}
+                  <Link
+                    to={PUBLIC_ROUTES.LOCATION}
+                    className="px-3 py-2.5 rounded font-label text-label-lg text-ink-charcoal hover:bg-stone-surface"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Store Location
+                  </Link>
+                  <Link
+                    to={userSession?.authenticated ? PUBLIC_ROUTES.ACCOUNT : PUBLIC_ROUTES.LOGIN}
+                    className="px-3 py-2.5 rounded font-label text-label-lg text-primary hover:bg-primary-tint"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {userSession?.authenticated ? `My Portal (${patientFirstName})` : 'Patient Login / Book'}
+                  </Link>
+                  <Link
+                    to={ADMIN_ROUTES.LOGIN}
+                    className="px-3 py-2.5 rounded font-label text-label-lg text-muted-slate hover:bg-stone-surface"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Admin Login
+                  </Link>
+                </div>
+              </motion.nav>
+            )}
+          </AnimatePresence>
         </header>
 
         {/* 3. Main Page Content */}

@@ -62,7 +62,7 @@ export default function ReturnPolicyMatrix() {
           </thead>
           <tbody className="divide-y divide-border-architectural font-body text-body-sm text-ink-charcoal">
             {RETURN_ROWS.map((row) => (
-              <tr key={row.type} className="align-top hover:bg-page-canvas/70 transition-colors">
+              <tr key={row.type} className="adm-row align-top">
                 <td className="py-3.5 px-4 font-label text-label-md font-semibold text-ink-charcoal">
                   {row.type}
                 </td>
@@ -81,7 +81,7 @@ export default function ReturnPolicyMatrix() {
       {/* Stacked Scannable Cards (< sm mobile viewports, 320px safe) */}
       <div className="sm:hidden print:hidden divide-y divide-border-architectural">
         {RETURN_ROWS.map((row) => (
-          <div key={row.type} className="p-4 flex flex-col gap-2">
+          <div key={row.type} className="adm-row p-4 flex flex-col gap-2">
             <div className="flex items-start justify-between gap-2">
               <span className="font-label text-label-md font-semibold text-ink-charcoal leading-snug">
                 {row.type}

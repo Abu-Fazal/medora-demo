@@ -1,3 +1,5 @@
+import { AdminStaggerGrid, AdminStaggerItem } from '../../../shared/animations';
+
 const FILTER_CARDS = [
   {
     key: 'ALL',
@@ -48,29 +50,32 @@ const FILTER_CARDS = [
 
 export default function StatusFilterTabs({ counts, activeTab, onSelectTab }) {
   return (
-    <section
+    <AdminStaggerGrid
+      as="section"
+      stagger={0.04}
       aria-label="Batch Status Filter Tabs"
       className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"
     >
       {FILTER_CARDS.map((card) => {
         const isActive = activeTab === card.key;
         return (
-          <button
-            key={card.key}
-            type="button"
-            aria-pressed={isActive}
-            onClick={() => onSelectTab(card.key)}
-            className={`text-left rounded-lg p-4 flex flex-col gap-1 cursor-pointer transition-colors ${
-              card.surfaceClass
-            } ${isActive ? 'border-2 border-primary' : `border ${card.inactiveBorder}`}`}
-          >
-            <span className={`font-label text-label-sm ${card.labelClass}`}>{card.label}</span>
-            <span className={`font-display text-headline-md tabular-nums ${card.valueClass}`}>
-              {counts?.[card.countKey] ?? 0}
-            </span>
-          </button>
+          <AdminStaggerItem key={card.key} className="flex">
+            <button
+              type="button"
+              aria-pressed={isActive}
+              onClick={() => onSelectTab(card.key)}
+              className={`adm-card adm-card-interactive adm-press w-full text-left rounded-lg p-4 flex flex-col gap-1 cursor-pointer ${
+                card.surfaceClass
+              } ${isActive ? 'border-2 border-primary shadow-sm' : `border ${card.inactiveBorder}`}`}
+            >
+              <span className={`font-label text-label-sm ${card.labelClass}`}>{card.label}</span>
+              <span className={`font-display text-headline-md tabular-nums ${card.valueClass}`}>
+                {counts?.[card.countKey] ?? 0}
+              </span>
+            </button>
+          </AdminStaggerItem>
         );
       })}
-    </section>
+    </AdminStaggerGrid>
   );
 }

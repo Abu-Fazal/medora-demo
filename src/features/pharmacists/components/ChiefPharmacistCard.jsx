@@ -2,7 +2,12 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Check, CheckCircle2, ClipboardCheck, Copy } from 'lucide-react';
 import { storeService } from '../../../services';
-import { MagneticButton } from '../../../shared/animations';
+import {
+  CardReveal,
+  ClipMediaReveal,
+  CropTextReveal,
+  CubertoButton
+} from '../../../shared/animations';
 import { Badge, Button, Input, Modal } from '../../../shared/ui';
 
 const SPEC_VARIANTS = ['primary', 'amber', 'terracotta'];
@@ -29,9 +34,11 @@ export default function ChiefPharmacistCard({ pharmacist, branch, onCopyReg, cop
       return;
     }
     const res = storeService.submitInquiry({
+      branchId: branch?.branchId || 'branch_gk2',
       fullName: form.fullName.trim(),
-      phone: form.phone.trim(),
+      contact: form.phone.trim(),
       topic: `Rx Review with ${pharmacist.name}`,
+      medicineName: form.medicines.trim(),
       message: `${form.medicines.trim() ? `Medicines: ${form.medicines.trim()}. ` : ''}${form.question.trim() || 'Dosage and drug-interaction review requested.'}`
     });
     if (res.ok) {
@@ -47,50 +54,56 @@ export default function ChiefPharmacistCard({ pharmacist, branch, onCopyReg, cop
       id="chief-pharmacist"
       className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 pb-12 lg:pb-16"
     >
-      <div className="bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-        {/* Left Portrait */}
-        <div
-          className="lg:col-span-5 relative rounded-xl overflow-hidden border border-border-architectural bg-stone-surface"
-          data-cursor="CHIEF"
-        >
-          <img
+      <CardReveal immediate delay={0.12} y={48} duration={1.55}>
+        <div className="bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          {/* Left Portrait */}
+          <ClipMediaReveal
             src={pharmacist.photoUrl || '/images/pharmacist-verma.png'}
+            fallbackSrc="/images/pharmacist-verma.png"
             alt={`${pharmacist.name}, Chief Pharmacist at Medora Apothecary`}
-            onError={(e) => {
-              if (e.currentTarget.getAttribute('src') !== '/images/pharmacist-verma.png') {
-                e.currentTarget.src = '/images/pharmacist-verma.png';
-              }
-            }}
-            className="w-full h-[290px] sm:h-[360px] lg:h-[390px] object-cover object-top"
-          />
-          <div className="absolute top-4 left-4">
-            <Badge
-              variant={pharmacist.onDutyNow ? 'primary' : 'amber'}
-              dot
-              className="border border-primary/20"
-            >
-              {pharmacist.onDutyNow ? 'On Duty Today' : 'Next Shift Scheduled'}
-            </Badge>
-          </div>
-        </div>
-
-        {/* Right Details */}
-        <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-6 min-w-0">
-          <div className="flex flex-col gap-2.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="cerulean">{pharmacist.qualification}</Badge>
-              <Badge variant="stone" tabular>
-                Reg. No: {pharmacist.regNo}
+            immediate
+            delay={0.16}
+            parallaxSpeed={5}
+            loading="eager"
+            fetchPriority="high"
+            data-cursor="CHIEF"
+            className="lg:col-span-5 rounded-xl border border-border-architectural hover:border-primary/50 bg-stone-surface"
+            mediaClassName="h-[290px] sm:h-[360px] lg:h-[390px]"
+            imgClassName="object-top"
+          >
+            <div className="absolute top-4 left-4 z-10">
+              <Badge
+                variant={pharmacist.onDutyNow ? 'primary' : 'amber'}
+                dot
+                className="border border-primary/20"
+              >
+                {pharmacist.onDutyNow ? 'On Duty Today' : 'Next Shift Scheduled'}
               </Badge>
             </div>
+          </ClipMediaReveal>
 
-            <h2 className="font-display text-[26px] sm:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal">
-              {pharmacist.name}
-            </h2>
-            <p className="font-body text-body-md text-muted-slate">
-              {pharmacist.roleTitle || 'Chief Dispensing Pharmacist & Clinical Lead'}
-            </p>
-          </div>
+          {/* Right Details */}
+          <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-6 min-w-0">
+            <div className="flex flex-col gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="cerulean">{pharmacist.qualification}</Badge>
+                <Badge variant="stone" tabular>
+                  Reg. No: {pharmacist.regNo}
+                </Badge>
+              </div>
+
+              <CropTextReveal
+                as="h2"
+                variant="heading"
+                immediate
+                delay={0.22}
+                text={pharmacist.name}
+                className="font-display text-[26px] sm:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal"
+              />
+              <p className="font-body text-body-md text-muted-slate">
+                {pharmacist.roleTitle || 'Chief Dispensing Pharmacist & Clinical Lead'}
+              </p>
+            </div>
 
           {/* Specialization Tags */}
           <div className="flex flex-wrap items-center gap-2">
@@ -126,14 +139,15 @@ export default function ChiefPharmacistCard({ pharmacist, branch, onCopyReg, cop
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <MagneticButton
+            <CubertoButton
               type="button"
+              variant="accent"
               onClick={() => setModalOpen(true)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-lg transition-colors duration-state-change cursor-pointer border-0"
+              icon={<ClipboardCheck size={17} aria-hidden="true" />}
+              className="w-full sm:w-auto px-5 py-3 text-label-lg"
             >
-              <ClipboardCheck size={17} aria-hidden="true" />
-              <span>Request Prescription Review</span>
-            </MagneticButton>
+              Request Prescription Review
+            </CubertoButton>
 
             <Button
               variant="secondary"
@@ -165,6 +179,7 @@ export default function ChiefPharmacistCard({ pharmacist, branch, onCopyReg, cop
           )}
         </div>
       </div>
+      </CardReveal>
 
       <Modal
         open={modalOpen}

@@ -39,7 +39,13 @@ export default function RefillRemindersWidgetCard({ refills = [], pendingAppoint
     >
       <div className="px-5 sm:px-6 py-4 border-b border-border-architectural flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-start sm:items-center gap-2.5">
-          <BellRing size={18} className="text-accent-terracotta-strong shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+          <BellRing
+            size={18}
+            className={`text-accent-terracotta-strong shrink-0 mt-0.5 sm:mt-0 ${
+              urgentList.length > 0 ? 'animate-pulse' : ''
+            }`}
+            aria-hidden="true"
+          />
           <div>
             <h2 className="font-display text-headline-sm text-ink-charcoal">
               Customer Medicine Refill Reminders Report
@@ -61,10 +67,10 @@ export default function RefillRemindersWidgetCard({ refills = [], pendingAppoint
           )}
           <Link
             to={ADMIN_ROUTES.REFILLS}
-            className="inline-flex items-center gap-1 font-label text-label-sm font-semibold text-primary hover:underline"
+            className="group inline-flex items-center gap-1 font-label text-label-sm font-semibold text-primary hover:underline"
           >
             <span>Open Full Refill Register</span>
-            <ArrowRight size={14} aria-hidden="true" />
+            <ArrowRight size={14} aria-hidden="true" className="adm-arrow" />
           </Link>
         </div>
       </div>
@@ -85,7 +91,7 @@ export default function RefillRemindersWidgetCard({ refills = [], pendingAppoint
             return (
               <div
                 key={row.refillId}
-                className={`px-5 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 ${
+                className={`adm-row px-5 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 ${
                   isCritical ? 'bg-terracotta-tint/15' : ''
                 }`}
               >
@@ -115,7 +121,7 @@ export default function RefillRemindersWidgetCard({ refills = [], pendingAppoint
                     onClick={() =>
                       patientCareService.logReminder(row.refillId, { channel: 'CALL' })
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border-architectural bg-card-surface hover:bg-stone-surface font-label text-label-sm font-semibold text-ink-charcoal"
+                    className="adm-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border-architectural bg-card-surface hover:bg-stone-surface hover:border-primary/40 font-label text-label-sm font-semibold text-ink-charcoal"
                   >
                     <Phone size={13} className="text-primary" aria-hidden="true" />
                     <span>Call ({row.phone})</span>
@@ -123,7 +129,7 @@ export default function RefillRemindersWidgetCard({ refills = [], pendingAppoint
                   <button
                     type="button"
                     onClick={() => handleQuickWhatsApp(row)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-sm font-semibold border-0 cursor-pointer transition-colors"
+                    className="adm-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-sm font-semibold border-0 cursor-pointer"
                   >
                     <MessageCircle size={13} aria-hidden="true" />
                     <span>WhatsApp Reminder</span>

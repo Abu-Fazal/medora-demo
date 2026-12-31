@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { CarTaxiFront, Check, CircleParking, Copy, TrainFront } from 'lucide-react';
-import { ScrollReveal } from '../../../shared/animations';
+import { CropTextReveal, ScrollStaggerGroup } from '../../../shared/animations';
 
 const TRANSPORT_CONTENT = {
   branch_gk2: {
@@ -70,12 +70,15 @@ export default function TransportGridSection({ branch }) {
       className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 pb-10 lg:pb-12"
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
-        <h2
-          id="transport-heading"
-          className="font-display text-[26px] sm:text-[32px] lg:text-headline-lg text-ink-charcoal leading-tight"
-        >
-          How to Reach Us
-        </h2>
+        <div id="transport-heading">
+          <CropTextReveal
+            as="h2"
+            text="How to Reach Us"
+            accentPhrase="Reach Us"
+            accentClassName="text-primary"
+            className="font-display text-[26px] sm:text-[32px] lg:text-headline-lg text-ink-charcoal leading-tight"
+          />
+        </div>
         {branch?.landmark && (
           <p className="font-label text-label-md text-muted-slate">
             Landmark: <span className="text-ink-charcoal font-semibold">{branch.landmark}</span>
@@ -83,13 +86,15 @@ export default function TransportGridSection({ branch }) {
         )}
       </div>
 
-      <ScrollReveal
+      <ScrollStaggerGroup
         selector=".transport-card"
-        stagger={0.08}
+        y={52}
+        duration={1.55}
+        stagger={0.11}
         className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch"
       >
         {/* 1. Nearest Metro Station */}
-        <article className="transport-card bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 lg:p-7 flex flex-col gap-3 min-w-0">
+        <article className="transport-card cb-bento-card bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-5 sm:p-6 lg:p-7 flex flex-col gap-3 min-w-0">
           <div className="flex items-center justify-between gap-2">
             <span className="w-10 h-10 rounded-lg bg-cerulean-tint flex items-center justify-center shrink-0">
               <TrainFront size={20} className="text-cerulean-blue" aria-hidden="true" />
@@ -107,7 +112,7 @@ export default function TransportGridSection({ branch }) {
         </article>
 
         {/* 2. Bus & Cab Drop-off Point */}
-        <article className="transport-card bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 lg:p-7 flex flex-col justify-between gap-3 min-w-0">
+        <article className="transport-card cb-bento-card bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-5 sm:p-6 lg:p-7 flex flex-col justify-between gap-3 min-w-0">
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
               <span className="w-10 h-10 rounded-lg bg-amber-tint flex items-center justify-center shrink-0">
@@ -141,7 +146,7 @@ export default function TransportGridSection({ branch }) {
         </article>
 
         {/* 3. Free Customer Parking */}
-        <article className="transport-card bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 lg:p-7 flex flex-col gap-3 min-w-0">
+        <article className="transport-card cb-bento-card bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-5 sm:p-6 lg:p-7 flex flex-col gap-3 min-w-0">
           <div className="flex items-center justify-between gap-2">
             <span className="w-10 h-10 rounded-lg bg-primary-tint flex items-center justify-center shrink-0">
               <CircleParking size={20} className="text-primary" aria-hidden="true" />
@@ -159,7 +164,7 @@ export default function TransportGridSection({ branch }) {
               : 'Quick curbside prescription handover is available right outside our main ground-floor entrance.'}
           </p>
         </article>
-      </ScrollReveal>
+      </ScrollStaggerGroup>
     </section>
   );
 }

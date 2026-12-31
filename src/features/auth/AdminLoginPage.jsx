@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import toast from 'react-hot-toast';
 import {
   ArrowLeft,
@@ -15,7 +16,7 @@ import { ENTITIES } from '../../core/config/constants';
 import { ADMIN_ROUTES, PUBLIC_ROUTES } from '../../core/config/routes';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { authService, licenceService, medicineService, storeService } from '../../services';
-import { MagneticButton, PageTransition } from '../../shared/animations';
+import { MagneticButton, MOTION_EASE, PageTransition } from '../../shared/animations';
 import LoginBrandPanel from './components/LoginBrandPanel';
 
 export default function AdminLoginPage() {
@@ -70,7 +71,7 @@ export default function AdminLoginPage() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen flex flex-col lg:flex-row bg-page-canvas text-ink-charcoal">
+      <div className="min-h-screen flex flex-col lg:flex-row bg-page-canvas text-ink-charcoal medora-admin-shell">
         {/* Left Deep Forest Pine Brand Panel (45% on desktop) */}
         <LoginBrandPanel
           branch={branch}
@@ -108,7 +109,12 @@ export default function AdminLoginPage() {
           )}
 
           {/* Single Admin Auth Card */}
-          <div className="w-full max-w-[440px] 2xl:max-w-[464px] bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-7 lg:p-8 flex flex-col gap-5">
+          <motion.div
+            initial={{ opacity: 0, y: 14, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.32, ease: MOTION_EASE }}
+            className="w-full max-w-[440px] 2xl:max-w-[464px] bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-7 lg:p-8 flex flex-col gap-5 shadow-sm"
+          >
             <div className="pb-4 border-b border-border-architectural">
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-[11px] font-semibold mb-2">
                 Single Store Admin Access
@@ -224,53 +230,73 @@ export default function AdminLoginPage() {
 
               <MagneticButton
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-lg font-semibold transition-colors duration-state-change cursor-pointer border-0 mt-0.5"
+                className="group adm-press w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-lg font-semibold cursor-pointer border-0 mt-0.5"
               >
                 <span>Sign In to Dashboard</span>
-                <ArrowRight size={16} aria-hidden="true" />
+                <ArrowRight size={16} aria-hidden="true" className="adm-arrow" />
               </MagneticButton>
 
-              {validationError && (
-                <div
-                  role="alert"
-                  className="rounded-lg bg-terracotta-tint border border-accent-terracotta/30 px-3.5 py-2.5 flex items-start gap-2"
-                >
-                  <Info
-                    size={15}
-                    className="text-accent-terracotta-strong shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <span className="font-label text-label-sm text-on-terracotta-tint tabular-nums leading-snug">
-                    {validationError}
-                  </span>
-                </div>
-              )}
+              <AnimatePresence initial={false}>
+                {validationError && (
+                  <motion.div
+                    role="alert"
+                    initial={{ opacity: 0, y: -6, height: 0 }}
+                    animate={{ opacity: 1, y: 0, height: 'auto' }}
+                    exit={{ opacity: 0, y: -4, height: 0 }}
+                    transition={{ duration: 0.18, ease: MOTION_EASE }}
+                    className="overflow-hidden"
+                  >
+                    <div className="rounded-lg bg-terracotta-tint border border-accent-terracotta/30 px-3.5 py-2.5 flex items-start gap-2">
+                      <Info
+                        size={15}
+                        className="text-accent-terracotta-strong shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <span className="font-label text-label-sm text-on-terracotta-tint tabular-nums leading-snug">
+                        {validationError}
+                      </span>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-              {resetNoteVisible && (
-                <div
-                  role="status"
-                  className="rounded-lg bg-primary-tint border border-primary/30 px-3.5 py-2.5 font-body text-body-sm text-on-primary-tint leading-relaxed"
-                >
-                  Use pre-filled demo credentials or click <strong>Enter Admin Dashboard</strong>{' '}
-                  above for immediate demo access.
-                </div>
-              )}
+              <AnimatePresence initial={false}>
+                {resetNoteVisible && (
+                  <motion.div
+                    role="status"
+                    initial={{ opacity: 0, y: -6, height: 0 }}
+                    animate={{ opacity: 1, y: 0, height: 'auto' }}
+                    exit={{ opacity: 0, y: -4, height: 0 }}
+                    transition={{ duration: 0.18, ease: MOTION_EASE }}
+                    className="overflow-hidden"
+                  >
+                    <div className="rounded-lg bg-primary-tint border border-primary/30 px-3.5 py-2.5 font-body text-body-sm text-on-primary-tint leading-relaxed">
+                      Use pre-filled demo credentials or click <strong>Enter Admin Dashboard</strong>{' '}
+                      above for immediate demo access.
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </form>
-          </div>
+          </motion.div>
 
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link
               to={PUBLIC_ROUTES.LOGIN}
-              className="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline"
+              className="group inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline"
             >
-              <UserRound size={15} aria-hidden="true" />
+              <UserRound size={15} aria-hidden="true" className="adm-icon" />
               <span>Patient / Customer Login</span>
             </Link>
             <Link
               to={PUBLIC_ROUTES.HOME}
-              className="inline-flex items-center gap-1.5 font-label text-label-md text-muted-slate hover:text-primary transition-colors duration-state-change"
+              className="group inline-flex items-center gap-1.5 font-label text-label-md text-muted-slate hover:text-primary transition-colors duration-150"
             >
-              <ArrowLeft size={15} aria-hidden="true" />
+              <ArrowLeft
+                size={15}
+                aria-hidden="true"
+                className="transition-transform duration-150 group-hover:-translate-x-0.5"
+              />
               <span>Return to Public Website</span>
             </Link>
           </div>

@@ -164,8 +164,8 @@ export default function FefoBatchTable({
                   return (
                     <tr
                       key={batch.batchId}
-                      className={`transition-colors ${
-                        isSelected ? 'bg-primary-tint/30' : 'hover:bg-stone-surface/60'
+                      className={`adm-row ${
+                        isSelected ? 'bg-primary-tint/30' : ''
                       }`}
                     >
                       <td className="py-3 px-3">
@@ -221,7 +221,7 @@ export default function FefoBatchTable({
                             onClick={() => onStepQty(batch, -1)}
                             disabled={batch.qty <= 0}
                             aria-label={`Decrease quantity for ${batch.batchNo}`}
-                            className="w-7 h-7 inline-flex items-center justify-center text-ink-charcoal hover:bg-stone-surface disabled:opacity-40 bg-transparent border-0 cursor-pointer transition-colors"
+                            className="adm-press w-7 h-7 inline-flex items-center justify-center text-ink-charcoal hover:bg-stone-surface hover:text-primary disabled:opacity-40 bg-transparent border-0 cursor-pointer"
                           >
                             <Minus size={13} aria-hidden="true" />
                           </button>
@@ -232,7 +232,7 @@ export default function FefoBatchTable({
                             type="button"
                             onClick={() => onStepQty(batch, 1)}
                             aria-label={`Increase quantity for ${batch.batchNo}`}
-                            className="w-7 h-7 inline-flex items-center justify-center text-ink-charcoal hover:bg-stone-surface bg-transparent border-0 cursor-pointer transition-colors"
+                            className="adm-press w-7 h-7 inline-flex items-center justify-center text-ink-charcoal hover:bg-stone-surface hover:text-primary bg-transparent border-0 cursor-pointer"
                           >
                             <Plus size={13} aria-hidden="true" />
                           </button>
@@ -259,7 +259,7 @@ export default function FefoBatchTable({
                           <button
                             type="button"
                             onClick={() => onEditBatch(batch)}
-                            className="px-2.5 py-1 rounded bg-stone-surface border border-border-architectural font-label text-label-sm font-semibold text-ink-charcoal hover:bg-primary-tint hover:text-on-primary-tint cursor-pointer transition-colors"
+                            className="adm-press px-2.5 py-1 rounded bg-stone-surface border border-border-architectural font-label text-label-sm font-semibold text-ink-charcoal hover:bg-primary-tint hover:text-on-primary-tint hover:border-primary/40 cursor-pointer"
                           >
                             Update
                           </button>
@@ -267,7 +267,7 @@ export default function FefoBatchTable({
                             type="button"
                             onClick={() => onDeleteBatch(batch)}
                             aria-label={`Delete batch ${batch.batchNo}`}
-                            className="p-1.5 rounded bg-transparent border-0 text-muted-slate hover:bg-terracotta-tint hover:text-accent-terracotta-strong cursor-pointer transition-colors"
+                            className="adm-press p-1.5 rounded bg-transparent border-0 text-muted-slate hover:bg-terracotta-tint hover:text-accent-terracotta-strong cursor-pointer"
                           >
                             <Trash2 size={14} aria-hidden="true" />
                           </button>
@@ -290,7 +290,7 @@ export default function FefoBatchTable({
               return (
                 <div
                   key={batch.batchId}
-                  className={`p-4 flex flex-col gap-3 tabular-nums ${
+                  className={`adm-row p-4 flex flex-col gap-3 tabular-nums ${
                     isSelected ? 'bg-primary-tint/25' : ''
                   }`}
                 >
@@ -332,7 +332,7 @@ export default function FefoBatchTable({
                         onClick={() => onStepQty(batch, -1)}
                         disabled={batch.qty <= 0}
                         aria-label={`Decrease quantity for ${batch.batchNo}`}
-                        className="w-7 h-7 inline-flex items-center justify-center text-ink-charcoal bg-transparent border-0 cursor-pointer"
+                        className="adm-press w-7 h-7 inline-flex items-center justify-center text-ink-charcoal hover:text-primary bg-transparent border-0 cursor-pointer"
                       >
                         <Minus size={13} aria-hidden="true" />
                       </button>
@@ -343,7 +343,7 @@ export default function FefoBatchTable({
                         type="button"
                         onClick={() => onStepQty(batch, 1)}
                         aria-label={`Increase quantity for ${batch.batchNo}`}
-                        className="w-7 h-7 inline-flex items-center justify-center text-ink-charcoal bg-transparent border-0 cursor-pointer"
+                        className="adm-press w-7 h-7 inline-flex items-center justify-center text-ink-charcoal hover:text-primary bg-transparent border-0 cursor-pointer"
                       >
                         <Plus size={13} aria-hidden="true" />
                       </button>

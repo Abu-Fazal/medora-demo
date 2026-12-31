@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { MOTION_EASE, ScrollReveal } from '../../../shared/animations';
+import {
+  CropTextReveal,
+  MOTION_EASE,
+  ScrollStaggerGroup
+} from '../../../shared/animations';
 
 export default function StoryTimelineSection({ branch }) {
   const [activeYear, setActiveYear] = useState('2011');
@@ -51,13 +55,21 @@ export default function StoryTimelineSection({ branch }) {
       <div className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div className="min-w-0">
-            <h2 className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal">
-              Our Story: 2011 to 2026
-            </h2>
-            <p className="font-body text-body-md text-muted-slate mt-1.5">
-              From a single neighborhood chemist counter to a cold-chain verified digital
-              apothecary.
-            </p>
+            <CropTextReveal
+              as="h2"
+              variant="heading"
+              text="Our Story: 2011 to 2026"
+              accentPhrase="2011 to 2026"
+              accentClassName="text-primary"
+              className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal"
+            />
+            <CropTextReveal
+              as="p"
+              variant="paragraph"
+              delay={0.14}
+              text="From a single neighborhood chemist counter to a cold-chain verified digital apothecary."
+              className="font-body text-body-md text-muted-slate mt-1.5"
+            />
           </div>
           <span className="font-label text-label-sm text-muted-slate">
             Select a milestone to inspect details
@@ -70,9 +82,11 @@ export default function StoryTimelineSection({ branch }) {
             className="hidden lg:block absolute top-[28px] left-0 right-0 h-px bg-border-architectural"
             aria-hidden="true"
           />
-          <ScrollReveal
+          <ScrollStaggerGroup
             selector=".milestone-card"
-            stagger={0.08}
+            y={52}
+            duration={1.55}
+            stagger={0.1}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 relative z-10"
           >
             {milestones.map((item) => {
@@ -83,7 +97,7 @@ export default function StoryTimelineSection({ branch }) {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setActiveYear(item.year)}
-                  className={`milestone-card text-left bg-card-surface rounded-xl p-5 sm:p-6 flex flex-col gap-2.5 transition-all duration-state-change cursor-pointer ${
+                  className={`milestone-card cb-bento-card text-left bg-card-surface rounded-xl p-5 sm:p-6 flex flex-col gap-2.5 cursor-pointer ${
                     isSelected
                       ? 'border-2 border-primary shadow-focus'
                       : 'border border-border-architectural hover:border-primary'
@@ -113,7 +127,7 @@ export default function StoryTimelineSection({ branch }) {
                 </button>
               );
             })}
-          </ScrollReveal>
+          </ScrollStaggerGroup>
         </div>
 
         {/* Animated Milestone Detail Strip */}

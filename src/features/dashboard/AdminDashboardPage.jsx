@@ -11,7 +11,7 @@ import {
   pharmacistService,
   storeService
 } from '../../services';
-import { PageTransition } from '../../shared/animations';
+import { AdminStaggerGrid, AdminStaggerItem, PageTransition } from '../../shared/animations';
 import DashboardHeaderBar from './components/DashboardHeaderBar';
 import DashboardKpiGrid from './components/DashboardKpiGrid';
 import InventoryComboChartCard from './components/InventoryComboChartCard';
@@ -57,34 +57,40 @@ export default function AdminDashboardPage() {
 
   return (
     <PageTransition>
-      <div className="w-full max-w-[1600px] mx-auto flex flex-col gap-6">
+      <AdminStaggerGrid stagger={0.05} className="w-full max-w-[1600px] mx-auto flex flex-col gap-6">
         {/* 1. Store Identity + Weekly Compliance Banner + Greeting Row */}
-        <DashboardHeaderBar
-          branch={data.branch}
-          settings={data.settings}
-          user={data.session?.user}
-          timeframe={timeframe}
-          onTimeframeChange={setTimeframe}
-        />
+        <AdminStaggerItem>
+          <DashboardHeaderBar
+            branch={data.branch}
+            settings={data.settings}
+            user={data.session?.user}
+            timeframe={timeframe}
+            onTimeframeChange={setTimeframe}
+          />
+        </AdminStaggerItem>
 
         {/* 2. 4 KPI Summary Cards (AnimatedCounter) */}
-        <DashboardKpiGrid
-          skuCount={data.medicines.length}
-          batchCount={data.batches.length}
-          stockSummary={data.stockSummary}
-          licenceSummary={data.licenceSummary}
-          licences={data.licences}
-          timeframe={timeframe}
-        />
+        <AdminStaggerItem>
+          <DashboardKpiGrid
+            skuCount={data.medicines.length}
+            batchCount={data.batches.length}
+            stockSummary={data.stockSummary}
+            licenceSummary={data.licenceSummary}
+            licences={data.licences}
+            timeframe={timeframe}
+          />
+        </AdminStaggerItem>
 
         {/* 2.5 Daily Customer Medicine Refill Reminders Report */}
-        <RefillRemindersWidgetCard
-          refills={data.refills}
-          pendingAppointments={data.pendingAppointments}
-        />
+        <AdminStaggerItem>
+          <RefillRemindersWidgetCard
+            refills={data.refills}
+            pendingAppointments={data.pendingAppointments}
+          />
+        </AdminStaggerItem>
 
         {/* 3. Middle Split: Recharts 14-Day Combo Chart (8 cols) + Action Radar FEFO Alerts (4 cols) */}
-        <section className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        <AdminStaggerItem as="section" className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
           <div className="xl:col-span-8 min-w-0 flex flex-col">
             <InventoryComboChartCard
               timeframe={timeframe}
@@ -100,10 +106,10 @@ export default function AdminDashboardPage() {
               licences={data.licences}
             />
           </div>
-        </section>
+        </AdminStaggerItem>
 
         {/* 4. Bottom Split: Recent Stock Changes Table (7 cols) + Quick Shortcuts Grid (5 cols) */}
-        <section className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        <AdminStaggerItem as="section" className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
           <div className="xl:col-span-7 min-w-0 flex flex-col">
             <RecentStockChangesTable batches={data.batches} />
           </div>
@@ -113,11 +119,13 @@ export default function AdminDashboardPage() {
               activePharmacistCount={data.pharmacists.length}
             />
           </div>
-        </section>
+        </AdminStaggerItem>
 
         {/* 5. Full-Width Last-Update Tracking Checklist */}
-        <LastUpdateChecklistCard auditLogs={data.auditLogs} />
-      </div>
+        <AdminStaggerItem>
+          <LastUpdateChecklistCard auditLogs={data.auditLogs} />
+        </AdminStaggerItem>
+      </AdminStaggerGrid>
     </PageTransition>
   );
 }

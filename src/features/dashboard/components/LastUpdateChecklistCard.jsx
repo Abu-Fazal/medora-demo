@@ -100,11 +100,14 @@ export default function LastUpdateChecklistCard({ auditLogs = [] }) {
         {modules.map((item) => {
           const isPricingPending = item.key === 'pricing' && !findLatestLogTime(auditLogs, ['Pricing']);
           return (
-            <div key={item.key} className="bg-card-surface p-5 flex items-start gap-3 min-w-0">
+            <div
+              key={item.key}
+              className="group bg-card-surface hover:bg-stone-surface/55 p-5 flex items-start gap-3 min-w-0 transition-colors duration-150"
+            >
               {isPricingPending ? (
-                <Clock size={18} className="text-amber-turmeric shrink-0 mt-0.5" aria-hidden="true" />
+                <Clock size={18} className="adm-icon text-amber-turmeric shrink-0 mt-0.5" aria-hidden="true" />
               ) : (
-                <CircleCheck size={18} className="text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <CircleCheck size={18} className="adm-icon text-primary shrink-0 mt-0.5" aria-hidden="true" />
               )}
               <div className="min-w-0">
                 <span className="font-label text-label-md font-semibold text-ink-charcoal block">
@@ -115,7 +118,7 @@ export default function LastUpdateChecklistCard({ auditLogs = [] }) {
                 </span>
                 <Link
                   to={item.to}
-                  className="font-label text-label-sm font-semibold text-primary hover:underline inline-block mt-1.5"
+                  className="font-label text-label-sm font-semibold text-primary hover:underline inline-flex items-center gap-1 mt-1.5 transition-transform duration-150 group-hover:translate-x-0.5"
                 >
                   {item.cta}
                 </Link>

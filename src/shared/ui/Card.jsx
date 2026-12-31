@@ -11,14 +11,16 @@ export default function Card({
   compact = false,
   surface = 'card',
   accentBorder = null,
+  interactive = false,
   className = '',
   ...props
 }) {
   const classes = [
-    'border border-border-architectural rounded-lg',
+    'border border-border-architectural rounded-lg transition-[border-color,box-shadow] duration-200',
     surface === 'stone' ? 'bg-stone-surface' : 'bg-card-surface',
     compact ? 'p-4' : 'p-4 md:p-6',
     accentBorder ? ACCENT_BORDER_CLASSES[accentBorder] || '' : '',
+    interactive ? 'adm-card' : '',
     className
   ]
     .filter(Boolean)

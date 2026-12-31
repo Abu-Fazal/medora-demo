@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import toast from 'react-hot-toast';
 import {
   BadgeCheck,
@@ -32,6 +33,7 @@ import {
   patientCareService,
   storeService
 } from '../../services';
+import { ADMIN_MOTION, MOTION_EASE } from '../animations';
 import { Badge, Button, Modal, PageSkeleton } from '../ui';
 
 const ICON_MAP = {
@@ -59,7 +61,9 @@ function getInitials(name = '') {
 
 export default function AdminLayout() {
   const navigate = useNavigate();
+  const location = useLocation();
   const searchBoxRef = useRef(null);
+  const notifBoxRef = useRef(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [globalQuery, setGlobalQuery] = useState('');
@@ -125,9 +129,22 @@ export default function AdminLayout() {
       if (searchBoxRef.current && !searchBoxRef.current.contains(e.target)) {
         setSearchFocused(false);
       }
+      if (notifBoxRef.current && !notifBoxRef.current.contains(e.target)) {
+        setNotifOpen(false);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        setSearchFocused(false);
+        setNotifOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   const alertCount = (stockSummary.expiring30 || 0) + (stockSummary.lowStock || 0);
@@ -290,13 +307,19 @@ export default function AdminLayout() {
     unreadInquiries > 0;
 
   return (
-    <div className="min-h-screen flex bg-page-canvas text-ink-charcoal">
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 z-[70] bg-forest-pine/45 lg:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
+    <div className="min-h-screen flex bg-page-canvas text-ink-charcoal medora-admin-shell">
+      <AnimatePresence>
+        {sidebarOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-[70] bg-forest-pine/45 lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Persistent 248px Left Sidebar (#0B2E26 Deep Forest Pine) */}
       <aside
@@ -307,7 +330,14 @@ export default function AdminLayout() {
       >
         <div>
           <div className="h-topbar px-6 border-b border-primary/30 flex items-center gap-2.5 shrink-0">
-            <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <svg
+              width="30"
+              height="30"
+              viewBox="0 0 34 34"
+              fill="none"
+              aria-hidden="true"
+              className="transition-transform duration-200 hover:rotate-3 shrink-0"
+            >
               <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1" />
               <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6" />
             </svg>
@@ -331,31 +361,47 @@ export default function AdminLayout() {
                   end={Boolean(item.end)}
                   onClick={() => setSidebarOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center justify-between gap-2 py-2.5 px-3.5 rounded-r border-l-4 font-label text-label-md transition-colors duration-state-change ${
+                    `group relative flex items-center justify-between gap-2 py-2.5 px-3.5 rounded-r font-label text-label-md transition-colors duration-150 active:scale-[0.98] ${
                       isActive
-                        ? 'bg-primary/30 border-l-primary text-on-forest-pine font-semibold'
-                        : 'border-l-transparent text-primary-tint hover:bg-primary/20 hover:text-on-forest-pine'
+                        ? 'text-on-forest-pine font-semibold'
+                        : 'text-primary-tint hover:bg-primary/20 hover:text-on-forest-pine'
                     }`
                   }
                 >
-                  <span className="inline-flex items-center gap-2.5">
-                    <IconComp size={16} aria-hidden="true" />
-                    <span>{item.label}</span>
-                  </span>
-                  {item.showRefillBadge && urgentRefillsCount > 0 && (
-                    <Badge variant="terracotta" tabular>
-                      {urgentRefillsCount}
-                    </Badge>
-                  )}
-                  {item.showAlertBadge && alertCount > 0 && (
-                    <Badge variant="amber" tabular>
-                      {alertCount}
-                    </Badge>
-                  )}
-                  {item.showInquiryBadge && unreadInquiries > 0 && (
-                    <Badge variant="cerulean" tabular>
-                      {unreadInquiries}
-                    </Badge>
+                  {({ isActive }) => (
+                    <>
+                      {isActive && (
+                        <motion.span
+                          layoutId="admin-sidebar-active-pill"
+                          transition={ADMIN_MOTION.springPill}
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-r bg-primary/30 border-l-4 border-l-primary pointer-events-none"
+                        />
+                      )}
+                      <span className="relative z-10 inline-flex items-center gap-2.5">
+                        <IconComp size={16} aria-hidden="true" className="adm-icon shrink-0" />
+                        <span className="transition-transform duration-150 group-hover:translate-x-0.5">
+                          {item.label}
+                        </span>
+                      </span>
+                      <span className="relative z-10 inline-flex items-center gap-1">
+                        {item.showRefillBadge && urgentRefillsCount > 0 && (
+                          <Badge variant="terracotta" tabular>
+                            {urgentRefillsCount}
+                          </Badge>
+                        )}
+                        {item.showAlertBadge && alertCount > 0 && (
+                          <Badge variant="amber" tabular>
+                            {alertCount}
+                          </Badge>
+                        )}
+                        {item.showInquiryBadge && unreadInquiries > 0 && (
+                          <Badge variant="cerulean" tabular>
+                            {unreadInquiries}
+                          </Badge>
+                        )}
+                      </span>
+                    </>
                   )}
                 </NavLink>
               );
@@ -365,7 +411,7 @@ export default function AdminLayout() {
 
         {/* Sidebar Footer: Single Admin Profile + Reset Demo Data */}
         <div className="p-3.5 border-t border-primary/30 flex flex-col gap-2.5">
-          <div className="bg-white/10 border border-primary/45 rounded-lg p-2.5 flex items-center gap-2.5">
+          <div className="bg-white/10 border border-primary/45 hover:border-primary/70 rounded-lg p-2.5 flex items-center gap-2.5 transition-colors duration-150">
             {user.photoUrl && !avatarFailed ? (
               <img
                 src={user.photoUrl}
@@ -394,7 +440,7 @@ export default function AdminLayout() {
               aria-label="Sign out of Admin Console"
               title="Sign out"
               onClick={handleLogout}
-              className="bg-transparent border-0 text-primary-tint hover:text-on-forest-pine cursor-pointer p-1 shrink-0"
+              className="group bg-transparent border-0 text-primary-tint hover:text-on-forest-pine cursor-pointer p-1 shrink-0 transition-transform duration-150 hover:translate-x-0.5"
             >
               <LogOut size={15} />
             </button>
@@ -403,9 +449,13 @@ export default function AdminLayout() {
           <button
             type="button"
             onClick={() => setResetModalOpen(true)}
-            className="w-full py-1.5 px-3 rounded border border-primary/40 bg-transparent hover:bg-primary/20 text-primary-tint hover:text-on-forest-pine font-label text-[12px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+            className="group adm-press w-full py-1.5 px-3 rounded border border-primary/40 bg-transparent hover:bg-primary/20 hover:border-primary/70 text-primary-tint hover:text-on-forest-pine font-label text-[12px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <RotateCcw size={13} aria-hidden="true" />
+            <RotateCcw
+              size={13}
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:-rotate-90"
+            />
             <span>Reset Demo Data</span>
           </button>
         </div>
@@ -451,55 +501,61 @@ export default function AdminLayout() {
                 />
               </form>
 
-              {searchFocused && globalQuery.trim().length >= 2 && (
-                <div
-                  role="listbox"
-                  aria-label="Global admin search results"
-                  className="absolute left-0 right-0 top-[calc(100%+6px)] bg-card-surface border border-border-architectural rounded-lg shadow-popover z-[100] max-h-[380px] overflow-y-auto"
-                  data-lenis-prevent
-                >
-                  {!searchResults || searchResults.total === 0 ? (
-                    <div className="px-4 py-4 font-body text-body-sm text-muted-slate">
-                      No matching patients, SKUs, batches, licences, or inquiries for &ldquo;{globalQuery}&rdquo;.
-                    </div>
-                  ) : (
-                    <div className="py-1.5 divide-y divide-border-architectural">
-                      {searchResults.groups.map((group) => {
-                        const GroupIcon = group.icon;
-                        return (
-                          <div key={group.key} className="py-1.5">
-                            <div className="px-3.5 py-1 flex items-center gap-1.5 font-label text-[11px] font-semibold uppercase tracking-wide text-muted-slate">
-                              <GroupIcon size={12} className="text-primary" aria-hidden="true" />
-                              <span>{group.title}</span>
+              <AnimatePresence>
+                {searchFocused && globalQuery.trim().length >= 2 && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6, scale: 0.985 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -4, scale: 0.985 }}
+                    transition={{ duration: 0.16, ease: MOTION_EASE }}
+                    role="listbox"
+                    aria-label="Global admin search results"
+                    className="absolute left-0 right-0 top-[calc(100%+6px)] bg-card-surface border border-border-architectural rounded-lg shadow-popover z-[100] max-h-[380px] overflow-y-auto"
+                    data-lenis-prevent
+                  >
+                    {!searchResults || searchResults.total === 0 ? (
+                      <div className="px-4 py-4 font-body text-body-sm text-muted-slate">
+                        No matching patients, SKUs, batches, licences, or inquiries for &ldquo;{globalQuery}&rdquo;.
+                      </div>
+                    ) : (
+                      <div className="py-1.5 divide-y divide-border-architectural">
+                        {searchResults.groups.map((group) => {
+                          const GroupIcon = group.icon;
+                          return (
+                            <div key={group.key} className="py-1.5">
+                              <div className="px-3.5 py-1 flex items-center gap-1.5 font-label text-[11px] font-semibold uppercase tracking-wide text-muted-slate">
+                                <GroupIcon size={12} className="text-primary" aria-hidden="true" />
+                                <span>{group.title}</span>
+                              </div>
+                              {group.items.map((entry) => (
+                                <button
+                                  key={entry.id}
+                                  type="button"
+                                  onClick={() => handleSelectSearchResult(entry.to)}
+                                  className="adm-row w-full text-left px-3.5 py-2 bg-transparent border-0 cursor-pointer flex flex-col gap-0.5"
+                                >
+                                  <span className="font-label text-label-sm font-semibold text-ink-charcoal truncate">
+                                    {entry.label}
+                                  </span>
+                                  <span className="font-body text-[11px] text-muted-slate truncate tabular-nums">
+                                    {entry.sub}
+                                  </span>
+                                </button>
+                              ))}
                             </div>
-                            {group.items.map((entry) => (
-                              <button
-                                key={entry.id}
-                                type="button"
-                                onClick={() => handleSelectSearchResult(entry.to)}
-                                className="w-full text-left px-3.5 py-2 hover:bg-stone-surface bg-transparent border-0 cursor-pointer flex flex-col gap-0.5 transition-colors"
-                              >
-                                <span className="font-label text-label-sm font-semibold text-ink-charcoal truncate">
-                                  {entry.label}
-                                </span>
-                                <span className="font-body text-[11px] text-muted-slate truncate tabular-nums">
-                                  {entry.sub}
-                                </span>
-                              </button>
-                            ))}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              )}
+                          );
+                        })}
+                      </div>
+                    )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
             {branches.length > 1 && (
-              <div className="hidden xl:inline-flex items-center gap-1.5 px-2.5 h-9 rounded border border-border-architectural bg-card-surface">
+              <div className="adm-press hidden xl:inline-flex items-center gap-1.5 px-2.5 h-9 rounded border border-border-architectural hover:border-primary/50 bg-card-surface">
                 <Building2 size={14} className="text-primary shrink-0" aria-hidden="true" />
                 <select
                   aria-label="Active pharmacy branch"
@@ -518,88 +574,98 @@ export default function AdminLayout() {
 
             <Link
               to={PUBLIC_ROUTES.HOME}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm font-semibold hover:opacity-90 transition-opacity"
+              className="adm-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm font-semibold hover:opacity-90 hover:shadow-sm"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" aria-hidden="true" />
               <span className="hidden sm:inline">Public Site Live</span>
             </Link>
 
-            <div className="relative">
+            <div ref={notifBoxRef} className="relative">
               <Button
                 variant="secondary"
                 iconOnly
+                className="group"
                 aria-label="Open compliance and refill alerts"
                 onClick={() => setNotifOpen((v) => !v)}
               >
-                <Bell size={16} />
+                <Bell
+                  size={16}
+                  className="transition-transform duration-200 group-hover:rotate-12"
+                />
               </Button>
               {hasBellBadge && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-[7px] right-[7px] w-2 h-2 rounded-full bg-accent-terracotta"
+                  className="absolute top-[7px] right-[7px] w-2 h-2 rounded-full bg-accent-terracotta animate-pulse pointer-events-none"
                 />
               )}
 
-              {notifOpen && (
-                <div
-                  className="absolute right-0 top-[calc(100%+8px)] w-[350px] bg-card-surface border border-border-architectural rounded-md shadow-popover z-[100] overflow-hidden"
-                  data-lenis-prevent
-                >
-                  <div className="px-4 py-3 border-b border-border-architectural flex items-center justify-between">
-                    <span className="font-label text-label-lg text-ink-charcoal">
-                      Refill &amp; Desk Alerts
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setNotifOpen(false)}
-                      className="bg-transparent border-0 text-muted-slate hover:text-ink-charcoal cursor-pointer p-0.5"
-                      aria-label="Close notifications"
-                    >
-                      <X size={15} />
-                    </button>
-                  </div>
-                  <div className="p-3 flex flex-col gap-2.5">
-                    {urgentRefillsCount > 0 && (
-                      <Link
-                        to={ADMIN_ROUTES.REFILLS}
+              <AnimatePresence>
+                {notifOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6, scale: 0.985 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -4, scale: 0.985 }}
+                    transition={{ duration: 0.16, ease: MOTION_EASE }}
+                    className="absolute right-0 top-[calc(100%+8px)] w-[350px] bg-card-surface border border-border-architectural rounded-md shadow-popover z-[100] overflow-hidden"
+                    data-lenis-prevent
+                  >
+                    <div className="px-4 py-3 border-b border-border-architectural flex items-center justify-between">
+                      <span className="font-label text-label-lg text-ink-charcoal">
+                        Refill &amp; Desk Alerts
+                      </span>
+                      <button
+                        type="button"
                         onClick={() => setNotifOpen(false)}
-                        className="block p-2.5 rounded bg-terracotta-tint text-on-terracotta-tint font-body text-body-sm hover:opacity-90"
+                        className="bg-transparent border-0 text-muted-slate hover:text-ink-charcoal cursor-pointer p-0.5 transition-transform duration-150 hover:rotate-90"
+                        aria-label="Close notifications"
                       >
-                        <strong className="tabular-nums">{urgentRefillsCount}</strong> patient(s)
-                        have medicines ending tomorrow / overdue. Call or WhatsApp now.
-                      </Link>
-                    )}
-                    {pendingAppointments > 0 && (
+                        <X size={15} />
+                      </button>
+                    </div>
+                    <div className="p-3 flex flex-col gap-2.5">
+                      {urgentRefillsCount > 0 && (
+                        <Link
+                          to={ADMIN_ROUTES.REFILLS}
+                          onClick={() => setNotifOpen(false)}
+                          className="adm-press block p-2.5 rounded bg-terracotta-tint text-on-terracotta-tint font-body text-body-sm hover:opacity-90"
+                        >
+                          <strong className="tabular-nums">{urgentRefillsCount}</strong> patient(s)
+                          have medicines ending tomorrow / overdue. Call or WhatsApp now.
+                        </Link>
+                      )}
+                      {pendingAppointments > 0 && (
+                        <Link
+                          to={`${ADMIN_ROUTES.REFILLS}?tab=appointments`}
+                          onClick={() => setNotifOpen(false)}
+                          className="adm-press block p-2.5 rounded bg-amber-tint text-on-amber-tint font-body text-body-sm hover:opacity-90"
+                        >
+                          <strong className="tabular-nums">{pendingAppointments}</strong> patient
+                          consultation appointment(s) awaiting confirmation.
+                        </Link>
+                      )}
+                      {unreadInquiries > 0 && (
+                        <Link
+                          to={ADMIN_ROUTES.INQUIRIES}
+                          onClick={() => setNotifOpen(false)}
+                          className="adm-press block p-2.5 rounded bg-primary-tint text-on-primary-tint font-body text-body-sm hover:opacity-90"
+                        >
+                          <strong className="tabular-nums">{unreadInquiries}</strong> unread patient
+                          inquir{unreadInquiries === 1 ? 'y' : 'ies'} in Inbox.
+                        </Link>
+                      )}
                       <Link
-                        to={`${ADMIN_ROUTES.REFILLS}?tab=appointments`}
+                        to={ADMIN_ROUTES.INVENTORY}
                         onClick={() => setNotifOpen(false)}
-                        className="block p-2.5 rounded bg-amber-tint text-on-amber-tint font-body text-body-sm hover:opacity-90"
+                        className="adm-press block p-2.5 rounded bg-cerulean-tint text-on-cerulean-tint font-body text-body-sm hover:opacity-90"
                       >
-                        <strong className="tabular-nums">{pendingAppointments}</strong> patient
-                        consultation appointment(s) awaiting confirmation.
+                        <strong className="tabular-nums">{stockSummary.expiring30}</strong> batch(es)
+                        expiring in 30d · <strong className="tabular-nums">{stockSummary.lowStock}</strong> low stock.
                       </Link>
-                    )}
-                    {unreadInquiries > 0 && (
-                      <Link
-                        to={ADMIN_ROUTES.INQUIRIES}
-                        onClick={() => setNotifOpen(false)}
-                        className="block p-2.5 rounded bg-primary-tint text-on-primary-tint font-body text-body-sm hover:opacity-90"
-                      >
-                        <strong className="tabular-nums">{unreadInquiries}</strong> unread patient
-                        inquir{unreadInquiries === 1 ? 'y' : 'ies'} in Inbox.
-                      </Link>
-                    )}
-                    <Link
-                      to={ADMIN_ROUTES.INVENTORY}
-                      onClick={() => setNotifOpen(false)}
-                      className="block p-2.5 rounded bg-cerulean-tint text-on-cerulean-tint font-body text-body-sm hover:opacity-90"
-                    >
-                      <strong className="tabular-nums">{stockSummary.expiring30}</strong> batch(es)
-                      expiring in 30d · <strong className="tabular-nums">{stockSummary.lowStock}</strong> low stock.
-                    </Link>
-                  </div>
-                </div>
-              )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             <Button
@@ -616,9 +682,17 @@ export default function AdminLayout() {
 
         {/* Main Admin Workspace */}
         <main className="flex-1 p-4 lg:p-8 flex flex-col gap-6" data-lenis-prevent>
-          <Suspense fallback={<PageSkeleton />}>
-            <Outlet />
-          </Suspense>
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: ADMIN_MOTION.pageDuration, ease: MOTION_EASE }}
+            className="flex-1 flex flex-col"
+          >
+            <Suspense fallback={<PageSkeleton />}>
+              <Outlet />
+            </Suspense>
+          </motion.div>
         </main>
       </div>
 

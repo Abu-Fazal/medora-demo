@@ -38,7 +38,7 @@ export default function DataTable({
             {rows.map((row, idx) => (
               <tr
                 key={typeof rowKey === 'function' ? rowKey(row, idx) : row[rowKey]}
-                className="hover:bg-stone-surface/60 transition-colors duration-state-change"
+                className="adm-row"
               >
                 {columns.map((col) => (
                   <td

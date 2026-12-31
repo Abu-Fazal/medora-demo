@@ -2,7 +2,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { storeService } from '../../../services';
-import { MagneticButton, ScrollReveal } from '../../../shared/animations';
+import { CardReveal, CropTextReveal, CubertoButton } from '../../../shared/animations';
 import { Button, Input, Modal } from '../../../shared/ui';
 
 export default function ProcurementBanner({ branch, openExternal = false, onCloseExternal }) {
@@ -31,9 +31,11 @@ export default function ProcurementBanner({ branch, openExternal = false, onClos
       return;
     }
     const res = storeService.submitInquiry({
+      branchId: branch?.branchId || 'branch_gk2',
       fullName: form.fullName.trim(),
-      phone: form.phone.trim(),
+      contact: form.phone.trim(),
       topic: 'Special Order Procurement (24h C&F)',
+      medicineName: form.molecule.trim(),
       message: `${form.molecule.trim()}${form.notes.trim() ? ` — ${form.notes.trim()}` : ''}`
     });
     if (res.ok) {
@@ -44,33 +46,41 @@ export default function ProcurementBanner({ branch, openExternal = false, onClos
 
   return (
     <>
-      <ScrollReveal>
+      <CardReveal y={48} duration={1.5}>
         <div
           id="procurement-banner"
           className="bg-accent-terracotta rounded-xl p-4 sm:p-6 border border-border-architectural"
         >
           <div className="bg-card-surface border border-border-architectural rounded-lg p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="min-w-0">
-              <h2 className="font-display text-[20px] sm:text-headline-md text-ink-charcoal leading-snug">
-                Can&apos;t find your medicine? Request procurement
-              </h2>
-              <p className="font-body text-body-sm text-muted-slate mt-1.5 leading-relaxed">
-                Send us the molecule or oncology/biologic brand name. Our{' '}
-                {branch?.shortName || 'GK-II'} desk confirms authorized distributor ETA within 20
-                minutes.
-              </p>
+              <CropTextReveal
+                as="h2"
+                variant="heading"
+                text="Can't find your medicine? Request procurement"
+                accentPhrase="Request procurement"
+                accentClassName="text-primary"
+                className="font-display text-[20px] sm:text-headline-md text-ink-charcoal leading-snug"
+              />
+              <CropTextReveal
+                as="p"
+                variant="paragraph"
+                delay={0.14}
+                text={`Send us the molecule or oncology/biologic brand name. Our ${branch?.shortName || 'GK-II'} desk confirms authorized distributor ETA within 20 minutes.`}
+                className="font-body text-body-sm text-muted-slate mt-1.5 leading-relaxed"
+              />
             </div>
-            <MagneticButton
+            <CubertoButton
               type="button"
+              variant="accent"
               onClick={() => setInternalOpen(true)}
-              className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-lg transition-colors duration-state-change cursor-pointer border-0"
+              trailingIcon={<ArrowRight size={16} aria-hidden="true" />}
+              className="w-full md:w-auto shrink-0 px-5 py-2.5 text-label-lg"
             >
-              <span>Request Special Order</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </MagneticButton>
+              Request Special Order
+            </CubertoButton>
           </div>
         </div>
-      </ScrollReveal>
+      </CardReveal>
 
       <Modal
         open={isOpen}

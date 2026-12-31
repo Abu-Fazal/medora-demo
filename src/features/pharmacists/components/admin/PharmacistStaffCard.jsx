@@ -47,8 +47,10 @@ export default function PharmacistStaffCard({
 
   return (
     <article
-      className={`bg-card-surface border rounded-lg p-5 sm:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-5 transition-colors ${
-        isPrimary ? 'border-primary/45' : 'border-border-architectural'
+      className={`adm-card bg-card-surface border rounded-lg p-5 sm:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-5 ${
+        isPrimary
+          ? 'border-primary/45 hover:border-primary/70'
+          : 'border-border-architectural hover:border-primary/50'
       }`}
     >
       {/* Left: Portrait Uploader + Credentials */}
@@ -60,14 +62,16 @@ export default function PharmacistStaffCard({
               : 'border-border-architectural bg-stone-surface'
           }`}
         >
-          <img
-            src={pharmacist.photoUrl || '/images/pharmacist-verma.png'}
-            onError={(e) => {
-              e.currentTarget.src = '/images/pharmacist-verma.png';
-            }}
-            alt={pharmacist.name}
-            className="w-16 h-16 rounded object-cover border border-border-architectural block"
-          />
+          <div className="overflow-hidden rounded border border-border-architectural">
+            <img
+              src={pharmacist.photoUrl || '/images/pharmacist-verma.png'}
+              onError={(e) => {
+                e.currentTarget.src = '/images/pharmacist-verma.png';
+              }}
+              alt={pharmacist.name}
+              className="w-16 h-16 object-cover block transition-transform duration-200 hover:scale-105"
+            />
+          </div>
           <input
             ref={photoInputRef}
             type="file"

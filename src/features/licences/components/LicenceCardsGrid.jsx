@@ -10,7 +10,11 @@ import {
   Snowflake
 } from 'lucide-react';
 import { formatDateDDMMMYYYY } from '../../../core/utils/formatters';
-import { ScrollReveal } from '../../../shared/animations';
+import {
+  CropTextReveal,
+  CubertoButton,
+  ScrollStaggerGroup
+} from '../../../shared/animations';
 import { Badge } from '../../../shared/ui';
 
 function getCardIcon(lic) {
@@ -55,13 +59,19 @@ export default function LicenceCardsGrid({ licences = [], branch, onPreview }) {
     <section className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 py-12 lg:py-16">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal">
-            Active Statutory Certificates
-          </h2>
-          <p className="font-body text-body-md text-muted-slate mt-1.5">
-            Copy registration numbers to cross-verify directly on state and central regulatory
-            portals.
-          </p>
+          <CropTextReveal
+            as="h2"
+            variant="heading"
+            text="Active Statutory Certificates"
+            className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal"
+          />
+          <CropTextReveal
+            as="p"
+            variant="paragraph"
+            delay={0.14}
+            text="Copy registration numbers to cross-verify directly on state and central regulatory portals."
+            className="font-body text-body-md text-muted-slate mt-1.5"
+          />
         </div>
         {copiedId && (
           <span
@@ -74,9 +84,11 @@ export default function LicenceCardsGrid({ licences = [], branch, onPreview }) {
         )}
       </div>
 
-      <ScrollReveal
+      <ScrollStaggerGroup
         selector=".licence-card"
-        stagger={0.08}
+        y={56}
+        duration={1.6}
+        stagger={0.1}
         className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch"
       >
         {licences.map((lic) => {
@@ -88,12 +100,16 @@ export default function LicenceCardsGrid({ licences = [], branch, onPreview }) {
           return (
             <article
               key={lic.licenceId}
-              className="licence-card bg-card-surface border border-border-architectural hover:border-border-strong rounded-xl p-5 sm:p-6 lg:p-8 flex flex-col justify-between gap-6 transition-colors duration-state-change min-w-0"
+              className="licence-card cb-bento-card group bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-5 sm:p-6 lg:p-8 flex flex-col justify-between gap-6 min-w-0"
             >
               <div className="flex flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-architectural pb-4">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Icon size={20} className={`${cls} shrink-0`} aria-hidden="true" />
+                    <Icon
+                      size={20}
+                      className={`${cls} shrink-0 transition-transform duration-500 ease-out group-hover:scale-110`}
+                      aria-hidden="true"
+                    />
                     <h3 className="font-display text-headline-sm text-ink-charcoal leading-snug">
                       {lic.title}
                     </h3>
@@ -147,15 +163,16 @@ export default function LicenceCardsGrid({ licences = [], branch, onPreview }) {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border-architectural">
-                <button
+                <CubertoButton
                   type="button"
+                  variant="forest"
                   onClick={() => onPreview?.(lic)}
                   data-cursor="VIEW"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-forest-pine hover:bg-forest-pine-hover text-on-forest-pine font-label text-label-md transition-colors duration-state-change cursor-pointer border-0"
+                  icon={<Eye size={15} aria-hidden="true" />}
+                  className="px-4 py-2 text-label-md"
                 >
-                  <Eye size={15} aria-hidden="true" />
-                  <span>{isGst ? 'Preview Certificate' : 'Preview Scanned Copy'}</span>
-                </button>
+                  {isGst ? 'Preview Certificate' : 'Preview Scanned Copy'}
+                </CubertoButton>
 
                 <button
                   type="button"
@@ -175,7 +192,7 @@ export default function LicenceCardsGrid({ licences = [], branch, onPreview }) {
             </article>
           );
         })}
-      </ScrollReveal>
+      </ScrollStaggerGroup>
     </section>
   );
 }

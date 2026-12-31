@@ -24,14 +24,20 @@ export default function Tabs({
             role="tab"
             aria-selected={isActive}
             onClick={() => onChange?.(tab.key)}
-            className={`relative inline-flex items-center gap-1.5 pt-2.5 pb-3 px-0.5 bg-transparent border-0 cursor-pointer font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ${
+            className={`relative inline-flex items-center gap-1.5 pt-2.5 pb-3 px-0.5 bg-transparent border-0 cursor-pointer font-label text-label-lg whitespace-nowrap transition-colors duration-150 active:scale-[0.98] ${
               isActive ? 'text-ink-charcoal' : 'text-muted-slate hover:text-ink-charcoal'
             }`}
           >
             {tab.icon}
             <span>{tab.label}</span>
             {tab.count !== undefined && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-stone-surface border border-border-architectural text-[11px] font-medium text-ink-charcoal tabular-nums">
+              <span
+                className={`inline-flex items-center px-2 py-0.5 rounded-full border text-[11px] font-medium tabular-nums transition-colors duration-150 ${
+                  isActive
+                    ? 'bg-primary-tint text-on-primary-tint border-primary/25'
+                    : 'bg-stone-surface text-muted-slate border-border-architectural'
+                }`}
+              >
                 {tab.count}
               </span>
             )}

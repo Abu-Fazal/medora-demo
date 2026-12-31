@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { formatINR } from '../../../core/utils/formatters';
+import { CardReveal } from '../../../shared/animations';
 import { Badge, DataTable } from '../../../shared/ui';
 import { getClassBadge, getStockBadge } from './CatalogGridView';
 
@@ -10,17 +11,23 @@ export default function CatalogTableView({ items = [], onCheckStore }) {
       header: 'Brand & Pack',
       render: (med) => (
         <div className="flex items-center gap-3 min-w-[200px]">
-          <img
-            src={med.imageUrl || '/images/med-augmentin.png'}
-            alt={med.name}
-            loading="lazy"
-            onError={(e) => {
-              if (e.currentTarget.getAttribute('src') !== '/images/med-augmentin.png') {
-                e.currentTarget.src = '/images/med-augmentin.png';
-              }
-            }}
-            className="w-10 h-10 rounded object-cover border border-border-architectural bg-stone-surface shrink-0"
-          />
+          <Link
+            to={`/medicines/${med.medicineId}`}
+            className="cb-media-card block w-10 h-10 rounded border border-border-architectural bg-stone-surface shrink-0"
+          >
+            <img
+              src={med.imageUrl || '/images/med-augmentin.png'}
+              alt={med.name}
+              loading="lazy"
+              decoding="async"
+              onError={(e) => {
+                if (e.currentTarget.getAttribute('src') !== '/images/med-augmentin.png') {
+                  e.currentTarget.src = '/images/med-augmentin.png';
+                }
+              }}
+              className="cb-media-img w-full h-full object-cover"
+            />
+          </Link>
           <div className="min-w-0">
             <Link
               to={`/medicines/${med.medicineId}`}
@@ -109,5 +116,9 @@ export default function CatalogTableView({ items = [], onCheckStore }) {
     }
   ];
 
-  return <DataTable columns={columns} rows={items} rowKey="medicineId" />;
+  return (
+    <CardReveal immediate y={24} duration={1.05}>
+      <DataTable columns={columns} rows={items} rowKey="medicineId" />
+    </CardReveal>
+  );
 }

@@ -1,4 +1,4 @@
-import { AnimatedCounter, ScrollReveal } from '../../../shared/animations';
+import { AnimatedCounter, ScrollStaggerGroup } from '../../../shared/animations';
 
 export default function ImpactStatsSection({ branch }) {
   const estYear = branch?.establishedYear || 2011;
@@ -56,15 +56,17 @@ export default function ImpactStatsSection({ branch }) {
       aria-label="Impact and Heritage"
       className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 pb-12 lg:pb-16 2xl:pb-20"
     >
-      <ScrollReveal
+      <ScrollStaggerGroup
         selector=".impact-card"
-        stagger={0.08}
+        y={56}
+        duration={1.6}
+        stagger={0.1}
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 2xl:gap-6 items-stretch"
       >
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className={`impact-card border rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-2.5 ${stat.cardCls}`}
+            className={`impact-card cb-bento-card border rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-2.5 ${stat.cardCls}`}
           >
             <span className={`font-label text-label-sm ${stat.labelCls}`}>{stat.label}</span>
             <p className={`font-display text-kpi-lg 2xl:text-[32px] tabular-nums ${stat.valueCls}`}>
@@ -77,7 +79,7 @@ export default function ImpactStatsSection({ branch }) {
             <p className={`font-body text-body-sm ${stat.captionCls}`}>{stat.caption}</p>
           </div>
         ))}
-      </ScrollReveal>
+      </ScrollStaggerGroup>
     </section>
   );
 }

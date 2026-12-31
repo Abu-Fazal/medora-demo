@@ -13,7 +13,7 @@ import {
   RotateCcw,
   TrainFront
 } from 'lucide-react';
-import { MagneticButton } from '../../../shared/animations';
+import { CardReveal, CubertoButton } from '../../../shared/animations';
 
 const BRANCH_MAP_META = {
   branch_gk2: {
@@ -194,6 +194,7 @@ export default function StoreMapSection({ branch }) {
       aria-label="Interactive Store Location Map"
       className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 pb-10 lg:pb-12"
     >
+      <CardReveal immediate delay={0.18} y={36} duration={1.45}>
       <div className="relative bg-card-surface border border-border-architectural rounded-xl overflow-hidden flex flex-col lg:block">
         {/* Styled Light Architectural Street Map Canvas */}
         <div className="w-full h-[340px] sm:h-[400px] lg:h-[490px] 2xl:h-[520px] bg-stone-surface relative overflow-hidden">
@@ -274,7 +275,7 @@ export default function StoreMapSection({ branch }) {
                   key={pin.id}
                   type="button"
                   onClick={() => setSelectedPinId(pin.id)}
-                  className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-label text-label-sm transition-colors cursor-pointer absolute ${
+                  className={`adm-press hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-label text-label-sm cursor-pointer absolute ${
                     pin.positionClass
                   } ${
                     isSelected
@@ -313,7 +314,7 @@ export default function StoreMapSection({ branch }) {
               onClick={handleZoomIn}
               aria-label="Zoom in map"
               disabled={zoomLevel >= 1.3}
-              className="w-9 h-9 rounded-lg bg-card-surface border border-border-architectural text-ink-charcoal hover:bg-stone-surface disabled:opacity-45 inline-flex items-center justify-center cursor-pointer transition-colors"
+              className="adm-press w-9 h-9 rounded-lg bg-card-surface border border-border-architectural text-ink-charcoal hover:bg-stone-surface disabled:opacity-45 inline-flex items-center justify-center cursor-pointer"
             >
               <Plus size={16} aria-hidden="true" />
             </button>
@@ -322,7 +323,7 @@ export default function StoreMapSection({ branch }) {
               onClick={handleZoomOut}
               aria-label="Zoom out map"
               disabled={zoomLevel <= 1}
-              className="w-9 h-9 rounded-lg bg-card-surface border border-border-architectural text-ink-charcoal hover:bg-stone-surface disabled:opacity-45 inline-flex items-center justify-center cursor-pointer transition-colors"
+              className="adm-press w-9 h-9 rounded-lg bg-card-surface border border-border-architectural text-ink-charcoal hover:bg-stone-surface disabled:opacity-45 inline-flex items-center justify-center cursor-pointer"
             >
               <Minus size={16} aria-hidden="true" />
             </button>
@@ -330,7 +331,7 @@ export default function StoreMapSection({ branch }) {
               type="button"
               onClick={handleResetView}
               aria-label="Reset map view"
-              className="w-9 h-9 rounded-lg bg-card-surface border border-border-architectural text-ink-charcoal hover:bg-stone-surface inline-flex items-center justify-center cursor-pointer transition-colors"
+              className="adm-press w-9 h-9 rounded-lg bg-card-surface border border-border-architectural text-ink-charcoal hover:bg-stone-surface inline-flex items-center justify-center cursor-pointer"
             >
               <RotateCcw size={15} aria-hidden="true" />
             </button>
@@ -383,7 +384,7 @@ export default function StoreMapSection({ branch }) {
               type="button"
               onClick={handleCopyCoords}
               aria-label="Copy GPS coordinates"
-              className="w-8 h-8 rounded bg-forest-pine border border-primary/40 hover:bg-primary text-primary-tint hover:text-on-primary inline-flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+              className="adm-press w-8 h-8 rounded bg-forest-pine border border-primary/40 hover:bg-primary text-primary-tint hover:text-on-primary inline-flex items-center justify-center shrink-0 cursor-pointer"
             >
               {coordsCopied ? (
                 <Check size={14} aria-hidden="true" />
@@ -395,21 +396,22 @@ export default function StoreMapSection({ branch }) {
 
           {/* Primary Actions: Google Maps Directions + Copy Address */}
           <div className="flex flex-col sm:flex-row gap-2.5 pt-0.5">
-            <MagneticButton
+            <CubertoButton
               as="a"
               href={mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-md font-semibold transition-colors duration-state-change text-center"
+              variant="accent"
+              icon={<Navigation size={15} className="shrink-0" aria-hidden="true" />}
+              className="flex-1 px-4 py-2.5 text-label-md text-center"
             >
-              <Navigation size={15} className="shrink-0" aria-hidden="true" />
-              <span>Get Google Maps Directions</span>
-            </MagneticButton>
+              Get Google Maps Directions
+            </CubertoButton>
 
             <button
               type="button"
               onClick={handleCopyAddress}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md font-semibold transition-colors duration-state-change cursor-pointer border-0 shrink-0"
+              className="adm-press inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md font-semibold cursor-pointer border-0 shrink-0"
             >
               {addressCopied ? (
                 <Check size={15} className="shrink-0" aria-hidden="true" />
@@ -421,6 +423,7 @@ export default function StoreMapSection({ branch }) {
           </div>
         </div>
       </div>
+      </CardReveal>
     </section>
   );
 }

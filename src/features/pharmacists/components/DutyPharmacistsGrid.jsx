@@ -1,5 +1,5 @@
 import { Check, Copy } from 'lucide-react';
-import { ScrollReveal } from '../../../shared/animations';
+import { ClipMediaReveal, CropTextReveal, ScrollStaggerGroup } from '../../../shared/animations';
 import { Badge } from '../../../shared/ui';
 
 export default function DutyPharmacistsGrid({ staff = [], onCopyReg, copiedReg }) {
@@ -8,9 +8,13 @@ export default function DutyPharmacistsGrid({ staff = [], onCopyReg, copiedReg }
   return (
     <section className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 pb-12 lg:pb-16">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h2 className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal">
-          Duty &amp; Cold-Chain Pharmacists
-        </h2>
+        <CropTextReveal
+          as="h2"
+          text="Duty & Cold-Chain Pharmacists"
+          accentPhrase="Cold-Chain Pharmacists"
+          accentClassName="text-primary"
+          className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal"
+        />
         {copiedReg && (
           <span
             role="status"
@@ -22,9 +26,11 @@ export default function DutyPharmacistsGrid({ staff = [], onCopyReg, copiedReg }
         )}
       </div>
 
-      <ScrollReveal
+      <ScrollStaggerGroup
         selector=".staff-card"
-        stagger={0.09}
+        y={56}
+        duration={1.6}
+        stagger={0.12}
         className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch"
       >
         {staff.map((member) => {
@@ -34,19 +40,18 @@ export default function DutyPharmacistsGrid({ staff = [], onCopyReg, copiedReg }
           return (
             <article
               key={member.pharmacistId}
-              className="staff-card bg-card-surface border border-border-architectural hover:border-border-strong rounded-xl p-5 sm:p-6 lg:p-8 flex flex-col sm:flex-row gap-5 items-start transition-colors duration-state-change min-w-0"
+              className="staff-card cb-bento-card bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-5 sm:p-6 lg:p-8 flex flex-col sm:flex-row gap-5 items-start transition-colors duration-state-change min-w-0"
             >
-              <img
+              <ClipMediaReveal
                 src={member.photoUrl || '/images/pharmacist-verma.png'}
+                fallbackSrc="/images/pharmacist-verma.png"
                 alt={`${member.name}, ${member.qualification} Pharmacist`}
+                enableParallax={false}
                 loading="lazy"
+                delay={0.08}
                 data-cursor="STAFF"
-                onError={(e) => {
-                  if (e.currentTarget.getAttribute('src') !== '/images/pharmacist-verma.png') {
-                    e.currentTarget.src = '/images/pharmacist-verma.png';
-                  }
-                }}
-                className="w-24 h-24 sm:w-28 sm:h-28 rounded-lg object-cover object-top border border-border-architectural shrink-0 bg-stone-surface"
+                className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl border border-border-architectural shrink-0 bg-stone-surface"
+                imgClassName="object-top"
               />
 
               <div className="flex-1 min-w-0 w-full flex flex-col justify-between gap-3">
@@ -89,7 +94,7 @@ export default function DutyPharmacistsGrid({ staff = [], onCopyReg, copiedReg }
             </article>
           );
         })}
-      </ScrollReveal>
+      </ScrollStaggerGroup>
     </section>
   );
 }

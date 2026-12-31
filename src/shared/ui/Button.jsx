@@ -29,8 +29,8 @@ export default function Button({
 }) {
   const classes = [
     'inline-flex items-center justify-center gap-2 rounded border font-label font-semibold leading-tight whitespace-nowrap cursor-pointer',
-    'transition-all duration-state-change ease-out hover:-translate-y-px active:translate-y-0',
-    'disabled:opacity-55 disabled:cursor-not-allowed disabled:hover:translate-y-0',
+    'transition-[transform,background-color,border-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-px hover:shadow-sm active:translate-y-0 active:scale-[0.97]',
+    'disabled:opacity-55 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none disabled:active:scale-100',
     VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary,
     iconOnly ? 'w-10 h-10 p-0' : SIZE_CLASSES[size] || SIZE_CLASSES.md,
     className

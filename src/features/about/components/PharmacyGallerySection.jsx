@@ -1,5 +1,9 @@
 import { useState } from 'react';
-import { ParallaxFrame, ScrollReveal } from '../../../shared/animations';
+import {
+  ClipMediaReveal,
+  CropTextReveal,
+  ScrollStaggerGroup
+} from '../../../shared/animations';
 import { Modal } from '../../../shared/ui';
 
 export default function PharmacyGallerySection({ branch }) {
@@ -41,24 +45,32 @@ export default function PharmacyGallerySection({ branch }) {
   return (
     <section className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 pb-12 lg:pb-16 2xl:pb-20">
       <div className="mb-8">
-        <h2 className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal">
-          Inside Our Pharmacy
-        </h2>
-        <p className="font-body text-body-md text-muted-slate mt-1.5">
-          A look inside our climate-controlled dispensary at{' '}
-          {branch?.shortName || 'Greater Kailash Part II'}.
-        </p>
+        <CropTextReveal
+          as="h2"
+          variant="heading"
+          text="Inside Our Pharmacy"
+          className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal"
+        />
+        <CropTextReveal
+          as="p"
+          variant="paragraph"
+          delay={0.14}
+          text={`A look inside our climate-controlled dispensary at ${branch?.shortName || 'Greater Kailash Part II'}.`}
+          className="font-body text-body-md text-muted-slate mt-1.5"
+        />
       </div>
 
-      <ScrollReveal
+      <ScrollStaggerGroup
         selector=".gallery-card"
-        stagger={0.09}
+        y={56}
+        duration={1.6}
+        stagger={0.12}
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 2xl:gap-6 items-stretch"
       >
-        {galleryItems.map((item) => (
+        {galleryItems.map((item, idx) => (
           <figure
             key={item.id}
-            className={`gallery-card ${item.spanCls} bg-card-surface border border-border-architectural hover:border-border-strong rounded-xl overflow-hidden flex flex-col transition-colors duration-state-change`}
+            className={`gallery-card cb-bento-card ${item.spanCls} bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl overflow-hidden flex flex-col`}
           >
             <button
               type="button"
@@ -67,12 +79,15 @@ export default function PharmacyGallerySection({ branch }) {
               aria-label={`Inspect photo: ${item.title}`}
               className="block w-full p-0 border-0 bg-transparent text-left cursor-pointer"
             >
-              <ParallaxFrame
+              <ClipMediaReveal
                 src={item.src}
                 fallbackSrc="/images/home-counter.png"
                 alt={item.alt}
-                speed={9}
-                className="w-full h-[240px] sm:h-[300px] 2xl:h-[340px]"
+                delay={idx * 0.1}
+                parallaxSpeed={7}
+                loading="lazy"
+                className="w-full"
+                mediaClassName="h-[240px] sm:h-[300px] 2xl:h-[340px]"
               />
             </button>
             <figcaption className="p-4 sm:p-5 bg-stone-surface border-t border-border-architectural flex-1">
@@ -83,7 +98,7 @@ export default function PharmacyGallerySection({ branch }) {
             </figcaption>
           </figure>
         ))}
-      </ScrollReveal>
+      </ScrollStaggerGroup>
 
       <Modal
         open={Boolean(selectedPhoto)}

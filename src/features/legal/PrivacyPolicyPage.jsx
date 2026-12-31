@@ -6,7 +6,7 @@ import { ENTITIES } from '../../core/config/constants';
 import { PUBLIC_ROUTES } from '../../core/config/routes';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { pharmacistService, storeService } from '../../services';
-import { PageTransition, ScrollReveal, TextMaskReveal } from '../../shared/animations';
+import { CardReveal, CropTextReveal, PageTransition, ScrollStaggerGroup } from '../../shared/animations';
 import LegalTocSidebar from './components/LegalTocSidebar';
 import GrievanceOfficerCard from './components/GrievanceOfficerCard';
 
@@ -118,31 +118,43 @@ export default function PrivacyPolicyPage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
             <div className="min-w-0">
               {/* Metadata Badges */}
-              <div className="flex flex-wrap items-center gap-2 mb-4">
-                <span className="px-3 py-1 rounded-full bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal tabular-nums">
-                  Effective: Jan 1, 2026
-                </span>
-                <span className="px-3 py-1 rounded-full bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal tabular-nums">
-                  Last Updated: Dec 2026
-                </span>
-                <span className="px-3 py-1 rounded-full bg-primary-tint text-on-primary-tint border border-primary/20 font-label text-label-sm font-semibold tabular-nums">
-                  Version 2.4
-                </span>
-              </div>
+              <CardReveal immediate y={18} duration={1.05}>
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  <span className="px-3 py-1 rounded-full bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal tabular-nums">
+                    Effective: Jan 1, 2026
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal tabular-nums">
+                    Last Updated: Dec 2026
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-primary-tint text-on-primary-tint border border-primary/20 font-label text-label-sm font-semibold tabular-nums">
+                    Version 2.4
+                  </span>
+                </div>
+              </CardReveal>
 
-              <TextMaskReveal immediate>
-                <h1 className="font-display text-[32px] sm:text-[42px] md:text-[46px] lg:text-[52px] 2xl:text-[58px] leading-[1.16] font-extrabold tracking-[-0.025em] text-ink-charcoal">
-                  Privacy Policy
-                </h1>
-              </TextMaskReveal>
+              <CropTextReveal
+                as="h1"
+                immediate
+                delay={0.08}
+                text="Privacy Policy"
+                accentPhrase="Policy"
+                accentClassName="text-primary"
+                className="font-display text-[32px] sm:text-[42px] md:text-[46px] lg:text-[52px] 2xl:text-[58px] leading-[1.16] font-extrabold tracking-[-0.025em] text-ink-charcoal"
+              />
             </div>
 
             {/* Print / Save Legal Copy Button */}
-            <div className="flex flex-col items-start lg:items-end gap-1.5 shrink-0 print:hidden">
+            <CardReveal
+              immediate
+              delay={0.16}
+              y={20}
+              duration={1.1}
+              className="flex flex-col items-start lg:items-end gap-1.5 shrink-0 print:hidden"
+            >
               <button
                 type="button"
                 onClick={handlePrintLegalCopy}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-card-surface border border-border-architectural font-label text-label-md font-semibold text-ink-charcoal hover:bg-stone-surface transition-colors duration-state-change cursor-pointer"
+                className="adm-press inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-card-surface border border-border-architectural hover:border-primary/45 font-label text-label-md font-semibold text-ink-charcoal hover:bg-stone-surface cursor-pointer"
               >
                 <Printer size={16} className="text-primary shrink-0" aria-hidden="true" />
                 <span>Print / Save Legal Copy</span>
@@ -155,11 +167,12 @@ export default function PrivacyPolicyPage() {
                   Tip: Choose “Save as PDF” in your browser print dialog for an offline copy.
                 </span>
               )}
-            </div>
+            </CardReveal>
           </div>
 
           {/* Emerald Plain-English Summary Box */}
-          <div className="bg-primary-tint border border-primary/30 rounded-xl p-5 sm:p-6 lg:p-8">
+          <CardReveal immediate delay={0.2} y={32} duration={1.4}>
+          <div className="cb-bento-card bg-primary-tint border border-primary/30 hover:border-primary/55 rounded-xl p-5 sm:p-6 lg:p-8">
             <div className="flex items-center gap-2.5 mb-4">
               <ShieldCheck size={22} className="text-primary shrink-0" aria-hidden="true" />
               <h2 className="font-display text-[20px] sm:text-headline-md text-on-primary-tint">
@@ -183,6 +196,7 @@ export default function PrivacyPolicyPage() {
               ))}
             </ul>
           </div>
+          </CardReveal>
         </section>
 
         {/* 2-Column Editorial Reading Layout (Sticky Left TOC + 720px Crisp Geist Prose) */}
@@ -199,9 +213,11 @@ export default function PrivacyPolicyPage() {
 
             {/* Right Editorial Prose Column */}
             <article className="flex-1 w-full max-w-[720px] 2xl:max-w-[780px] min-w-0">
-              <ScrollReveal
+              <ScrollStaggerGroup
                 selector=".policy-section"
-                stagger={0.05}
+                y={40}
+                duration={1.35}
+                stagger={0.08}
                 className="flex flex-col gap-8 sm:gap-10"
               >
               <section
@@ -305,7 +321,7 @@ export default function PrivacyPolicyPage() {
                 </h2>
                 <GrievanceOfficerCard branch={branch} chiefPharmacist={chiefPharmacist} />
               </section>
-              </ScrollReveal>
+              </ScrollStaggerGroup>
             </article>
           </div>
         </section>

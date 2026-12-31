@@ -4,7 +4,7 @@ import { CheckCircle2, FileUp, Send, ShieldCheck, X } from 'lucide-react';
 import { formatBytes } from '../../../core/utils/formatters';
 import { isValidEmail, isValidPhone } from '../../../core/utils/validators';
 import { storeService } from '../../../services';
-import { MagneticButton } from '../../../shared/animations';
+import { CardReveal, CropTextReveal, CubertoButton } from '../../../shared/animations';
 import { Input } from '../../../shared/ui';
 
 const TOPICS = [
@@ -105,15 +105,24 @@ export default function InquiryFormCard({ branch }) {
   };
 
   return (
-    <div className="bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 lg:p-8 min-w-0">
-      <div className="pb-5 border-b border-border-architectural mb-6">
-        <h2 className="font-display text-[24px] sm:text-headline-lg-mobile lg:text-headline-lg text-ink-charcoal leading-tight">
-          Send a Pharmacy Inquiry
-        </h2>
-        <p className="font-body text-body-md text-muted-slate mt-1.5">
-          Select a topic below so your request routes straight to the right pharmacist.
-        </p>
-      </div>
+    <CardReveal y={48} duration={1.55}>
+      <div className="bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 lg:p-8 min-w-0">
+        <div className="pb-5 border-b border-border-architectural mb-6">
+          <CropTextReveal
+            as="h2"
+            text="Send a Pharmacy Inquiry"
+            accentPhrase="Pharmacy Inquiry"
+            accentClassName="text-primary"
+            className="font-display text-[24px] sm:text-headline-lg-mobile lg:text-headline-lg text-ink-charcoal leading-tight"
+          />
+          <CropTextReveal
+            as="p"
+            variant="paragraph"
+            delay={0.12}
+            text="Select a topic below so your request routes straight to the right pharmacist."
+            className="font-body text-body-md text-muted-slate mt-1.5"
+          />
+        </div>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5 sm:gap-6">
         {/* Topic Selector Chips */}
@@ -273,13 +282,14 @@ export default function InquiryFormCard({ branch }) {
             <span>Schedule H/H1 orders require a valid doctor&apos;s prescription prior to dispatch.</span>
           </p>
 
-          <MagneticButton
+          <CubertoButton
             type="submit"
-            className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-lg transition-colors duration-state-change cursor-pointer border-0"
+            variant="accent"
+            icon={<Send size={16} aria-hidden="true" />}
+            className="w-full sm:w-auto shrink-0 px-6 py-3 text-label-lg"
           >
-            <Send size={16} aria-hidden="true" />
-            <span>Send Message</span>
-          </MagneticButton>
+            Send Message
+          </CubertoButton>
         </div>
 
         {/* Confirmation Banner */}
@@ -297,6 +307,7 @@ export default function InquiryFormCard({ branch }) {
           </div>
         )}
       </form>
-    </div>
+      </div>
+    </CardReveal>
   );
 }
