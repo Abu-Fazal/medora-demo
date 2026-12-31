@@ -196,5 +196,60 @@
     "reorderLevel": 30,
     "expiryDate": "2027-02-18",
     "lastUpdatedAt": "2026-12-28T14:00:00Z"
+  },
+  {
+    "batchId": "bat_se_aug_1",
+    "medicineId": "med_augmentin_625",
+    "branchId": "branch_southex",
+    "batchNo": "AG-2701S",
+    "rackLocation": "SE Rack A-01",
+    "qty": 24,
+    "reorderLevel": 15,
+    "expiryDate": "2028-01-31",
+    "lastUpdatedAt": "2026-12-30T06:20:00Z"
+  },
+  {
+    "batchId": "bat_se_lantus_1",
+    "medicineId": "med_lantus_pen",
+    "branchId": "branch_southex",
+    "batchNo": "LN-4099S",
+    "rackLocation": "SE Fridge #1",
+    "qty": 9,
+    "reorderLevel": 10,
+    "expiryDate": "2027-01-22",
+    "lastUpdatedAt": "2026-12-29T18:10:00Z"
+  },
+  {
+    "batchId": "bat_se_dolo_1",
+    "medicineId": "med_dolo_650",
+    "branchId": "branch_southex",
+    "batchNo": "DL-9510S",
+    "rackLocation": "SE Counter OTC",
+    "qty": 86,
+    "reorderLevel": 30,
+    "expiryDate": "2028-09-30",
+    "lastUpdatedAt": "2026-12-29T14:00:00Z"
+  },
+  {
+    "batchId": "bat_sk_accuchek_1",
+    "medicineId": "med_accuchek_50",
+    "branchId": "branch_saket",
+    "batchNo": "RC-9208S",
+    "rackLocation": "Saket Diag D-01",
+    "qty": 14,
+    "reorderLevel": 8,
+    "expiryDate": "2027-11-30",
+    "lastUpdatedAt": "2026-12-29T11:30:00Z"
+  },
+  {
+    "batchId": "bat_sk_telma_1",
+    "medicineId": "med_telma_40",
+    "branchId": "branch_saket",
+    "batchNo": "TL-3188K",
+    "rackLocation": "Saket Shelf B-04",
+    "qty": 22,
+    "reorderLevel": 15,
+    "expiryDate": "2028-04-30",
+    "lastUpdatedAt": "2026-12-29T09:50:00Z"
   }
 ]

@@ -1,6 +1,6 @@
 /**
- * Single source of truth for exact locked routes:
- * 11 Public Routes + Admin Login + 12 Exact Admin Sidebar Routes.
+ * Single source of truth for application routes:
+ * Public Website + Patient Portal (/login, /account) + Single Admin Console.
  */
 
 export const PUBLIC_ROUTES = {
@@ -14,23 +14,22 @@ export const PUBLIC_ROUTES = {
   LOCATION: '/location',
   PRIVACY_POLICY: '/privacy-policy',
   TERMS: '/terms',
+  LOGIN: '/login',
+  ACCOUNT: '/account',
   NOT_FOUND: '*'
 };
 
 export const ADMIN_ROUTES = {
   LOGIN: '/admin/login',
   DASHBOARD: '/admin',
+  REFILLS: '/admin/refills',
+  INQUIRIES: '/admin/inquiries',
   STORE_PROFILE: '/admin/store-profile',
   LICENCES: '/admin/licences',
   PHARMACIST: '/admin/pharmacist',
   MEDICINES: '/admin/medicines',
   INVENTORY: '/admin/inventory',
-  PRICING: '/admin/pricing',
-  QR_CODE: '/admin/qr-code',
-  PAGE_BUILDER: '/admin/page-builder',
-  MEDIA: '/admin/media',
-  SEO: '/admin/seo',
-  SETTINGS: '/admin/settings'
+  PRICING: '/admin/pricing'
 };
 
 export const PUBLIC_NAV_LINKS = [
@@ -44,15 +43,12 @@ export const PUBLIC_NAV_LINKS = [
 
 export const ADMIN_SIDEBAR_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', to: ADMIN_ROUTES.DASHBOARD, icon: 'LayoutDashboard', end: true },
+  { key: 'refills', label: 'Refill Reminders', to: ADMIN_ROUTES.REFILLS, icon: 'BellRing', showRefillBadge: true },
+  { key: 'inquiries', label: 'Inquiries / Rx', to: ADMIN_ROUTES.INQUIRIES, icon: 'Inbox', showInquiryBadge: true },
   { key: 'store-profile', label: 'Store Profile', to: ADMIN_ROUTES.STORE_PROFILE, icon: 'Store' },
   { key: 'licences', label: 'Drug Licence', to: ADMIN_ROUTES.LICENCES, icon: 'ShieldCheck' },
   { key: 'pharmacist', label: 'Pharmacist', to: ADMIN_ROUTES.PHARMACIST, icon: 'BadgeCheck' },
   { key: 'medicines', label: 'Medicines', to: ADMIN_ROUTES.MEDICINES, icon: 'Pill' },
   { key: 'inventory', label: 'Inventory / Stock', to: ADMIN_ROUTES.INVENTORY, icon: 'Package', showAlertBadge: true },
-  { key: 'pricing', label: 'Pricing', to: ADMIN_ROUTES.PRICING, icon: 'Tag' },
-  { key: 'qr-code', label: 'QR Code', to: ADMIN_ROUTES.QR_CODE, icon: 'QrCode' },
-  { key: 'page-builder', label: 'Page Builder', to: ADMIN_ROUTES.PAGE_BUILDER, icon: 'LayoutTemplate' },
-  { key: 'media', label: 'Media Library', to: ADMIN_ROUTES.MEDIA, icon: 'Images' },
-  { key: 'seo', label: 'SEO Settings', to: ADMIN_ROUTES.SEO, icon: 'Search' },
-  { key: 'settings', label: 'Settings', to: ADMIN_ROUTES.SETTINGS, icon: 'SlidersHorizontal' }
+  { key: 'pricing', label: 'Pricing', to: ADMIN_ROUTES.PRICING, icon: 'Tag' }
 ];

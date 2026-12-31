@@ -52,7 +52,7 @@ function safeWriteLocal(key, envelope) {
     if (isQuota) {
       eventBus.emit(QUOTA_WARNING_EVENT, {
         key,
-        message: 'Browser storage quota reached. Export a backup or clear old activity logs in Settings.'
+        message: 'Browser storage quota reached. Clear browser site data to free space.'
       });
     }
     return { ok: false, error: err, isQuota };

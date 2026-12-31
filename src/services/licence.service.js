@@ -17,16 +17,21 @@ function enrichLicence(lic) {
 }
 
 export const licenceService = {
-  list() {
-    return storageAdapter.getItems(ENTITIES.LICENCES, []).map(enrichLicence);
+  list({ branchId = 'ALL' } = {}) {
+    const raw = storageAdapter.getItems(ENTITIES.LICENCES, []);
+    const scoped =
+      !branchId || branchId === 'ALL'
+        ? raw
+        : raw.filter((l) => (l.branchId || 'branch_gk2') === branchId);
+    return scoped.map((l) => enrichLicence({ ...l, branchId: l.branchId || 'branch_gk2' }));
   },
 
   listPublic() {
     return this.list().filter((l) => l.publicVisible !== false);
   },
 
-  getSummary() {
-    const all = this.list();
+  getSummary({ branchId = 'ALL' } = {}) {
+    const all = this.list({ branchId });
     const active = all.filter((l) => l.status !== 'EXPIRED').length;
     const renewingSoon = all.filter((l) => l.status === 'RENEW_SOON');
     const expired = all.filter((l) => l.status === 'EXPIRED');

@@ -19,22 +19,21 @@ const ContactPage = lazy(() => import('./features/store-profile/ContactPage'));
 const LocationPage = lazy(() => import('./features/store-profile/LocationPage'));
 const PrivacyPolicyPage = lazy(() => import('./features/legal/PrivacyPolicyPage'));
 const TermsPage = lazy(() => import('./features/legal/TermsPage'));
+const UserLoginPage = lazy(() => import('./features/patient/UserLoginPage'));
+const PatientPortalPage = lazy(() => import('./features/patient/PatientPortalPage'));
 const NotFoundPage = lazy(() => import('./features/legal/NotFoundPage'));
 
-// Lazy-loaded Admin Login + Exact 12 Admin Sidebar Routes
+// Lazy-loaded Single Admin Login + Admin Console Routes
 const AdminLoginPage = lazy(() => import('./features/auth/AdminLoginPage'));
 const AdminDashboardPage = lazy(() => import('./features/dashboard/AdminDashboardPage'));
+const AdminRefillsPage = lazy(() => import('./features/refills/AdminRefillsPage'));
 const AdminStoreProfilePage = lazy(() => import('./features/store-profile/AdminStoreProfilePage'));
 const AdminLicencesPage = lazy(() => import('./features/licences/AdminLicencesPage'));
 const AdminPharmacistPage = lazy(() => import('./features/pharmacists/AdminPharmacistPage'));
 const AdminMedicinesPage = lazy(() => import('./features/medicines/AdminMedicinesPage'));
 const AdminInventoryPage = lazy(() => import('./features/inventory/AdminInventoryPage'));
 const AdminPricingPage = lazy(() => import('./features/pricing/AdminPricingPage'));
-const AdminQrStudioPage = lazy(() => import('./features/qr-code/AdminQrStudioPage'));
-const AdminPageBuilderPage = lazy(() => import('./features/page-builder/AdminPageBuilderPage'));
-const AdminMediaLibraryPage = lazy(() => import('./features/media-library/AdminMediaLibraryPage'));
-const AdminSeoSettingsPage = lazy(() => import('./features/seo-settings/AdminSeoSettingsPage'));
-const AdminSettingsPage = lazy(() => import('./features/settings/AdminSettingsPage'));
+const AdminInquiriesPage = lazy(() => import('./features/inquiries/AdminInquiriesPage'));
 
 function ScrollToTopOnRoute() {
   const { pathname } = useLocation();
@@ -55,23 +54,20 @@ function AppRoutes() {
         {/* Admin Login (Standalone Auth Layout) */}
         <Route path={ADMIN_ROUTES.LOGIN} element={<AdminLoginPage />} />
 
-        {/* Admin Console (Exact 12 Sidebar Routes inside persistent AdminLayout) */}
+        {/* Single Admin Console Routes inside persistent AdminLayout */}
         <Route path={ADMIN_ROUTES.DASHBOARD} element={<AdminLayout />}>
           <Route index element={<AdminDashboardPage />} />
+          <Route path="refills" element={<AdminRefillsPage />} />
           <Route path="store-profile" element={<AdminStoreProfilePage />} />
           <Route path="licences" element={<AdminLicencesPage />} />
           <Route path="pharmacist" element={<AdminPharmacistPage />} />
           <Route path="medicines" element={<AdminMedicinesPage />} />
           <Route path="inventory" element={<AdminInventoryPage />} />
           <Route path="pricing" element={<AdminPricingPage />} />
-          <Route path="qr-code" element={<AdminQrStudioPage />} />
-          <Route path="page-builder" element={<AdminPageBuilderPage />} />
-          <Route path="media" element={<AdminMediaLibraryPage />} />
-          <Route path="seo" element={<AdminSeoSettingsPage />} />
-          <Route path="settings" element={<AdminSettingsPage />} />
+          <Route path="inquiries" element={<AdminInquiriesPage />} />
         </Route>
 
-        {/* Public Website (Exact 11 Routes inside persistent PublicLayout with Lenis + CustomCursor) */}
+        {/* Public Website + Patient Portal inside persistent PublicLayout */}
         <Route element={<PublicLayout />}>
           <Route path={PUBLIC_ROUTES.HOME} element={<HomePage />} />
           <Route path={PUBLIC_ROUTES.ABOUT} element={<AboutPage />} />
@@ -83,6 +79,8 @@ function AppRoutes() {
           <Route path={PUBLIC_ROUTES.LOCATION} element={<LocationPage />} />
           <Route path={PUBLIC_ROUTES.PRIVACY_POLICY} element={<PrivacyPolicyPage />} />
           <Route path={PUBLIC_ROUTES.TERMS} element={<TermsPage />} />
+          <Route path={PUBLIC_ROUTES.LOGIN} element={<UserLoginPage />} />
+          <Route path={PUBLIC_ROUTES.ACCOUNT} element={<PatientPortalPage />} />
           <Route path={PUBLIC_ROUTES.NOT_FOUND} element={<NotFoundPage />} />
         </Route>
       </Routes>

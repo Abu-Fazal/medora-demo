@@ -35,10 +35,7 @@ export default defineConfig({
           ) {
             return 'vendor-charts';
           }
-          if (
-            normalized.includes('/node_modules/qrcode.react/') ||
-            normalized.includes('/node_modules/papaparse/')
-          ) {
+          if (normalized.includes('/node_modules/papaparse/')) {
             return 'vendor-tools';
           }
         }

@@ -11,3 +11,4 @@ export { default as DataTable } from './DataTable';
 export { default as Skeleton, PageSkeleton } from './Skeleton';
 export { default as EmptyState } from './EmptyState';
 export { default as ErrorBoundary } from './ErrorBoundary';
+export { default as RoleAccessBanner } from './RoleAccessBanner';

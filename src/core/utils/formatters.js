@@ -67,3 +67,36 @@ export function slugify(text) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
+
+export function formatTime12h(hhmm) {
+  if (!hhmm || !String(hhmm).includes(':')) return hhmm || '';
+  const [hStr, mStr] = String(hhmm).split(':');
+  const h = Number(hStr);
+  if (Number.isNaN(h)) return hhmm;
+  const suffix = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${mStr} ${suffix}`;
+}
+
+export function getTodayHoursSummary(branch) {
+  const hours = Array.isArray(branch?.hours) ? branch.hours : [];
+  const todayName = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+  const todayRow = hours.find((h) => String(h.day || '').toLowerCase() === todayName.toLowerCase());
+  if (!todayRow) return '8:00 AM - 11:00 PM';
+  if (todayRow.closed) return `Closed Today (${todayName})`;
+  return `${formatTime12h(todayRow.open)} - ${formatTime12h(todayRow.close)}`;
+}
+
+export function getFooterHoursSummary(branch) {
+  const hours = Array.isArray(branch?.hours) ? branch.hours : [];
+  if (hours.length === 0) return 'Daily: 8:00 AM - 11:00 PM';
+  const monRow = hours.find((h) => h.day === 'Monday') || hours[0];
+  const sunRow = hours.find((h) => h.day === 'Sunday');
+  if (monRow?.closed) return 'See Store Hours';
+  const monRange = `${formatTime12h(monRow.open)} - ${formatTime12h(monRow.close)}`;
+  if (!sunRow) return `Daily: ${monRange}`;
+  if (sunRow.closed) return `Mon-Sat: ${monRange} (Sun Closed)`;
+  const sunRange = `${formatTime12h(sunRow.open)} - ${formatTime12h(sunRow.close)}`;
+  if (sunRange === monRange) return `Daily: ${monRange}`;
+  return `Mon-Sat: ${monRange} · Sun: ${sunRange}`;
+}

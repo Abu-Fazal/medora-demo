@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 5;
 export const STORAGE_PREFIX = 'medora_v1_';
 
 export const ENTITIES = {
@@ -10,20 +10,18 @@ export const ENTITIES = {
   BATCHES: 'batches',
   PRICING: 'pricing',
   PRICE_HISTORY: 'price_history',
-  QR_CODES: 'qr_codes',
-  CMS_PAGES: 'cms_pages',
-  MEDIA: 'media',
-  SEO: 'seo',
   AUDIT_LOGS: 'audit_logs',
   SETTINGS: 'settings',
   AUTH_SESSION: 'auth_session',
-  INQUIRIES: 'inquiries'
+  USER_SESSION: 'user_session',
+  INQUIRIES: 'inquiries',
+  PATIENT_REFILLS: 'patient_refills',
+  APPOINTMENTS: 'appointments'
 };
 
 export const ROLES = {
-  SUPER_ADMIN: 'SUPER_ADMIN',
-  PHARMACIST: 'PHARMACIST',
-  STAFF_EDITOR: 'STAFF_EDITOR'
+  ADMIN: 'ADMIN',
+  USER: 'USER'
 };
 
 export const RX_SCHEDULES = {

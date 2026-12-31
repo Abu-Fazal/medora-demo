@@ -7,11 +7,10 @@ import categoriesSeed from './seeds/categories.seed.json';
 import medicinesSeed from './seeds/medicines.seed.json';
 import batchesSeed from './seeds/batches.seed.json';
 import pricingSeed from './seeds/pricing.seed.json';
-import qrCodesSeed from './seeds/qrCodes.seed.json';
-import cmsPagesSeed from './seeds/cmsPages.seed.json';
-import mediaSeed from './seeds/media.seed.json';
-import seoSeed from './seeds/seo.seed.json';
 import auditLogsSeed from './seeds/auditLogs.seed.json';
+import inquiriesSeed from './seeds/inquiries.seed.json';
+import patientRefillsSeed from './seeds/patientRefills.seed.json';
+import appointmentsSeed from './seeds/appointments.seed.json';
 
 export const DEFAULT_SETTINGS_SEED = {
   activeBranchId: 'branch_gk2',
@@ -27,19 +26,14 @@ export const DEFAULT_SETTINGS_SEED = {
   },
   roles: [
     {
-      role: 'SUPER_ADMIN',
-      label: 'Super Admin (Dr. R. K. Verma)',
+      role: 'ADMIN',
+      label: 'Pharmacy Store Admin (Dr. R. K. Verma)',
       permissions: { medicines: 'Full', stock: 'Full', pricing: 'Full', licences: 'Full', publish: 'Full' }
     },
     {
-      role: 'PHARMACIST',
-      label: 'Pharmacist (Priya Nair)',
-      permissions: { medicines: 'Edit', stock: 'Full', pricing: 'View', licences: 'View', publish: 'None' }
-    },
-    {
-      role: 'STAFF_EDITOR',
-      label: 'Staff Editor (Arvind Mehta)',
-      permissions: { medicines: 'Edit', stock: 'Edit', pricing: 'None', licences: 'None', publish: 'None' }
+      role: 'USER',
+      label: 'Patient / Customer Account',
+      permissions: { medicines: 'View', stock: 'None', pricing: 'View', licences: 'View', publish: 'None' }
     }
   ],
   security: {
@@ -65,13 +59,11 @@ export const SEED_MAP = {
   [ENTITIES.BATCHES]: batchesSeed,
   [ENTITIES.PRICING]: pricingSeed.items,
   [ENTITIES.PRICE_HISTORY]: pricingSeed.history,
-  [ENTITIES.QR_CODES]: qrCodesSeed,
-  [ENTITIES.CMS_PAGES]: cmsPagesSeed,
-  [ENTITIES.MEDIA]: mediaSeed,
-  [ENTITIES.SEO]: seoSeed,
   [ENTITIES.AUDIT_LOGS]: auditLogsSeed,
   [ENTITIES.SETTINGS]: DEFAULT_SETTINGS_SEED,
-  [ENTITIES.INQUIRIES]: []
+  [ENTITIES.INQUIRIES]: inquiriesSeed,
+  [ENTITIES.PATIENT_REFILLS]: patientRefillsSeed,
+  [ENTITIES.APPOINTMENTS]: appointmentsSeed
 };
 
 let initialized = false;

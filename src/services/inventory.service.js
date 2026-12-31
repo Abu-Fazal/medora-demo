@@ -7,8 +7,12 @@ import { storeService } from './store.service';
 import '../data/seedData';
 
 export const inventoryService = {
-  listBatches() {
-    const batches = storageAdapter.getItems(ENTITIES.BATCHES, []);
+  listBatches({ branchId = 'ALL' } = {}) {
+    const rawBatches = storageAdapter.getItems(ENTITIES.BATCHES, []);
+    const batches =
+      !branchId || branchId === 'ALL'
+        ? rawBatches
+        : rawBatches.filter((b) => (b.branchId || 'branch_gk2') === branchId);
     const meds = storageAdapter.getItems(ENTITIES.MEDICINES, []);
     const medMap = new Map(meds.map((m) => [m.medicineId, m]));
 
@@ -16,6 +20,7 @@ export const inventoryService = {
       const med = medMap.get(b.medicineId);
       return {
         ...b,
+        branchId: b.branchId || 'branch_gk2',
         medicineName: med ? med.name : b.medicineId,
         strength: med ? med.strength : '',
         dosageForm: med ? med.dosageForm : '',
@@ -25,8 +30,8 @@ export const inventoryService = {
     });
   },
 
-  getSummaryCounts() {
-    const all = this.listBatches();
+  getSummaryCounts({ branchId = 'ALL' } = {}) {
+    const all = this.listBatches({ branchId });
     return {
       total: all.length,
       inStock: all.filter((b) => b.stockStatus === STOCK_STATUS.IN_STOCK).length,

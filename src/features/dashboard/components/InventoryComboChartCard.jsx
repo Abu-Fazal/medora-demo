@@ -10,29 +10,50 @@ import {
   YAxis
 } from 'recharts';
 
-const BASE_14_DAY_SERIES = [
-  { date: 'Dec 17', updates: 142, inquiries: 184 },
-  { date: 'Dec 18', updates: 186, inquiries: 224 },
-  { date: 'Dec 19', updates: 124, inquiries: 205 },
-  { date: 'Dec 20', updates: 218, inquiries: 272 },
-  { date: 'Dec 21', updates: 198, inquiries: 254 },
-  { date: 'Dec 22', updates: 248, inquiries: 306 },
-  { date: 'Dec 23', updates: 168, inquiries: 238 },
-  { date: 'Dec 24', updates: 228, inquiries: 292 },
-  { date: 'Dec 25', updates: 262, inquiries: 325 },
-  { date: 'Dec 26', updates: 210, inquiries: 282 },
-  { date: 'Dec 27', updates: 286, inquiries: 344 },
-  { date: 'Dec 28', updates: 236, inquiries: 310 },
-  { date: 'Dec 29', updates: 276, inquiries: 356 },
-  { date: 'Dec 30', updates: 308, inquiries: 378 }
+const HOURLY_SLOTS = [
+  { key: '08', label: '8 AM', minH: 0, maxH: 9, baseUpdates: 4, baseInquiries: 6 },
+  { key: '10', label: '10 AM', minH: 10, maxH: 11, baseUpdates: 9, baseInquiries: 14 },
+  { key: '12', label: '12 PM', minH: 12, maxH: 13, baseUpdates: 12, baseInquiries: 19 },
+  { key: '14', label: '2 PM', minH: 14, maxH: 15, baseUpdates: 8, baseInquiries: 13 },
+  { key: '16', label: '4 PM', minH: 16, maxH: 17, baseUpdates: 11, baseInquiries: 17 },
+  { key: '18', label: '6 PM', minH: 18, maxH: 19, baseUpdates: 15, baseInquiries: 24 },
+  { key: '20', label: '8 PM', minH: 20, maxH: 21, baseUpdates: 10, baseInquiries: 18 },
+  { key: '22', label: '10 PM', minH: 22, maxH: 23, baseUpdates: 5, baseInquiries: 9 }
 ];
 
-function CustomComboTooltip({ active, payload, label }) {
+const LAST_7_DAYS_BASE = [
+  { label: 'Dec 24', updates: 48, inquiries: 64 },
+  { label: 'Dec 25', updates: 56, inquiries: 72 },
+  { label: 'Dec 26', updates: 44, inquiries: 61 },
+  { label: 'Dec 27', updates: 62, inquiries: 78 },
+  { label: 'Dec 28', updates: 52, inquiries: 69 },
+  { label: 'Dec 29', updates: 66, inquiries: 84 },
+  { label: 'Today', updates: 74, inquiries: 92 }
+];
+
+const LAST_30_DAYS_BASE = [
+  { label: 'Week 1', updates: 284, inquiries: 368 },
+  { label: 'Week 2', updates: 318, inquiries: 412 },
+  { label: 'Week 3', updates: 342, inquiries: 446 },
+  { label: 'This Week', updates: 376, inquiries: 492 }
+];
+
+function getHourBucketIndex(isoTimestamp) {
+  const parsed = isoTimestamp ? new Date(isoTimestamp) : null;
+  const hour = parsed && !Number.isNaN(parsed.getTime()) ? parsed.getHours() : 12;
+  const foundIdx = HOURLY_SLOTS.findIndex((s) => hour >= s.minH && hour <= s.maxH);
+  return foundIdx >= 0 ? foundIdx : 2;
+}
+
+function CustomComboTooltip({ active, payload, label, suffix }) {
   if (!active || !payload || payload.length === 0) return null;
 
   return (
     <div className="bg-forest-pine text-on-forest-pine border border-primary/50 rounded-lg px-3.5 py-2.5 shadow-popover font-label text-label-sm">
-      <div className="font-semibold text-primary-tint mb-1.5 tabular-nums">{label}, 2026</div>
+      <div className="font-semibold text-primary-tint mb-1.5 tabular-nums">
+        {label}
+        {suffix ? ` · ${suffix}` : ''}
+      </div>
       <div className="flex flex-col gap-1">
         {payload.map((entry) => (
           <div key={entry.dataKey} className="flex items-center justify-between gap-4 tabular-nums">
@@ -52,45 +73,90 @@ function CustomComboTooltip({ active, payload, label }) {
   );
 }
 
-export default function InventoryComboChartCard({ timeframe, liveAuditCount = 0, liveInquiryCount = 0 }) {
-  const chartData = useMemo(() => {
-    const withLiveBoost = BASE_14_DAY_SERIES.map((point, idx) => {
-      if (idx !== BASE_14_DAY_SERIES.length - 1) return point;
+export default function InventoryComboChartCard({
+  timeframe = 'today',
+  auditLogs = [],
+  inquiries = [],
+  batches = []
+}) {
+  const { chartData, titleWindow, subtitle, tooltipSuffix } = useMemo(() => {
+    const liveAuditCount = auditLogs.length;
+    const liveInquiryCount = inquiries.length;
+    const liveBatchCount = batches.length;
+
+    if (timeframe === 'today') {
+      const updatesBySlot = new Array(HOURLY_SLOTS.length).fill(0);
+      const inquiriesBySlot = new Array(HOURLY_SLOTS.length).fill(0);
+
+      for (const log of auditLogs) {
+        const idx = getHourBucketIndex(log.timestamp);
+        updatesBySlot[idx] += 1;
+      }
+
+      for (const inq of inquiries) {
+        const idx = getHourBucketIndex(inq.createdAt);
+        inquiriesBySlot[idx] += 2;
+      }
+
+      const data = HOURLY_SLOTS.map((slot, idx) => ({
+        label: slot.label,
+        updates: slot.baseUpdates + updatesBySlot[idx],
+        inquiries: slot.baseInquiries + inquiriesBySlot[idx]
+      }));
+
       return {
-        ...point,
-        updates: point.updates + liveAuditCount * 3,
-        inquiries: point.inquiries + liveInquiryCount * 5
+        chartData: data,
+        titleWindow: 'Today (Live Hourly)',
+        subtitle: `Live counter sync · ${liveBatchCount} active batches & ${liveInquiryCount} patient inquiries`,
+        tooltipSuffix: 'Today'
       };
-    });
+    }
 
     if (timeframe === '7d') {
-      return withLiveBoost.slice(-7);
+      const data = LAST_7_DAYS_BASE.map((point, idx) =>
+        idx === LAST_7_DAYS_BASE.length - 1
+          ? {
+              ...point,
+              updates: point.updates + liveAuditCount,
+              inquiries: point.inquiries + liveInquiryCount * 2
+            }
+          : point
+      );
+
+      return {
+        chartData: data,
+        titleWindow: 'Last 7 Days',
+        subtitle: 'Daily shelf batch updates vs. customer catalog lookups',
+        tooltipSuffix: '2026'
+      };
     }
 
-    if (timeframe === '30d') {
-      return withLiveBoost.map((point) => ({
-        ...point,
-        updates: Math.round(point.updates * 1.12),
-        inquiries: Math.round(point.inquiries * 1.08)
-      }));
-    }
+    const data = LAST_30_DAYS_BASE.map((point, idx) =>
+      idx === LAST_30_DAYS_BASE.length - 1
+        ? {
+            ...point,
+            updates: point.updates + liveAuditCount * 2,
+            inquiries: point.inquiries + liveInquiryCount * 3
+          }
+        : point
+    );
 
-    return withLiveBoost;
-  }, [timeframe, liveAuditCount, liveInquiryCount]);
-
-  const titleWindow =
-    timeframe === '7d' ? 'Last 7 Days' : timeframe === '30d' ? '30-Day Rolling Sample' : 'Last 14 Days';
+    return {
+      chartData: data,
+      titleWindow: 'Last 30 Days',
+      subtitle: 'Weekly pharmacy stock updates vs. patient inquiry trends',
+      tooltipSuffix: '30-Day Window'
+    };
+  }, [timeframe, auditLogs, inquiries, batches]);
 
   return (
     <article className="flex-1 bg-card-surface border border-border-architectural rounded-lg p-5 sm:p-6 lg:p-7 flex flex-col justify-between gap-5 min-w-0">
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="font-display text-headline-sm text-ink-charcoal leading-snug">
-            Inventory Updates &amp; Public Search Inquiries ({titleWindow})
+            Inventory Updates &amp; Public Inquiries ({titleWindow})
           </h2>
-          <p className="font-body text-body-sm text-muted-slate mt-0.5">
-            Daily shelf batch updates vs. customer catalog lookups
-          </p>
+          <p className="font-body text-body-sm text-muted-slate mt-0.5 tabular-nums">{subtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-4 font-label text-label-sm text-ink-charcoal shrink-0">
@@ -114,7 +180,7 @@ export default function InventoryComboChartCard({ timeframe, liveAuditCount = 0,
           >
             <CartesianGrid stroke="#E4E2DC" strokeDasharray="0" vertical={false} />
             <XAxis
-              dataKey="date"
+              dataKey="label"
               axisLine={{ stroke: '#E4E2DC' }}
               tickLine={false}
               tick={{ fill: '#52605C', fontSize: 11, fontFamily: 'Geist, sans-serif' }}
@@ -128,7 +194,7 @@ export default function InventoryComboChartCard({ timeframe, liveAuditCount = 0,
               domain={[0, 'auto']}
             />
             <Tooltip
-              content={<CustomComboTooltip />}
+              content={<CustomComboTooltip suffix={tooltipSuffix} />}
               cursor={{ fill: 'rgba(15, 118, 110, 0.08)' }}
             />
             <Bar
@@ -136,7 +202,7 @@ export default function InventoryComboChartCard({ timeframe, liveAuditCount = 0,
               name="Stock Updates"
               fill="#0F766E"
               radius={[4, 4, 0, 0]}
-              maxBarSize={24}
+              maxBarSize={28}
             />
             <Line
               type="monotone"
