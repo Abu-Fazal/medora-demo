@@ -4,7 +4,12 @@ import { Download, Info, Percent, Upload } from 'lucide-react';
 import { ENTITIES } from '../../core/config/constants';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { authService, medicineService, pricingService } from '../../services';
-import { PageTransition, TextMaskReveal } from '../../shared/animations';
+import {
+  AdminStaggerGrid,
+  AdminStaggerItem,
+  PageTransition,
+  TextMaskReveal
+} from '../../shared/animations';
 import { Button, RoleAccessBanner } from '../../shared/ui';
 import PricingLedgerTable from './components/PricingLedgerTable';
 import EditPriceModal from './components/EditPriceModal';
@@ -221,48 +226,54 @@ export default function AdminPricingPage() {
           />
         )}
 
-        {/* 2. Cerulean Compliance Notice Banner + Live Summary Metrics */}
-        <div className="bg-cerulean-tint border border-cerulean-blue/35 rounded-lg px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-            <Info size={17} className="text-cerulean-blue shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-            <span className="font-label text-label-md text-on-cerulean-tint leading-snug">
-              Note: Manufacturer price list disclosure applicability flagged for verification.
-              Internal PTR / PTC values are automatically stripped from public views.
-            </span>
-          </div>
+        <AdminStaggerGrid stagger={0.05} className="flex flex-col gap-5">
+          {/* 2. Cerulean Compliance Notice Banner + Live Summary Metrics */}
+          <AdminStaggerItem>
+            <div className="adm-card bg-cerulean-tint border border-cerulean-blue/35 hover:border-cerulean-blue/60 rounded-lg px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+                <Info size={17} className="text-cerulean-blue shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+                <span className="font-label text-label-md text-on-cerulean-tint leading-snug">
+                  Note: Manufacturer price list disclosure applicability flagged for verification.
+                  Internal PTR / PTC values are automatically stripped from public views.
+                </span>
+              </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0 tabular-nums">
-            <span className="px-2.5 py-0.5 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm font-semibold text-ink-charcoal">
-              Avg Discount: {avgDiscount}%
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm font-semibold text-primary">
-              {priceHistory.length} Audit Snapshots
-            </span>
-          </div>
-        </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0 tabular-nums">
+                <span className="px-2.5 py-0.5 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm font-semibold text-ink-charcoal">
+                  Avg Discount: {avgDiscount}%
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm font-semibold text-primary">
+                  {priceHistory.length} Audit Snapshots
+                </span>
+              </div>
+            </div>
+          </AdminStaggerItem>
 
-        {/* 3. High-Density Pricing Ledger Table */}
-        <PricingLedgerTable
-          items={filteredItems}
-          categories={categories}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          selectedCategory={selectedCategory}
-          onCategoryChange={setSelectedCategory}
-          activeHistoryMedId={historyMedId}
-          onEditPrice={(row) => {
-            if (!canEditPricing) {
-              toast.error('Your current role cannot edit medicine prices.');
-              return;
-            }
-            setEditingItem(row);
-          }}
-          onOpenHistory={(row) => setHistoryMedId(row.medicineId)}
-          onResetFilters={() => {
-            setSearchQuery('');
-            setSelectedCategory('ALL');
-          }}
-        />
+          {/* 3. High-Density Pricing Ledger Table */}
+          <AdminStaggerItem>
+            <PricingLedgerTable
+              items={filteredItems}
+              categories={categories}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              selectedCategory={selectedCategory}
+              onCategoryChange={setSelectedCategory}
+              activeHistoryMedId={historyMedId}
+              onEditPrice={(row) => {
+                if (!canEditPricing) {
+                  toast.error('Your current role cannot edit medicine prices.');
+                  return;
+                }
+                setEditingItem(row);
+              }}
+              onOpenHistory={(row) => setHistoryMedId(row.medicineId)}
+              onResetFilters={() => {
+                setSearchQuery('');
+                setSelectedCategory('ALL');
+              }}
+            />
+          </AdminStaggerItem>
+        </AdminStaggerGrid>
 
         {/* Edit Price Modal */}
         <EditPriceModal

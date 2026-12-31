@@ -6,7 +6,12 @@ import { ENTITIES } from '../../core/config/constants';
 import { PUBLIC_ROUTES } from '../../core/config/routes';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { authService, pharmacistService, storeService } from '../../services';
-import { PageTransition, TextMaskReveal } from '../../shared/animations';
+import {
+  AdminStaggerGrid,
+  AdminStaggerItem,
+  PageTransition,
+  TextMaskReveal
+} from '../../shared/animations';
 import { Button, Modal, RoleAccessBanner } from '../../shared/ui';
 import PharmacistStaffCard from './components/admin/PharmacistStaffCard';
 import PharmacistFormModal from './components/admin/PharmacistFormModal';
@@ -213,46 +218,52 @@ export default function AdminPharmacistPage() {
         )}
 
         {/* 2. Registered Pharmacist Horizontal CRUD Cards */}
-        <section aria-label="Registered Pharmacists" className="flex flex-col gap-4">
+        <AdminStaggerGrid
+          as="section"
+          stagger={0.055}
+          aria-label="Registered Pharmacists"
+          className="flex flex-col gap-4"
+        >
           {staff.map((person) => (
-            <PharmacistStaffCard
-              key={person.pharmacistId}
-              pharmacist={person}
-              canDelete={canManageStaff && staff.length > 1}
-              onUploadPhoto={(id, dataUrl, fileName) => {
-                if (!canManageStaff) {
-                  toast.error('Only Super Admin can update staff portraits.');
-                  return;
-                }
-                handleUploadPhoto(id, dataUrl, fileName);
-              }}
-              onToggleOnDuty={(p) => {
-                if (!canManageStaff) {
-                  toast.error('Only Super Admin can change duty status.');
-                  return;
-                }
-                handleToggleOnDuty(p);
-              }}
-              onSetPrimaryPublic={(p) => {
-                if (!canManageStaff) {
-                  toast.error('Only Super Admin can change primary pharmacist.');
-                  return;
-                }
-                handleSetPrimaryPublic(p);
-              }}
-              onTogglePublicVisible={(p) => {
-                if (!canManageStaff) {
-                  toast.error('Only Super Admin can change public visibility.');
-                  return;
-                }
-                handleTogglePublicVisible(p);
-              }}
-              onEdit={handleOpenEdit}
-              onOpenCertificate={setCertPharmacist}
-              onDelete={setDeleteTarget}
-            />
+            <AdminStaggerItem key={person.pharmacistId}>
+              <PharmacistStaffCard
+                pharmacist={person}
+                canDelete={canManageStaff && staff.length > 1}
+                onUploadPhoto={(id, dataUrl, fileName) => {
+                  if (!canManageStaff) {
+                    toast.error('Only Super Admin can update staff portraits.');
+                    return;
+                  }
+                  handleUploadPhoto(id, dataUrl, fileName);
+                }}
+                onToggleOnDuty={(p) => {
+                  if (!canManageStaff) {
+                    toast.error('Only Super Admin can change duty status.');
+                    return;
+                  }
+                  handleToggleOnDuty(p);
+                }}
+                onSetPrimaryPublic={(p) => {
+                  if (!canManageStaff) {
+                    toast.error('Only Super Admin can change primary pharmacist.');
+                    return;
+                  }
+                  handleSetPrimaryPublic(p);
+                }}
+                onTogglePublicVisible={(p) => {
+                  if (!canManageStaff) {
+                    toast.error('Only Super Admin can change public visibility.');
+                    return;
+                  }
+                  handleTogglePublicVisible(p);
+                }}
+                onEdit={handleOpenEdit}
+                onOpenCertificate={setCertPharmacist}
+                onDelete={setDeleteTarget}
+              />
+            </AdminStaggerItem>
           ))}
-        </section>
+        </AdminStaggerGrid>
 
         {/* 3. Interactive Mon–Sun Weekly Duty Roster Matrix */}
         <WeeklyRosterBuilderCard

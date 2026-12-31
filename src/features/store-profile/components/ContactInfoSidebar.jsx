@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertTriangle, ChevronDown } from 'lucide-react';
 import { PUBLIC_ROUTES } from '../../../core/config/routes';
-import { MOTION_EASE } from '../../../shared/animations';
+import { MOTION_EASE, ScrollStaggerGroup } from '../../../shared/animations';
 
 function formatTime12h(hhmm) {
   if (!hhmm || !hhmm.includes(':')) return hhmm || '';
@@ -56,10 +56,16 @@ export default function ContactInfoSidebar({ branch }) {
   ];
 
   return (
-    <div className="flex flex-col gap-5 sm:gap-6 min-w-0">
+    <ScrollStaggerGroup
+      selector=".contact-sidebar-card"
+      y={48}
+      duration={1.5}
+      stagger={0.12}
+      className="flex flex-col gap-5 sm:gap-6 min-w-0"
+    >
       {/* 112 / 102 Medical Emergency Disclaimer Card */}
       {showDisclaimer && (
-        <div className="bg-amber-tint border border-amber-turmeric/40 rounded-xl p-5 sm:p-6 flex items-start gap-3.5">
+        <div className="contact-sidebar-card cb-bento-card bg-amber-tint border border-amber-turmeric/40 hover:border-amber-turmeric/70 rounded-xl p-5 sm:p-6 flex items-start gap-3.5 transition-colors duration-state-change">
           <AlertTriangle
             size={20}
             className="text-amber-turmeric shrink-0 mt-0.5"
@@ -79,7 +85,7 @@ export default function ContactInfoSidebar({ branch }) {
       )}
 
       {/* Desk & Counter Hours Mini-Table */}
-      <div className="bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6">
+      <div className="contact-sidebar-card cb-bento-card bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-5 sm:p-6 transition-colors duration-state-change">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border-architectural mb-3">
           <h3 className="font-display text-headline-sm text-ink-charcoal">
             Desk &amp; Counter Hours
@@ -115,7 +121,7 @@ export default function ContactInfoSidebar({ branch }) {
       </div>
 
       {/* Motion FAQ Accordion */}
-      <div className="bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6">
+      <div className="contact-sidebar-card cb-bento-card bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-5 sm:p-6 transition-colors duration-state-change">
         <h3 className="font-display text-headline-sm text-ink-charcoal mb-3">Quick Answers</h3>
         <div className="divide-y divide-border-architectural">
           {faqs.map((faq) => {
@@ -160,6 +166,6 @@ export default function ContactInfoSidebar({ branch }) {
           })}
         </div>
       </div>
-    </div>
+    </ScrollStaggerGroup>
   );
 }

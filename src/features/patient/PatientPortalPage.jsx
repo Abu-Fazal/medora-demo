@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { motion } from 'motion/react';
 import toast from 'react-hot-toast';
 import {
   BellRing,
@@ -26,7 +27,13 @@ import {
   storeService
 } from '../../services';
 import { addDaysYMD } from '../../services/patientCare.service';
-import { PageTransition, TextMaskReveal } from '../../shared/animations';
+import {
+  CardReveal,
+  CropTextReveal,
+  MOTION_EASE,
+  PageTransition,
+  ScrollStaggerGroup
+} from '../../shared/animations';
 import { Badge, Button, EmptyState, Tabs } from '../../shared/ui';
 
 const TIME_SLOTS = [
@@ -288,25 +295,28 @@ export default function PatientPortalPage() {
     <PageTransition>
       <section className="w-full max-w-[1320px] 2xl:max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-12 py-8 lg:py-12 flex flex-col gap-6">
         {/* 1. Patient Identity Header */}
-        <div className="bg-forest-pine text-on-forest-pine rounded-xl p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="flex items-start sm:items-center gap-4 min-w-0">
-            <span className="w-12 h-12 rounded-xl bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
-              <UserRound size={22} aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <span className="font-label text-label-sm text-primary-tint block">
-                Medora Patient Account · {branch?.shortName || 'Greater Kailash II (Main)'}
+        <CardReveal immediate y={28} duration={1.3}>
+          <div className="bg-forest-pine text-on-forest-pine rounded-xl p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="flex items-start sm:items-center gap-4 min-w-0">
+              <span className="w-12 h-12 rounded-xl bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                <UserRound size={22} aria-hidden="true" />
               </span>
-              <TextMaskReveal immediate>
-                <h1 className="font-display text-[24px] sm:text-headline-lg text-on-forest-pine leading-tight truncate">
-                  {user.name}
-                </h1>
-              </TextMaskReveal>
-              <span className="font-label text-label-sm text-primary-tint tabular-nums block mt-0.5">
-                {user.phone} · {user.email}
-              </span>
+              <div className="min-w-0">
+                <span className="font-label text-label-sm text-primary-tint block">
+                  Medora Patient Account · {branch?.shortName || 'Greater Kailash II (Main)'}
+                </span>
+                <CropTextReveal
+                  as="h1"
+                  immediate
+                  delay={0.08}
+                  text={user.name || 'Patient'}
+                  className="font-display text-[24px] sm:text-headline-lg text-on-forest-pine leading-tight truncate"
+                />
+                <span className="font-label text-label-sm text-primary-tint tabular-nums block mt-0.5">
+                  {user.phone} · {user.email}
+                </span>
+              </div>
             </div>
-          </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Button variant="accent" size="sm" onClick={() => handleTabChange('order')}>
@@ -322,21 +332,27 @@ export default function PatientPortalPage() {
               <span>Sign Out</span>
             </Button>
           </div>
-        </div>
+          </div>
+        </CardReveal>
 
         {/* 2. Pharmacist Refill Alerts Banner (Shows Admin reminders & upcoming finishes) */}
         {activeReminders.length > 0 && (
-          <div className="rounded-xl border border-amber-turmeric/40 bg-amber-tint px-4 sm:px-5 py-4 flex flex-col gap-2.5">
-            <div className="flex items-center gap-2 font-label text-label-md font-semibold text-on-amber-tint">
-              <BellRing size={17} className="text-amber-turmeric shrink-0" aria-hidden="true" />
-              <span>Pharmacist Refill Reminders ({activeReminders.length})</span>
-            </div>
-            <div className="flex flex-col gap-2">
-              {activeReminders.slice(0, 2).map((rem) => (
-                <div
-                  key={rem.refillId}
-                  className="rounded-lg bg-card-surface border border-border-architectural px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3"
-                >
+          <CardReveal immediate delay={0.14} y={24} duration={1.2}>
+            <div className="rounded-xl border border-amber-turmeric/40 bg-amber-tint px-4 sm:px-5 py-4 flex flex-col gap-2.5">
+              <div className="flex items-center gap-2 font-label text-label-md font-semibold text-on-amber-tint">
+                <BellRing
+                  size={17}
+                  className="text-amber-turmeric shrink-0 animate-pulse"
+                  aria-hidden="true"
+                />
+                <span>Pharmacist Refill Reminders ({activeReminders.length})</span>
+              </div>
+              <div className="flex flex-col gap-2">
+                {activeReminders.slice(0, 2).map((rem) => (
+                  <div
+                    key={rem.refillId}
+                    className="cb-bento-card rounded-lg bg-card-surface border border-border-architectural hover:border-amber-turmeric/50 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3"
+                  >
                   <div className="min-w-0 flex-1">
                     <span className="font-label text-label-sm font-semibold text-ink-charcoal block">
                       {rem.medicineName} ·{' '}
@@ -357,6 +373,7 @@ export default function PatientPortalPage() {
               ))}
             </div>
           </div>
+          </CardReveal>
         )}
 
         {/* 3. Portal Tabs */}
@@ -370,7 +387,13 @@ export default function PatientPortalPage() {
 
         {/* TAB 1: MY MEDICINES & REFILL TRACKER */}
         {activeTab === 'refills' && (
-          <div className="flex flex-col gap-4">
+          <motion.div
+            key="refills"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, ease: MOTION_EASE }}
+            className="flex flex-col gap-4"
+          >
             {myRefills.length === 0 ? (
               <div className="bg-card-surface border border-border-architectural rounded-xl p-8">
                 <EmptyState
@@ -382,13 +405,19 @@ export default function PatientPortalPage() {
                 />
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <ScrollStaggerGroup
+                selector=".patient-refill-card"
+                y={40}
+                duration={1.35}
+                stagger={0.09}
+                className="grid grid-cols-1 md:grid-cols-2 gap-4"
+              >
                 {myRefills.map((item) => {
                   const urg = urgencyBadgeMeta(item.refillUrgency);
                   return (
                     <article
                       key={item.refillId}
-                      className="bg-card-surface border border-border-architectural rounded-xl p-5 flex flex-col justify-between gap-4"
+                      className="patient-refill-card cb-bento-card bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-5 flex flex-col justify-between gap-4"
                     >
                       <div className="flex flex-col gap-3">
                         <div className="flex flex-wrap items-start justify-between gap-2">
@@ -468,14 +497,20 @@ export default function PatientPortalPage() {
                     </article>
                   );
                 })}
-              </div>
+              </ScrollStaggerGroup>
             )}
-          </div>
+          </motion.div>
         )}
 
         {/* TAB 2: ORDER MEDICINE FORM */}
         {activeTab === 'order' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <motion.div
+            key="order"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, ease: MOTION_EASE }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+          >
             <form
               onSubmit={handlePlaceMedicineOrder}
               className="lg:col-span-7 bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 flex flex-col gap-4"
@@ -554,7 +589,7 @@ export default function PatientPortalPage() {
                     key={d}
                     type="button"
                     onClick={() => setOrderForm((p) => ({ ...p, durationDays: String(d) }))}
-                    className={`px-2.5 py-1 rounded-full border font-label text-[11px] font-semibold cursor-pointer tabular-nums ${
+                    className={`adm-press px-2.5 py-1 rounded-full border font-label text-[11px] font-semibold cursor-pointer tabular-nums ${
                       Number(orderForm.durationDays) === d
                         ? 'bg-primary text-on-primary border-primary'
                         : 'bg-stone-surface text-ink-charcoal border-border-architectural hover:bg-primary-tint'
@@ -588,7 +623,7 @@ export default function PatientPortalPage() {
                     key={mode}
                     type="button"
                     onClick={() => setOrderForm((p) => ({ ...p, fulfillmentType: mode }))}
-                    className={`p-3 rounded-lg border font-label text-label-sm font-semibold text-left cursor-pointer transition-colors ${
+                    className={`adm-press p-3 rounded-lg border font-label text-label-sm font-semibold text-left cursor-pointer ${
                       orderForm.fulfillmentType === mode
                         ? 'bg-primary-tint border-primary text-on-primary-tint'
                         : 'bg-page-canvas border-border-architectural text-ink-charcoal hover:bg-stone-surface'
@@ -624,7 +659,7 @@ export default function PatientPortalPage() {
             </form>
 
             {/* Right: Live Auto-Calculated Refill Schedule Card */}
-            <aside className="lg:col-span-5 bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 flex flex-col gap-4">
+            <aside className="cb-bento-card lg:col-span-5 bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-5 sm:p-6 flex flex-col gap-4">
               <span className="font-label text-label-sm font-semibold text-primary">
                 Auto-Tracked Refill Schedule Preview
               </span>
@@ -672,12 +707,18 @@ export default function PatientPortalPage() {
                 your pharmacist can confirm stock or call/WhatsApp you in time.
               </p>
             </aside>
-          </div>
+          </motion.div>
         )}
 
         {/* TAB 3: BOOK CONSULTATION / APPOINTMENT */}
         {activeTab === 'appointments' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <motion.div
+            key="appointments"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, ease: MOTION_EASE }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+          >
             <form
               onSubmit={handleBookAppointment}
               className="lg:col-span-6 bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 flex flex-col gap-4"
@@ -763,7 +804,7 @@ export default function PatientPortalPage() {
                       key={slot}
                       type="button"
                       onClick={() => setAptForm((p) => ({ ...p, timeSlot: slot }))}
-                      className={`py-2 px-2 rounded border font-label text-[12px] font-semibold tabular-nums cursor-pointer transition-colors ${
+                      className={`adm-press py-2 px-2 rounded border font-label text-[12px] font-semibold tabular-nums cursor-pointer ${
                         aptForm.timeSlot === slot
                           ? 'bg-primary text-on-primary border-primary'
                           : 'bg-page-canvas text-ink-charcoal border-border-architectural hover:bg-stone-surface'
@@ -818,7 +859,7 @@ export default function PatientPortalPage() {
                   {myAppointments.map((apt) => (
                     <div
                       key={apt.appointmentId}
-                      className="rounded-lg border border-border-architectural bg-page-canvas p-4 flex flex-col gap-2"
+                      className="cb-bento-card rounded-lg border border-border-architectural hover:border-primary/45 bg-page-canvas p-4 flex flex-col gap-2"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
@@ -867,7 +908,7 @@ export default function PatientPortalPage() {
                 </div>
               )}
             </div>
-          </div>
+          </motion.div>
         )}
       </section>
     </PageTransition>

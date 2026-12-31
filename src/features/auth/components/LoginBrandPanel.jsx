@@ -1,5 +1,5 @@
 import { RefreshCw, ShieldCheck, Snowflake } from 'lucide-react';
-import { TextMaskReveal } from '../../../shared/animations';
+import { AdminStaggerGrid, AdminStaggerItem, TextMaskReveal } from '../../../shared/animations';
 
 export default function LoginBrandPanel({ branch, licenceSummary, skuCount }) {
   const shortBranch =
@@ -37,7 +37,14 @@ export default function LoginBrandPanel({ branch, licenceSummary, skuCount }) {
         {/* Top Brand Lockup */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <svg width="36" height="36" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <svg
+              width="36"
+              height="36"
+              viewBox="0 0 34 34"
+              fill="none"
+              aria-hidden="true"
+              className="transition-transform duration-200 hover:rotate-3 shrink-0"
+            >
               <rect x="0.5" y="0.5" width="33" height="33" rx="8" fill="#0F766E" stroke="#E6F4F1" />
               <path d="M14 8H20V14H26V20H20V26H14V20H8V14H14V8Z" fill="#FAF9F6" />
               <rect x="13" y="15" width="8" height="4" rx="2" fill="#0B2E26" />
@@ -61,7 +68,10 @@ export default function LoginBrandPanel({ branch, licenceSummary, skuCount }) {
         <div className="flex flex-col gap-7 max-w-[460px]">
           <div>
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/30 border border-primary/50 font-label text-label-sm text-primary-tint mb-4">
-              <span className="w-2 h-2 rounded-full bg-primary-tint inline-block shrink-0" aria-hidden="true" />
+              <span
+                className="w-2 h-2 rounded-full bg-primary-tint inline-block shrink-0 animate-pulse"
+                aria-hidden="true"
+              />
               <span>{shortBranch}</span>
             </span>
 
@@ -72,27 +82,30 @@ export default function LoginBrandPanel({ branch, licenceSummary, skuCount }) {
             </TextMaskReveal>
           </div>
 
-          <div className="flex flex-col gap-3">
+          <AdminStaggerGrid stagger={0.07} delay={0.12} className="flex flex-col gap-3">
             {statusRows.map((row) => {
               const Icon = row.icon;
               return (
-                <div
-                  key={row.label}
-                  className="bg-forest-pine-hover border border-primary/45 rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-2"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <Icon size={16} className="text-primary-tint shrink-0" aria-hidden="true" />
-                    <span className="font-label text-label-md text-on-forest-pine">
-                      {row.label}
+                <AdminStaggerItem key={row.label} y={10}>
+                  <div className="group bg-forest-pine-hover border border-primary/45 hover:border-primary hover:translate-x-1 rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-2 transition-all duration-200">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Icon
+                        size={16}
+                        className="adm-icon text-primary-tint shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span className="font-label text-label-md text-on-forest-pine">
+                        {row.label}
+                      </span>
+                    </div>
+                    <span className="font-label text-label-sm font-semibold text-primary-tint tabular-nums shrink-0">
+                      {row.value}
                     </span>
                   </div>
-                  <span className="font-label text-label-sm font-semibold text-primary-tint tabular-nums shrink-0">
-                    {row.value}
-                  </span>
-                </div>
+                </AdminStaggerItem>
               );
             })}
-          </div>
+          </AdminStaggerGrid>
         </div>
 
         {/* Bottom Compliance Note */}

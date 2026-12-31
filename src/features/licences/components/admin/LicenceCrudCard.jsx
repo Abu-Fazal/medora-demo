@@ -45,7 +45,7 @@ export default function LicenceCrudCard({
       : 'text-primary';
 
   return (
-    <article className="bg-card-surface border border-border-architectural rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+    <article className="adm-card w-full bg-card-surface border border-border-architectural hover:border-primary/45 rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
       {/* Header Row + Thumbnail */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -81,7 +81,7 @@ export default function LicenceCrudCard({
           type="button"
           onClick={() => onPreview(licence)}
           aria-label={`Preview document for ${licence.title}`}
-          className="w-14 h-16 rounded border border-border-architectural bg-stone-surface hover:border-primary flex flex-col items-center justify-center shrink-0 overflow-hidden cursor-pointer transition-colors p-0"
+          className="adm-press w-14 h-16 rounded border border-border-architectural bg-stone-surface hover:border-primary hover:scale-105 flex flex-col items-center justify-center shrink-0 overflow-hidden cursor-pointer transition-transform duration-150 p-0"
         >
           {licence.documentPreviewUrl && licence.documentPreviewUrl.startsWith('data:image/') ? (
             <img

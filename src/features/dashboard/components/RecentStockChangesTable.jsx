@@ -55,9 +55,10 @@ export default function RecentStockChangesTable({ batches = [] }) {
         <h2 className="font-display text-headline-sm text-ink-charcoal">Recent Stock Changes</h2>
         <Link
           to={ADMIN_ROUTES.INVENTORY}
-          className="font-label text-label-sm font-semibold text-primary hover:underline"
+          className="group inline-flex items-center gap-1 font-label text-label-sm font-semibold text-primary hover:underline"
         >
-          Open Inventory →
+          <span>Open Inventory</span>
+          <span aria-hidden="true" className="adm-arrow">→</span>
         </Link>
       </div>
 
@@ -90,7 +91,7 @@ export default function RecentStockChangesTable({ batches = [] }) {
             {recentRows.map((row) => {
               const badge = getActionBadge(row);
               return (
-                <tr key={row.batchId} className="hover:bg-page-canvas/70 transition-colors">
+                <tr key={row.batchId} className="adm-row">
                   <td className="py-3 px-4 font-label text-label-md font-semibold text-ink-charcoal">
                     {row.medicineName}
                   </td>
@@ -127,7 +128,7 @@ export default function RecentStockChangesTable({ batches = [] }) {
         {recentRows.map((row) => {
           const badge = getActionBadge(row);
           return (
-            <div key={row.batchId} className="p-4 flex flex-col gap-1.5 tabular-nums">
+            <div key={row.batchId} className="adm-row p-4 flex flex-col gap-1.5 tabular-nums">
               <div className="flex items-start justify-between gap-2">
                 <span className="font-label text-label-md font-semibold text-ink-charcoal">
                   {row.medicineName}

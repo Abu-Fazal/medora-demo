@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import toast from 'react-hot-toast';
 import { CircleCheck, Plus } from 'lucide-react';
 import { ENTITIES } from '../../core/config/constants';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { authService, storeService } from '../../services';
-import { PageTransition, TextMaskReveal } from '../../shared/animations';
+import {
+  ADMIN_MOTION,
+  AdminStaggerGrid,
+  AdminStaggerItem,
+  PageTransition,
+  TextMaskReveal
+} from '../../shared/animations';
 import { Button, Modal, RoleAccessBanner } from '../../shared/ui';
 import BranchSwitcherBar from './components/admin/BranchSwitcherBar';
 import BrandIdentityCard from './components/admin/BrandIdentityCard';
@@ -290,11 +297,19 @@ export default function AdminStoreProfilePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            {isDirty && (
-              <span className="px-3 py-1 rounded-full bg-amber-tint text-on-amber-tint font-label text-label-sm font-semibold">
-                Unsaved edits
-              </span>
-            )}
+            <AnimatePresence initial={false}>
+              {isDirty && (
+                <motion.span
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={ADMIN_MOTION.springSnappy}
+                  className="px-3 py-1 rounded-full bg-amber-tint text-on-amber-tint font-label text-label-sm font-semibold"
+                >
+                  Unsaved edits
+                </motion.span>
+              )}
+            </AnimatePresence>
             <Button
               variant="secondary"
               size="md"
@@ -317,33 +332,41 @@ export default function AdminStoreProfilePage() {
 
         {/* 3. Asymmetric 2-Column Editorial Form Layout (7 cols Left / 5 cols Pinned Sticky Preview) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 flex flex-col gap-6 min-w-0">
-            <BrandIdentityCard
-              draft={draft}
-              onChangeField={handleChangeField}
-              onUpdatePhotoSlot={handleUpdatePhotoSlot}
-            />
+          <AdminStaggerGrid stagger={0.055} className="lg:col-span-7 flex flex-col gap-6 min-w-0">
+            <AdminStaggerItem>
+              <BrandIdentityCard
+                draft={draft}
+                onChangeField={handleChangeField}
+                onUpdatePhotoSlot={handleUpdatePhotoSlot}
+              />
+            </AdminStaggerItem>
 
-            <ContactDesksCard
-              draft={draft}
-              onChangeField={handleChangeField}
-              onChangeAmenity={handleChangeAmenity}
-            />
+            <AdminStaggerItem>
+              <ContactDesksCard
+                draft={draft}
+                onChangeField={handleChangeField}
+                onChangeAmenity={handleChangeAmenity}
+              />
+            </AdminStaggerItem>
 
-            <LocationCoordsCard
-              draft={draft}
-              onChangeField={handleChangeField}
-              onChangeCoords={handleChangeCoords}
-              onChangeAmenity={handleChangeAmenity}
-            />
+            <AdminStaggerItem>
+              <LocationCoordsCard
+                draft={draft}
+                onChangeField={handleChangeField}
+                onChangeCoords={handleChangeCoords}
+                onChangeAmenity={handleChangeAmenity}
+              />
+            </AdminStaggerItem>
 
-            <OperatingHoursCard
-              draft={draft}
-              onToggleHoliday={handleToggleHoliday}
-              onUpdateHourRow={handleUpdateHourRow}
-              onAddHolidayException={handleAddHolidayException}
-            />
-          </div>
+            <AdminStaggerItem>
+              <OperatingHoursCard
+                draft={draft}
+                onToggleHoliday={handleToggleHoliday}
+                onUpdateHourRow={handleUpdateHourRow}
+                onAddHolidayException={handleAddHolidayException}
+              />
+            </AdminStaggerItem>
+          </AdminStaggerGrid>
 
           <LiveStorePreviewCard draft={draft} isDirty={isDirty} />
         </div>

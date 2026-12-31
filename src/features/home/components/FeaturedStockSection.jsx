@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { STOCK_STATUS } from '../../../core/config/constants';
 import { PUBLIC_ROUTES } from '../../../core/config/routes';
 import { formatINR } from '../../../core/utils/formatters';
-import { ScrollReveal } from '../../../shared/animations';
+import {
+  CardReveal,
+  CropTextReveal,
+  ScrollStaggerGroup
+} from '../../../shared/animations';
 import { Badge } from '../../../shared/ui';
 
 function getSchedulePill(med) {
@@ -52,29 +55,42 @@ export default function FeaturedStockSection({ copy, medicines = [] }) {
       <div className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-2 mb-1.5">
-              <span className="w-2 h-2 rounded-full bg-primary inline-block shrink-0" aria-hidden="true" />
-              <span className="font-label text-label-sm text-primary tabular-nums">
-                {copy?.subheading || 'Updated Today at 10:30 AM'}
-              </span>
-            </div>
-            <h2 className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal">
-              {copy?.heading || 'Live Featured Stock'}
-            </h2>
+            <CardReveal y={16} duration={1.0}>
+              <div className="inline-flex items-center gap-2 mb-1.5">
+                <span className="w-2 h-2 rounded-full bg-primary inline-block shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-sm text-primary tabular-nums">
+                  {copy?.subheading || 'Updated Today at 10:30 AM'}
+                </span>
+              </div>
+            </CardReveal>
+            <CropTextReveal
+              as="h2"
+              variant="heading"
+              text={copy?.heading || 'Live Featured Stock'}
+              className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal"
+            />
           </div>
 
-          <Link
-            to={PUBLIC_ROUTES.MEDICINES}
-            className="inline-flex items-center gap-1.5 font-label text-label-lg text-ink-charcoal hover:text-primary transition-colors duration-state-change shrink-0"
-          >
-            <span>View Full Medicine Listing</span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          <CardReveal y={18} duration={1.1} delay={0.1}>
+            <Link
+              to={PUBLIC_ROUTES.MEDICINES}
+              className="group inline-flex items-center gap-1.5 font-label text-label-lg text-ink-charcoal hover:text-primary transition-colors duration-state-change shrink-0"
+            >
+              <span>View Full Medicine Listing</span>
+              <ArrowRight
+                size={16}
+                aria-hidden="true"
+                className="transition-transform duration-500 ease-out group-hover:translate-x-1"
+              />
+            </Link>
+          </CardReveal>
         </div>
 
-        <ScrollReveal
+        <ScrollStaggerGroup
           selector=".stock-card"
-          stagger={0.08}
+          y={60}
+          duration={1.65}
+          stagger={0.1}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 2xl:gap-6 items-stretch"
         >
           {items.map((med) => {
@@ -84,29 +100,28 @@ export default function FeaturedStockSection({ copy, medicines = [] }) {
             const hasDiscount = med.mrp && sellingPrice < med.mrp;
 
             return (
-              <motion.article
+              <article
                 key={med.medicineId}
-                className="stock-card h-full flex flex-col justify-between bg-card-surface border border-border-architectural hover:border-border-strong rounded-lg overflow-hidden p-4 gap-4 transition-colors duration-state-change min-w-0"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.99 }}
-                transition={{ duration: 0.16, ease: 'easeOut' }}
+                className="stock-card cb-bento-card group h-full flex flex-col justify-between bg-card-surface border border-border-architectural hover:border-primary/50 rounded-xl overflow-hidden p-4 gap-4 min-w-0"
               >
                 <div className="flex flex-col gap-3.5">
+                  {/* Cuberto 1.2s Counter-Scale Image Frame */}
                   <Link
                     to={`/medicines/${med.medicineId}`}
                     data-cursor="VIEW"
-                    className="block bg-stone-surface rounded-md overflow-hidden aspect-[4/3] border border-border-architectural/60"
+                    className="cb-media-card block bg-stone-surface rounded-lg aspect-[4/3] border border-border-architectural/60"
                   >
                     <img
                       src={med.imageUrl || '/images/med-augmentin.png'}
                       alt={`${med.name} pack`}
                       loading="lazy"
+                      decoding="async"
                       onError={(e) => {
                         if (e.currentTarget.getAttribute('src') !== '/images/med-augmentin.png') {
                           e.currentTarget.src = '/images/med-augmentin.png';
                         }
                       }}
-                      className="w-full h-full object-cover transition-transform duration-300 ease-out hover:scale-105"
+                      className="cb-media-img w-full h-full object-cover"
                     />
                   </Link>
 
@@ -122,7 +137,7 @@ export default function FeaturedStockSection({ copy, medicines = [] }) {
                       to={`/medicines/${med.medicineId}`}
                       className="hover:text-primary transition-colors"
                     >
-                      <h3 className="font-display text-headline-sm text-ink-charcoal leading-snug">
+                      <h3 className="font-display text-headline-sm text-ink-charcoal group-hover:text-primary transition-colors leading-snug">
                         {med.name}
                       </h3>
                     </Link>
@@ -149,13 +164,17 @@ export default function FeaturedStockSection({ copy, medicines = [] }) {
                     className="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline shrink-0"
                   >
                     <span>View Details</span>
-                    <ArrowRight size={14} aria-hidden="true" />
+                    <ArrowRight
+                      size={14}
+                      aria-hidden="true"
+                      className="transition-transform duration-500 ease-out group-hover:translate-x-1"
+                    />
                   </Link>
                 </footer>
-              </motion.article>
+              </article>
             );
           })}
-        </ScrollReveal>
+        </ScrollStaggerGroup>
       </div>
     </section>
   );

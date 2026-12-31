@@ -48,6 +48,204 @@
   }
 }
 
+/* Global Cuberto-Inspired Micro-Interaction Utilities (No glassmorphism / No purple) */
+@layer components {
+  /* Split-word horizontal crop-cut mask preserving descenders (g, p, y, q) */
+  .cb-word-mask {
+    display: inline-block;
+    overflow: clip;
+    vertical-align: top;
+    margin: -0.18em 0;
+  }
+
+  .cb-word-inner {
+    display: inline-block;
+    padding: 0.18em 0;
+    will-change: transform;
+  }
+
+  /* Counter-scale media card hover (outer frame subtly compresses while inner image zooms) */
+  .cb-media-card {
+    overflow: hidden;
+    transform: translateZ(0);
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+  }
+
+  .cb-media-img {
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Cuberto pill CTA dome fill wipe + vertical dual-text roll */
+  .cb-cta-btn {
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(0);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cb-cta-ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: 50% 50% 0 0;
+    transform: translateY(104%);
+    transition:
+      transform 0.52s cubic-bezier(0.4, 0, 0, 1),
+      border-radius 0.85s cubic-bezier(0.4, 0, 0, 1);
+    pointer-events: none;
+  }
+
+  .cb-cta-text-window {
+    position: relative;
+    display: inline-block;
+    overflow: clip;
+    line-height: 1.25;
+  }
+
+  .cb-cta-text-track {
+    display: block;
+    transition: transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cb-cta-text-clone {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 105%;
+    display: block;
+    text-align: center;
+  }
+
+  /* Cuberto bento card tactile lift + arrow slide */
+  .cb-bento-card {
+    transform: translateZ(0);
+    transition:
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.35s ease;
+  }
+
+  .cb-bento-arrow {
+    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Lightweight Admin Console Micro-Interaction Utilities */
+  .adm-card {
+    transition:
+      transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.2s ease,
+      box-shadow 0.22s ease,
+      background-color 0.18s ease;
+  }
+
+  .adm-card-interactive {
+    cursor: pointer;
+  }
+
+  .adm-card-interactive:active {
+    transform: translateY(0) scale(0.988);
+  }
+
+  .adm-press {
+    transition:
+      transform 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.16s ease,
+      border-color 0.16s ease,
+      color 0.16s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .adm-press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .adm-row {
+    transition:
+      background-color 0.16s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .adm-arrow {
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .adm-icon {
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .medora-admin-shell tbody tr {
+    transition:
+      background-color 0.15s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .medora-admin-shell button:not(:disabled):active {
+    transform: scale(0.975);
+  }
+
+  .medora-admin-shell input:not([type='checkbox']):not([type='radio']),
+  .medora-admin-shell select,
+  .medora-admin-shell textarea {
+    transition:
+      border-color 0.16s ease,
+      box-shadow 0.18s ease,
+      background-color 0.16s ease;
+  }
+}
+
+@media (pointer: fine) {
+  .adm-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -12px rgba(11, 46, 38, 0.14);
+  }
+
+  .adm-row:hover {
+    background-color: rgba(241, 239, 234, 0.65);
+    box-shadow: inset 3px 0 0 #0F766E;
+  }
+
+  .adm-link-nudge:hover .adm-arrow,
+  .group:hover .adm-arrow {
+    transform: translateX(3px);
+  }
+
+  .group:hover .adm-icon {
+    transform: scale(1.08);
+  }
+
+  .medora-admin-shell tbody tr:hover {
+    box-shadow: inset 3px 0 0 #0F766E;
+  }
+
+  .cb-media-card:hover {
+    transform: scale(0.985) translateZ(0);
+  }
+
+  .cb-media-card:hover .cb-media-img {
+    transform: scale(1.06) translateZ(0);
+  }
+
+  .cb-cta-btn:hover {
+    transform: scaleX(1.02) translateZ(0);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .cb-cta-btn:hover .cb-cta-ripple {
+    transform: translateY(0%);
+    border-radius: 0;
+  }
+
+  .cb-cta-btn:hover .cb-cta-text-track {
+    transform: translateY(-105%);
+  }
+
+  .cb-bento-card:hover {
+    transform: translateY(-4px) scale(0.992) translateZ(0);
+  }
+
+  .cb-bento-card:hover .cb-bento-arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
 @media (pointer: coarse) {
   .medora-cursor {
     display: none !important;

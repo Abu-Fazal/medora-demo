@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PUBLIC_ROUTES } from '../../../core/config/routes';
 import { formatNumberIN } from '../../../core/utils/formatters';
-import { ScrollReveal } from '../../../shared/animations';
+import {
+  CardReveal,
+  CropTextReveal,
+  ScrollStaggerGroup
+} from '../../../shared/animations';
 
 const TILE_STYLES = {
   'primary-tint': {
@@ -50,7 +53,7 @@ const TILE_STYLES = {
   }
 };
 
-// Asymmetric 12-column Bento layout matching Figma Home Screen: 5/4/3 then 4/4/4
+// Asymmetric 12-column Bento layout: 5/4/3 then 4/4/4
 const BENTO_SPANS = [
   'md:col-span-5 min-h-[160px] md:min-h-[195px] 2xl:min-h-[220px]',
   'md:col-span-4 min-h-[160px] md:min-h-[195px] 2xl:min-h-[220px]',
@@ -71,26 +74,43 @@ export default function CategoryBentoSection({ copy, categories = [] }) {
     >
       <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div className="min-w-0">
-          <h2 className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal">
-            {copy?.heading || 'Shop by Health Category'}
-          </h2>
-          <p className="font-body text-body-md text-muted-slate mt-1.5">
-            {copy?.subheading || 'Browse clinically organized aisles with live counter inventory.'}
-          </p>
+          <CropTextReveal
+            as="h2"
+            variant="heading"
+            text={copy?.heading || 'Shop by Health Category'}
+            className="font-display text-[26px] sm:text-headline-lg-mobile lg:text-headline-lg 2xl:text-[40px] leading-[1.2] text-ink-charcoal"
+          />
+          <CropTextReveal
+            as="p"
+            variant="paragraph"
+            delay={0.14}
+            text={
+              copy?.subheading || 'Browse clinically organized aisles with live counter inventory.'
+            }
+            className="font-body text-body-md text-muted-slate mt-1.5"
+          />
         </div>
 
-        <Link
-          to={PUBLIC_ROUTES.MEDICINES}
-          className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline shrink-0"
-        >
-          <span>Explore all 12,480+ SKUs</span>
-          <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+        <CardReveal y={20} duration={1.1} delay={0.1}>
+          <Link
+            to={PUBLIC_ROUTES.MEDICINES}
+            className="group inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline shrink-0"
+          >
+            <span>Explore all 12,480+ SKUs</span>
+            <ArrowRight
+              size={16}
+              aria-hidden="true"
+              className="transition-transform duration-500 ease-out group-hover:translate-x-1"
+            />
+          </Link>
+        </CardReveal>
       </div>
 
-      <ScrollReveal
+      <ScrollStaggerGroup
         selector=".bento-tile"
-        stagger={0.07}
+        y={56}
+        duration={1.6}
+        stagger={0.09}
         className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-4 2xl:gap-6"
       >
         {tiles.map((cat, idx) => {
@@ -99,17 +119,11 @@ export default function CategoryBentoSection({ copy, categories = [] }) {
           const skuCount = cat.displaySkuCount || cat.liveSkuCount || 0;
 
           return (
-            <motion.div
-              key={cat.categoryId}
-              className={`bento-tile ${spanClass}`}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.99 }}
-              transition={{ duration: 0.16, ease: 'easeOut' }}
-            >
+            <div key={cat.categoryId} className={`bento-tile ${spanClass}`}>
               <Link
                 to={`${PUBLIC_ROUTES.MEDICINES}?category=${encodeURIComponent(cat.categoryId)}`}
                 data-cursor="BROWSE"
-                className={`group h-full flex flex-col justify-between border rounded-lg p-5 sm:p-6 transition-colors duration-state-change ${style.card}`}
+                className={`cb-bento-card h-full flex flex-col justify-between border rounded-xl p-5 sm:p-6 ${style.card}`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
@@ -120,7 +134,7 @@ export default function CategoryBentoSection({ copy, categories = [] }) {
                   <ArrowUpRight
                     size={18}
                     aria-hidden="true"
-                    className={`transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 ${style.icon}`}
+                    className={`cb-bento-arrow shrink-0 ${style.icon}`}
                   />
                 </div>
 
@@ -133,10 +147,10 @@ export default function CategoryBentoSection({ copy, categories = [] }) {
                   </p>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           );
         })}
-      </ScrollReveal>
+      </ScrollStaggerGroup>
     </section>
   );
 }

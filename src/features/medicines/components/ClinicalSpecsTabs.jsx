@@ -4,7 +4,7 @@ import { AlertTriangle, FileText, QrCode, Thermometer } from 'lucide-react';
 import { PUBLIC_ROUTES } from '../../../core/config/routes';
 import { STORAGE_TYPES } from '../../../core/config/constants';
 import { formatINR } from '../../../core/utils/formatters';
-import { MOTION_EASE } from '../../../shared/animations';
+import { CardReveal, CropTextReveal, MOTION_EASE, ScrollStaggerGroup } from '../../../shared/animations';
 import { Badge, Tabs } from '../../../shared/ui';
 import { getStockBadge } from './CatalogGridView';
 
@@ -41,6 +41,7 @@ export default function ClinicalSpecsTabs({
       id="clinical-specs"
       className="w-full max-w-[1320px] 2xl:max-w-[1480px] min-[2400px]:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 pb-12 lg:pb-16"
     >
+      <CardReveal y={44} duration={1.45}>
       <div className="bg-card-surface border border-border-architectural rounded-xl overflow-hidden">
         {/* Motion layoutId Underline Tabs */}
         <div className="bg-stone-surface px-4 sm:px-6 pt-2">
@@ -144,8 +145,14 @@ export default function ClinicalSpecsTabs({
           </AnimatePresence>
 
           {/* 4 Colorful Key-Info Callout Boxes */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-cerulean-tint border border-border-architectural rounded-lg p-4 flex flex-col gap-1.5">
+          <ScrollStaggerGroup
+            selector=".spec-callout-card"
+            y={40}
+            duration={1.35}
+            stagger={0.09}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          >
+            <div className="spec-callout-card cb-bento-card bg-cerulean-tint border border-border-architectural hover:border-cerulean-blue/50 rounded-lg p-4 flex flex-col gap-1.5">
               <div className="flex items-center gap-1.5 text-on-cerulean-tint">
                 <Thermometer size={16} aria-hidden="true" className="shrink-0" />
                 <span className="font-label text-label-md font-semibold">Storage Temperature</span>
@@ -155,7 +162,7 @@ export default function ClinicalSpecsTabs({
               </p>
             </div>
 
-            <div className="bg-terracotta-tint border border-border-architectural rounded-lg p-4 flex flex-col gap-1.5">
+            <div className="spec-callout-card cb-bento-card bg-terracotta-tint border border-border-architectural hover:border-accent-terracotta/50 rounded-lg p-4 flex flex-col gap-1.5">
               <div className="flex items-center gap-1.5 text-on-terracotta-tint">
                 <FileText size={16} aria-hidden="true" className="shrink-0" />
                 <span className="font-label text-label-md font-semibold">Prescription Mandate</span>
@@ -165,7 +172,7 @@ export default function ClinicalSpecsTabs({
               </p>
             </div>
 
-            <div className="bg-amber-tint border border-border-architectural rounded-lg p-4 flex flex-col gap-1.5">
+            <div className="spec-callout-card cb-bento-card bg-amber-tint border border-border-architectural hover:border-amber-turmeric/50 rounded-lg p-4 flex flex-col gap-1.5">
               <div className="flex items-center gap-1.5 text-on-amber-tint">
                 <AlertTriangle size={16} aria-hidden="true" className="shrink-0" />
                 <span className="font-label text-label-md font-semibold">Clinical Precaution</span>
@@ -176,7 +183,7 @@ export default function ClinicalSpecsTabs({
               </p>
             </div>
 
-            <div className="bg-primary-tint border border-border-architectural rounded-lg p-4 flex flex-col gap-1.5">
+            <div className="spec-callout-card cb-bento-card bg-primary-tint border border-border-architectural hover:border-primary/50 rounded-lg p-4 flex flex-col gap-1.5">
               <div className="flex items-center gap-1.5 text-on-primary-tint">
                 <QrCode size={16} aria-hidden="true" className="shrink-0" />
                 <span className="font-label text-label-md font-semibold">
@@ -188,14 +195,18 @@ export default function ClinicalSpecsTabs({
                 every pack.
               </p>
             </div>
-          </div>
+          </ScrollStaggerGroup>
 
           {/* Same-Salt Substitute Comparison Table */}
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-display text-headline-sm text-ink-charcoal">
-                Same-Salt Substitute Comparison
-              </h3>
+              <CropTextReveal
+                as="h3"
+                text="Same-Salt Substitute Comparison"
+                accentPhrase="Substitute Comparison"
+                accentClassName="text-primary"
+                className="font-display text-headline-sm text-ink-charcoal"
+              />
               <span className="font-label text-label-sm text-muted-slate">
                 Dispensed strictly on clinician / pharmacist verification
               </span>
@@ -231,7 +242,7 @@ export default function ClinicalSpecsTabs({
                       return (
                         <tr
                           key={sub.medicineId}
-                          className="hover:bg-stone-surface/50 transition-colors duration-state-change"
+                          className="adm-row"
                         >
                           <td className="py-3 px-4">
                             <Link
@@ -287,6 +298,7 @@ export default function ClinicalSpecsTabs({
           </div>
         </div>
       </div>
+      </CardReveal>
     </section>
   );
 }

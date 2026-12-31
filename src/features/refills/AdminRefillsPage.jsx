@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { motion } from 'motion/react';
 import toast from 'react-hot-toast';
 import {
   BellRing,
@@ -21,7 +22,13 @@ import { ENTITIES } from '../../core/config/constants';
 import { formatDateDDMMMYYYY } from '../../core/utils/formatters';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { medicineService, patientCareService, storeService } from '../../services';
-import { PageTransition, TextMaskReveal } from '../../shared/animations';
+import {
+  AdminStaggerGrid,
+  AdminStaggerItem,
+  MOTION_EASE,
+  PageTransition,
+  TextMaskReveal
+} from '../../shared/animations';
 import { Badge, Button, EmptyState, Modal, Tabs } from '../../shared/ui';
 import RefillReminderModal from './components/RefillReminderModal';
 import AddDispenseModal from './components/AddDispenseModal';
@@ -358,9 +365,15 @@ export default function AdminRefillsPage() {
 
         {/* TAB 1: DAILY CUSTOMER REFILLS & REMINDERS */}
         {activeTab === 'refills' && (
-          <div className="flex flex-col gap-4">
+          <motion.div
+            key="refills-tab"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: MOTION_EASE }}
+            className="flex flex-col gap-4"
+          >
             {/* 5 Filter Cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <AdminStaggerGrid stagger={0.04} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {[
                 { key: 'ALL', label: 'All Customers', count: summary.total, tone: 'stone' },
                 { key: 'TOMORROW', label: 'Ends Tomorrow / Today', count: summary.tomorrowOrToday, tone: 'terracotta' },
@@ -370,30 +383,31 @@ export default function AdminRefillsPage() {
               ].map((card) => {
                 const active = urgencyFilter === card.key;
                 return (
-                  <button
-                    key={card.key}
-                    type="button"
-                    onClick={() => setUrgencyFilter(card.key)}
-                    className={`rounded-lg border p-3.5 text-left cursor-pointer transition-colors ${
-                      active
-                        ? 'bg-forest-pine text-on-forest-pine border-forest-pine'
-                        : 'bg-card-surface text-ink-charcoal border-border-architectural hover:bg-stone-surface'
-                    }`}
-                  >
-                    <span
-                      className={`font-label text-[12px] block ${
-                        active ? 'text-primary-tint' : 'text-muted-slate'
+                  <AdminStaggerItem key={card.key} className="flex">
+                    <button
+                      type="button"
+                      onClick={() => setUrgencyFilter(card.key)}
+                      className={`adm-card adm-card-interactive adm-press w-full rounded-lg border p-3.5 text-left cursor-pointer ${
+                        active
+                          ? 'bg-forest-pine text-on-forest-pine border-forest-pine shadow-sm'
+                          : 'bg-card-surface text-ink-charcoal border-border-architectural hover:bg-stone-surface hover:border-primary/40'
                       }`}
                     >
-                      {card.label}
-                    </span>
-                    <span className="font-display text-[22px] font-bold tabular-nums mt-1 block">
-                      {card.count}
-                    </span>
-                  </button>
+                      <span
+                        className={`font-label text-[12px] block ${
+                          active ? 'text-primary-tint' : 'text-muted-slate'
+                        }`}
+                      >
+                        {card.label}
+                      </span>
+                      <span className="font-display text-[22px] font-bold tabular-nums mt-1 block">
+                        {card.count}
+                      </span>
+                    </button>
+                  </AdminStaggerItem>
                 );
               })}
-            </div>
+            </AdminStaggerGrid>
 
             {/* Search & Register Table */}
             <section className="bg-card-surface border border-border-architectural rounded-lg overflow-hidden">
@@ -486,7 +500,11 @@ export default function AdminRefillsPage() {
                           return (
                             <tr
                               key={row.refillId}
-                              className={isUrgent ? 'bg-terracotta-tint/20 hover:bg-terracotta-tint/35' : 'hover:bg-page-canvas/70'}
+                              className={`adm-row ${
+                                isUrgent
+                                  ? 'bg-terracotta-tint/20 hover:bg-terracotta-tint/35'
+                                  : ''
+                              }`}
                             >
                               <td className="py-3 px-3.5">
                                 <span className="font-label text-label-md font-semibold text-ink-charcoal block">
@@ -548,7 +566,7 @@ export default function AdminRefillsPage() {
                                       })
                                     }
                                     title={`Call ${row.customerName}`}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-border-architectural bg-card-surface hover:bg-stone-surface font-label text-[12px] font-semibold text-ink-charcoal"
+                                    className="adm-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-border-architectural bg-card-surface hover:bg-stone-surface hover:border-primary/40 font-label text-[12px] font-semibold text-ink-charcoal"
                                   >
                                     <Phone size={13} className="text-primary" aria-hidden="true" />
                                     <span>Call</span>
@@ -583,7 +601,7 @@ export default function AdminRefillsPage() {
                                         label: row.customerName
                                       })
                                     }
-                                    className="p-1.5 rounded border border-border-architectural bg-card-surface hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta-strong cursor-pointer"
+                                    className="adm-press p-1.5 rounded border border-border-architectural bg-card-surface hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta-strong cursor-pointer"
                                   >
                                     <Trash2 size={14} />
                                   </button>
@@ -605,7 +623,7 @@ export default function AdminRefillsPage() {
                         row.refillUrgency === 'ENDS_TODAY' ||
                         row.refillUrgency === 'ENDS_TOMORROW';
                       return (
-                        <div key={row.refillId} className="p-4 flex flex-col gap-3">
+                        <div key={row.refillId} className="adm-row p-4 flex flex-col gap-3">
                           <div className="flex items-start justify-between gap-2">
                             <div>
                               <span className="font-label text-label-md font-semibold text-ink-charcoal block">
@@ -655,7 +673,7 @@ export default function AdminRefillsPage() {
                           <div className="flex flex-wrap items-center gap-2">
                             <a
                               href={`tel:+${digits}`}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-border-architectural bg-card-surface font-label text-[12px] font-semibold text-ink-charcoal"
+                              className="adm-press inline-flex items-center gap-1 px-3 py-1.5 rounded border border-border-architectural bg-card-surface hover:border-primary/40 font-label text-[12px] font-semibold text-ink-charcoal"
                             >
                               <Phone size={13} className="text-primary" />
                               <span>Call</span>
@@ -684,12 +702,18 @@ export default function AdminRefillsPage() {
                 </>
               )}
             </section>
-          </div>
+          </motion.div>
         )}
 
         {/* TAB 2: PATIENT CONSULTATIONS & APPOINTMENTS */}
         {activeTab === 'appointments' && (
-          <section className="bg-card-surface border border-border-architectural rounded-lg overflow-hidden">
+          <motion.section
+            key="appointments-tab"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: MOTION_EASE }}
+            className="bg-card-surface border border-border-architectural rounded-lg overflow-hidden"
+          >
             <div className="px-4 py-3 border-b border-border-architectural bg-page-canvas/70 flex flex-wrap items-center justify-between gap-3">
               <div className="relative w-full sm:w-[300px]">
                 <Search
@@ -730,7 +754,7 @@ export default function AdminRefillsPage() {
                   return (
                     <div
                       key={apt.appointmentId}
-                      className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-page-canvas/60"
+                      className="adm-row p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
                     >
                       <div className="flex flex-col gap-1.5 min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
@@ -762,7 +786,7 @@ export default function AdminRefillsPage() {
                       <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <a
                           href={`tel:+${digits}`}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-border-architectural bg-card-surface hover:bg-stone-surface font-label text-[12px] font-semibold text-ink-charcoal"
+                          className="adm-press inline-flex items-center gap-1 px-3 py-1.5 rounded border border-border-architectural bg-card-surface hover:bg-stone-surface hover:border-primary/40 font-label text-[12px] font-semibold text-ink-charcoal"
                         >
                           <Phone size={13} className="text-primary" />
                           <span>Call</span>
@@ -771,7 +795,7 @@ export default function AdminRefillsPage() {
                           href={waLink}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-border-architectural bg-card-surface hover:bg-stone-surface font-label text-[12px] font-semibold text-ink-charcoal"
+                          className="adm-press inline-flex items-center gap-1 px-3 py-1.5 rounded border border-border-architectural bg-card-surface hover:bg-stone-surface hover:border-primary/40 font-label text-[12px] font-semibold text-ink-charcoal"
                         >
                           <MessageCircle size={13} className="text-primary" />
                           <span>WhatsApp</span>
@@ -817,7 +841,7 @@ export default function AdminRefillsPage() {
                               label: apt.customerName
                             })
                           }
-                          className="p-1.5 rounded border border-border-architectural bg-card-surface hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta-strong cursor-pointer"
+                          className="adm-press p-1.5 rounded border border-border-architectural bg-card-surface hover:bg-terracotta-tint text-muted-slate hover:text-accent-terracotta-strong cursor-pointer"
                         >
                           <Trash2 size={14} />
                         </button>
@@ -827,7 +851,7 @@ export default function AdminRefillsPage() {
                 })}
               </div>
             )}
-          </section>
+          </motion.section>
         )}
 
         {/* Modals */}

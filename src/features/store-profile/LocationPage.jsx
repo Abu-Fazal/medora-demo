@@ -5,7 +5,7 @@ import { ENTITIES } from '../../core/config/constants';
 import { PUBLIC_ROUTES } from '../../core/config/routes';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { storeService } from '../../services';
-import { PageTransition, TextMaskReveal } from '../../shared/animations';
+import { CardReveal, CropTextReveal, PageTransition } from '../../shared/animations';
 import StoreMapSection from './components/StoreMapSection';
 import TransportGridSection from './components/TransportGridSection';
 import HoursAndStorefrontSection, { formatTime12h } from './components/HoursAndStorefrontSection';
@@ -62,65 +62,76 @@ export default function LocationPage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-[720px] min-w-0">
               {/* Live Status & Accessibility Pills */}
-              <div className="flex flex-wrap items-center gap-2 mb-4">
-                <span
-                  className={`inline-flex items-center gap-2 px-3 py-1 rounded-full font-label text-label-sm font-medium tabular-nums ${
-                    isOpen
-                      ? 'bg-primary-tint text-on-primary-tint border border-primary/20'
-                      : 'bg-terracotta-tint text-on-terracotta-tint border border-accent-terracotta/30'
-                  }`}
-                >
+              <CardReveal immediate y={20} duration={1.1}>
+                <div className="flex flex-wrap items-center gap-2 mb-4">
                   <span
-                    className={`w-2 h-2 rounded-full inline-block shrink-0 ${
-                      isOpen ? 'bg-primary' : 'bg-accent-terracotta-strong'
+                    className={`inline-flex items-center gap-2 px-3 py-1 rounded-full font-label text-label-sm font-medium tabular-nums ${
+                      isOpen
+                        ? 'bg-primary-tint text-on-primary-tint border border-primary/20'
+                        : 'bg-terracotta-tint text-on-terracotta-tint border border-accent-terracotta/30'
                     }`}
-                    aria-hidden="true"
-                  />
-                  <span>{isOpen ? `Open Now · ${closeLabel}` : 'Counter Currently Paused'}</span>
-                </span>
-
-                {branch?.amenities?.patientParking !== false && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cerulean-tint text-on-cerulean-tint font-label text-label-sm font-medium">
-                    <CircleParking size={14} className="text-cerulean-blue shrink-0" aria-hidden="true" />
-                    <span>Free Customer Parking</span>
+                  >
+                    <span
+                      className={`w-2 h-2 rounded-full inline-block shrink-0 ${
+                        isOpen ? 'bg-primary animate-pulse' : 'bg-accent-terracotta-strong'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span>{isOpen ? `Open Now · ${closeLabel}` : 'Counter Currently Paused'}</span>
                   </span>
-                )}
 
-                {branch?.amenities?.wheelchairAccessible !== false && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-surface border border-border-architectural text-ink-charcoal font-label text-label-sm font-medium">
-                    <Accessibility size={14} className="text-ink-charcoal shrink-0" aria-hidden="true" />
-                    <span>Wheelchair Accessible</span>
-                  </span>
-                )}
+                  {branch?.amenities?.patientParking !== false && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cerulean-tint text-on-cerulean-tint font-label text-label-sm font-medium">
+                      <CircleParking size={14} className="text-cerulean-blue shrink-0" aria-hidden="true" />
+                      <span>Free Customer Parking</span>
+                    </span>
+                  )}
 
-                {branch?.amenities?.coldChainPickup && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card-surface border border-border-architectural text-ink-charcoal font-label text-label-sm font-medium">
-                    <Snowflake size={14} className="text-primary shrink-0" aria-hidden="true" />
-                    <span>2°C–8°C Cold-Chain</span>
-                  </span>
-                )}
-              </div>
+                  {branch?.amenities?.wheelchairAccessible !== false && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-surface border border-border-architectural text-ink-charcoal font-label text-label-sm font-medium">
+                      <Accessibility size={14} className="text-ink-charcoal shrink-0" aria-hidden="true" />
+                      <span>Wheelchair Accessible</span>
+                    </span>
+                  )}
 
-              <TextMaskReveal immediate>
-                <h1 className="font-display text-[30px] sm:text-[40px] md:text-[44px] lg:text-[48px] xl:text-[52px] 2xl:text-[58px] leading-[1.18] font-extrabold tracking-[-0.025em] text-ink-charcoal break-words">
-                  Visit Our Storefront in New Delhi
-                </h1>
-              </TextMaskReveal>
+                  {branch?.amenities?.coldChainPickup && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card-surface border border-border-architectural text-ink-charcoal font-label text-label-sm font-medium">
+                      <Snowflake size={14} className="text-primary shrink-0" aria-hidden="true" />
+                      <span>2°C–8°C Cold-Chain</span>
+                    </span>
+                  )}
+                </div>
+              </CardReveal>
 
-              <p className="font-body text-[15px] sm:text-body-lg text-muted-slate mt-3 leading-relaxed max-w-[64ch]">
-                Ground-floor licensed apothecary in{' '}
-                {branch?.shortName || 'Greater Kailash Part II'} with dedicated cold-chain pickup
-                and private pharmacist consultation.
-              </p>
+              <CropTextReveal
+                as="h1"
+                immediate
+                delay={0.08}
+                text="Visit Our Storefront in New Delhi"
+                accentPhrase="New Delhi"
+                accentClassName="text-primary"
+                className="font-display text-[30px] sm:text-[40px] md:text-[44px] lg:text-[48px] xl:text-[52px] 2xl:text-[58px] leading-[1.18] font-extrabold tracking-[-0.025em] text-ink-charcoal break-words"
+              />
+
+              <CropTextReveal
+                as="p"
+                variant="paragraph"
+                immediate
+                delay={0.2}
+                text={`Ground-floor licensed apothecary in ${branch?.shortName || 'Greater Kailash Part II'} with dedicated cold-chain pickup and private pharmacist consultation.`}
+                className="font-body text-[15px] sm:text-body-lg text-muted-slate mt-3 leading-relaxed max-w-[64ch]"
+              />
             </div>
 
-            <a
-              href={telHref}
-              className="self-start lg:self-auto inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-card-surface border border-border-architectural font-label text-label-lg text-ink-charcoal hover:bg-stone-surface transition-colors duration-state-change shrink-0"
-            >
-              <Phone size={18} className="text-primary shrink-0" aria-hidden="true" />
-              <span className="tabular-nums">Counter: {phone}</span>
-            </a>
+            <CardReveal immediate delay={0.22} y={24} duration={1.3} className="self-start lg:self-auto shrink-0">
+              <a
+                href={telHref}
+                className="cb-bento-card inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-card-surface border border-border-architectural hover:border-primary/45 font-label text-label-lg text-ink-charcoal hover:bg-stone-surface"
+              >
+                <Phone size={18} className="text-primary shrink-0" aria-hidden="true" />
+                <span className="tabular-nums">Counter: {phone}</span>
+              </a>
+            </CardReveal>
           </div>
 
           {/* Live Multi-Branch Switcher (Synced with store.service) */}
@@ -143,10 +154,10 @@ export default function LocationPage() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setSelectedBranchId(item.branchId)}
-                    className={`px-3.5 py-1.5 rounded-full font-label text-label-sm font-semibold border transition-colors cursor-pointer ${
+                    className={`adm-press px-3.5 py-1.5 rounded-full font-label text-label-sm font-semibold border cursor-pointer ${
                       isSelected
                         ? 'bg-forest-pine text-on-forest-pine border-forest-pine'
-                        : 'bg-card-surface text-ink-charcoal border-border-architectural hover:bg-stone-surface'
+                        : 'bg-card-surface text-ink-charcoal border-border-architectural hover:bg-stone-surface hover:border-primary/40'
                     }`}
                   >
                     {item.shortName || item.name}

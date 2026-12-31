@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import toast from 'react-hot-toast';
 import { CalendarDays, FileSpreadsheet, Store, Tag } from 'lucide-react';
 import { ADMIN_ROUTES } from '../../../core/config/routes';
 import { storeService } from '../../../services';
+import { ADMIN_MOTION } from '../../../shared/animations';
 
 export default function QuickShortcutsCard({ branch, activePharmacistCount = 3 }) {
   const isOpen = branch?.isOpenPublic !== false;
@@ -31,9 +33,9 @@ export default function QuickShortcutsCard({ branch, activePharmacistCount = 3 }
         {/* 1. Bulk Stock CSV */}
         <Link
           to={`${ADMIN_ROUTES.INVENTORY}?tab=import`}
-          className="bg-stone-surface border border-border-architectural hover:border-primary rounded-lg p-4 text-left transition-colors flex flex-col justify-between gap-3"
+          className="adm-card adm-card-interactive adm-press group bg-stone-surface border border-border-architectural hover:border-primary rounded-lg p-4 text-left flex flex-col justify-between gap-3"
         >
-          <FileSpreadsheet size={20} className="text-primary shrink-0" aria-hidden="true" />
+          <FileSpreadsheet size={20} className="adm-icon text-primary shrink-0" aria-hidden="true" />
           <div>
             <span className="font-label text-label-md font-semibold text-ink-charcoal block truncate">
               Bulk Stock CSV
@@ -47,9 +49,9 @@ export default function QuickShortcutsCard({ branch, activePharmacistCount = 3 }
         {/* 2. Manage Pricing */}
         <Link
           to={ADMIN_ROUTES.PRICING}
-          className="bg-stone-surface border border-border-architectural hover:border-cerulean-blue rounded-lg p-4 text-left transition-colors flex flex-col justify-between gap-3"
+          className="adm-card adm-card-interactive adm-press group bg-stone-surface border border-border-architectural hover:border-cerulean-blue rounded-lg p-4 text-left flex flex-col justify-between gap-3"
         >
-          <Tag size={20} className="text-cerulean-blue shrink-0" aria-hidden="true" />
+          <Tag size={20} className="adm-icon text-cerulean-blue shrink-0" aria-hidden="true" />
           <div>
             <span className="font-label text-label-md font-semibold text-ink-charcoal block truncate">
               Manage Pricing
@@ -63,9 +65,9 @@ export default function QuickShortcutsCard({ branch, activePharmacistCount = 3 }
         {/* 3. Update Duty Roster */}
         <Link
           to={ADMIN_ROUTES.PHARMACIST}
-          className="bg-stone-surface border border-border-architectural hover:border-amber-turmeric rounded-lg p-4 text-left transition-colors flex flex-col justify-between gap-3"
+          className="adm-card adm-card-interactive adm-press group bg-stone-surface border border-border-architectural hover:border-amber-turmeric rounded-lg p-4 text-left flex flex-col justify-between gap-3"
         >
-          <CalendarDays size={20} className="text-amber-turmeric shrink-0" aria-hidden="true" />
+          <CalendarDays size={20} className="adm-icon text-amber-turmeric shrink-0" aria-hidden="true" />
           <div>
             <span className="font-label text-label-md font-semibold text-ink-charcoal block truncate">
               Update Duty Roster
@@ -81,7 +83,7 @@ export default function QuickShortcutsCard({ branch, activePharmacistCount = 3 }
           type="button"
           onClick={handleToggleStoreHours}
           aria-pressed={isOpen}
-          className={`rounded-lg p-4 text-left border transition-colors flex flex-col justify-between gap-3 cursor-pointer ${
+          className={`adm-card adm-card-interactive adm-press group rounded-lg p-4 text-left border flex flex-col justify-between gap-3 cursor-pointer ${
             isOpen
               ? 'bg-primary-tint border-primary/35 hover:border-primary'
               : 'bg-terracotta-tint border-accent-terracotta/40 hover:border-accent-terracotta-strong'
@@ -90,16 +92,22 @@ export default function QuickShortcutsCard({ branch, activePharmacistCount = 3 }
           <div className="flex items-center justify-between gap-2 w-full">
             <Store
               size={20}
-              className={isOpen ? 'text-primary shrink-0' : 'text-accent-terracotta-strong shrink-0'}
+              className={`adm-icon ${
+                isOpen ? 'text-primary shrink-0' : 'text-accent-terracotta-strong shrink-0'
+              }`}
               aria-hidden="true"
             />
-            <span
+            <motion.span
+              key={isOpen ? 'open' : 'paused'}
+              initial={{ scale: 0.88, opacity: 0.6 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={ADMIN_MOTION.springSnappy}
               className={`px-2.5 py-0.5 rounded-full bg-card-surface border border-border-architectural font-label text-label-sm font-semibold ${
                 isOpen ? 'text-primary' : 'text-accent-terracotta-strong'
               }`}
             >
               {isOpen ? 'Open' : 'Paused'}
-            </span>
+            </motion.span>
           </div>
           <div>
             <span

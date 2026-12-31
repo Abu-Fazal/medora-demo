@@ -6,10 +6,11 @@ import { PUBLIC_ROUTES } from '../../core/config/routes';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { medicineService, storeService } from '../../services';
 import {
-  MagneticButton,
+  CardReveal,
+  CropTextReveal,
+  CubertoButton,
   PageTransition,
-  ScrollReveal,
-  TextMaskReveal
+  ScrollStaggerGroup
 } from '../../shared/animations';
 import Capsule404Graphic from './components/Capsule404Graphic';
 
@@ -85,6 +86,7 @@ export default function NotFoundPage() {
           className="w-full max-w-[1040px] 2xl:max-w-[1160px] min-[2400px]:max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12"
         >
           {/* Centered Asymmetric Editorial 404 Card */}
+          <CardReveal immediate y={36} duration={1.4}>
           <div className="bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-8 lg:p-12">
             {/* Top Split: Oversized 404 with Capsule Pill "0" + Editorial Copy */}
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-7 lg:gap-10 pb-8 border-b border-border-architectural">
@@ -95,19 +97,26 @@ export default function NotFoundPage() {
                   HTTP 404 · Route Not Found
                 </span>
 
-                <TextMaskReveal immediate>
-                  <h1
-                    id="not-found-heading"
+                <div id="not-found-heading">
+                  <CropTextReveal
+                    as="h1"
+                    immediate
+                    delay={0.08}
+                    text="Looks like this page is out of stock."
+                    accentPhrase="out of stock."
+                    accentClassName="text-accent-terracotta-strong"
                     className="font-display text-[26px] sm:text-[32px] lg:text-headline-lg font-bold tracking-[-0.025em] leading-[1.18] text-ink-charcoal mb-3 break-words"
-                  >
-                    Looks like this page is out of stock.
-                  </h1>
-                </TextMaskReveal>
+                  />
+                </div>
 
-                <p className="font-body text-[15px] sm:text-body-md text-muted-slate leading-relaxed">
-                  The link may have expired, moved, or been typed incorrectly. Search our live
-                  medicine catalog or jump back to safety.
-                </p>
+                <CropTextReveal
+                  as="p"
+                  variant="paragraph"
+                  immediate
+                  delay={0.18}
+                  text="The link may have expired, moved, or been typed incorrectly. Search our live medicine catalog or jump back to safety."
+                  className="font-body text-[15px] sm:text-body-md text-muted-slate leading-relaxed"
+                />
               </div>
             </div>
 
@@ -148,12 +157,13 @@ export default function NotFoundPage() {
                     )}
                   </div>
 
-                  <MagneticButton
+                  <CubertoButton
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-lg font-semibold transition-colors duration-state-change cursor-pointer border-0 shrink-0"
+                    variant="accent"
+                    className="px-7 py-3 text-label-lg shrink-0"
                   >
-                    <span>Search</span>
-                  </MagneticButton>
+                    Search
+                  </CubertoButton>
                 </div>
 
                 {/* Live Recovery Suggestions Dropdown (Opaque, Zero Layout Shift) */}
@@ -225,14 +235,16 @@ export default function NotFoundPage() {
                 Quick Recovery
               </span>
 
-              <ScrollReveal
+              <ScrollStaggerGroup
                 selector=".recovery-card"
-                stagger={0.07}
+                y={48}
+                duration={1.5}
+                stagger={0.1}
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch"
               >
                 <Link
                   to={PUBLIC_ROUTES.HOME}
-                  className="recovery-card bg-primary-tint border border-border-architectural hover:border-primary rounded-xl p-5 flex flex-col gap-1.5 transition-colors duration-state-change group"
+                  className="recovery-card cb-bento-card bg-primary-tint border border-border-architectural hover:border-primary rounded-xl p-5 flex flex-col gap-1.5 group"
                 >
                   <Home size={20} className="text-primary shrink-0" aria-hidden="true" />
                   <span className="font-display text-headline-sm text-on-primary-tint mt-2 group-hover:text-primary transition-colors">
@@ -245,7 +257,7 @@ export default function NotFoundPage() {
 
                 <Link
                   to={PUBLIC_ROUTES.MEDICINES}
-                  className="recovery-card bg-cerulean-tint border border-border-architectural hover:border-cerulean-blue rounded-xl p-5 flex flex-col gap-1.5 transition-colors duration-state-change group"
+                  className="recovery-card cb-bento-card bg-cerulean-tint border border-border-architectural hover:border-cerulean-blue rounded-xl p-5 flex flex-col gap-1.5 group"
                 >
                   <Pill size={20} className="text-cerulean-blue shrink-0" aria-hidden="true" />
                   <span className="font-display text-headline-sm text-on-cerulean-tint mt-2 group-hover:text-cerulean-strong transition-colors">
@@ -258,7 +270,7 @@ export default function NotFoundPage() {
 
                 <Link
                   to={PUBLIC_ROUTES.LOCATION}
-                  className="recovery-card bg-amber-tint border border-border-architectural hover:border-amber-turmeric rounded-xl p-5 flex flex-col gap-1.5 transition-colors duration-state-change group"
+                  className="recovery-card cb-bento-card bg-amber-tint border border-border-architectural hover:border-amber-turmeric rounded-xl p-5 flex flex-col gap-1.5 group"
                 >
                   <MapPin size={20} className="text-amber-turmeric shrink-0" aria-hidden="true" />
                   <span className="font-display text-headline-sm text-on-amber-tint mt-2">
@@ -271,7 +283,7 @@ export default function NotFoundPage() {
 
                 <Link
                   to={PUBLIC_ROUTES.CONTACT}
-                  className="recovery-card bg-terracotta-tint border border-border-architectural hover:border-accent-terracotta rounded-xl p-5 flex flex-col gap-1.5 transition-colors duration-state-change group"
+                  className="recovery-card cb-bento-card bg-terracotta-tint border border-border-architectural hover:border-accent-terracotta rounded-xl p-5 flex flex-col gap-1.5 group"
                 >
                   <Phone size={20} className="text-accent-terracotta-strong shrink-0" aria-hidden="true" />
                   <span className="font-display text-headline-sm text-on-terracotta-tint mt-2 group-hover:text-accent-terracotta-strong transition-colors">
@@ -281,9 +293,10 @@ export default function NotFoundPage() {
                     {phone}
                   </span>
                 </Link>
-              </ScrollReveal>
+              </ScrollStaggerGroup>
             </div>
           </div>
+          </CardReveal>
         </section>
       </div>
     </PageTransition>

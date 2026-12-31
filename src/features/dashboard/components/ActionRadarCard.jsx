@@ -56,10 +56,10 @@ export default function ActionRadarCard({ batches = [], branch, licences = [] })
       <ul className="divide-y divide-border-architectural flex-1 flex flex-col justify-between">
         {/* 1. Urgent Low Stock with 1-Click +10 Restock */}
         {lowStockBatch && (
-          <li className="py-3 first:pt-1 flex items-start justify-between gap-3">
+          <li className="py-3 first:pt-1 -mx-2 px-2 rounded-md hover:bg-stone-surface/55 transition-colors duration-150 flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5 min-w-0">
               <span
-                className="w-2.5 h-2.5 rounded-full bg-accent-terracotta-strong shrink-0 mt-1.5"
+                className="w-2.5 h-2.5 rounded-full bg-accent-terracotta-strong shrink-0 mt-1.5 animate-pulse"
                 aria-hidden="true"
               />
               <div className="min-w-0">
@@ -74,7 +74,7 @@ export default function ActionRadarCard({ batches = [], branch, licences = [] })
             <button
               type="button"
               onClick={handleQuickRestock}
-              className="font-label text-label-sm font-semibold text-primary hover:underline bg-transparent border-0 p-0 cursor-pointer shrink-0 whitespace-nowrap"
+              className="adm-press font-label text-label-sm font-semibold text-primary hover:underline bg-transparent border-0 p-0 cursor-pointer shrink-0 whitespace-nowrap"
             >
               +10 Restock
             </button>
@@ -83,10 +83,10 @@ export default function ActionRadarCard({ batches = [], branch, licences = [] })
 
         {/* 2. FEFO Nearest Expiring Batch */}
         {expiringBatch && (
-          <li className="py-3 flex items-start justify-between gap-3">
+          <li className="py-3 -mx-2 px-2 rounded-md hover:bg-stone-surface/55 transition-colors duration-150 flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5 min-w-0">
               <span
-                className="w-2.5 h-2.5 rounded-full bg-amber-turmeric shrink-0 mt-1.5"
+                className="w-2.5 h-2.5 rounded-full bg-amber-turmeric shrink-0 mt-1.5 animate-pulse"
                 aria-hidden="true"
               />
               <div className="min-w-0">
@@ -111,7 +111,7 @@ export default function ActionRadarCard({ batches = [], branch, licences = [] })
         )}
 
         {/* 3. Cold-Chain Fridge Status */}
-        <li className="py-3 flex items-start justify-between gap-3">
+        <li className="py-3 -mx-2 px-2 rounded-md hover:bg-stone-surface/55 transition-colors duration-150 flex items-start justify-between gap-3">
           <div className="flex items-start gap-2.5 min-w-0">
             <span
               className="w-2.5 h-2.5 rounded-full bg-primary shrink-0 mt-1.5"
@@ -132,7 +132,7 @@ export default function ActionRadarCard({ batches = [], branch, licences = [] })
         </li>
 
         {/* 4. Nearest Statutory Licence Check */}
-        <li className="py-3 last:pb-1 flex items-start justify-between gap-3">
+        <li className="py-3 last:pb-1 -mx-2 px-2 rounded-md hover:bg-stone-surface/55 transition-colors duration-150 flex items-start justify-between gap-3">
           <div className="flex items-start gap-2.5 min-w-0">
             <span
               className="w-2.5 h-2.5 rounded-full bg-cerulean-blue shrink-0 mt-1.5"

@@ -241,10 +241,10 @@ export default function AdminInquiriesPage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setStatusTab(tab.key)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label text-label-sm font-semibold border cursor-pointer transition-colors ${
+                    className={`adm-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label text-label-sm font-semibold border cursor-pointer ${
                       active
                         ? 'bg-forest-pine text-on-forest-pine border-forest-pine'
-                        : 'bg-card-surface text-ink-charcoal border-border-architectural hover:bg-stone-surface'
+                        : 'bg-card-surface text-ink-charcoal border-border-architectural hover:bg-stone-surface hover:border-primary/40'
                     }`}
                   >
                     <span>{tab.label}</span>
@@ -335,7 +335,7 @@ export default function AdminInquiriesPage() {
                       return (
                         <tr
                           key={item.inquiryId}
-                          className={`hover:bg-page-canvas/80 transition-colors ${
+                          className={`adm-row ${
                             isUnread ? 'bg-terracotta-tint/20' : ''
                           }`}
                         >
@@ -410,7 +410,7 @@ export default function AdminInquiriesPage() {
                 {filtered.map((item) => {
                   const badge = statusBadgeMeta(item.status);
                   return (
-                    <div key={item.inquiryId} className="p-4 flex flex-col gap-2.5">
+                    <div key={item.inquiryId} className="adm-row p-4 flex flex-col gap-2.5">
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <span className="font-label text-label-md font-semibold text-ink-charcoal block">

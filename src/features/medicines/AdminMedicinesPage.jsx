@@ -7,7 +7,7 @@ import { ENTITIES } from '../../core/config/constants';
 import { ADMIN_ROUTES, PUBLIC_ROUTES } from '../../core/config/routes';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { authService, inventoryService, medicineService, pricingService } from '../../services';
-import { MOTION_SPRING, PageTransition, TextMaskReveal } from '../../shared/animations';
+import { MOTION_EASE, MOTION_SPRING, PageTransition, TextMaskReveal } from '../../shared/animations';
 import { Button, Modal, RoleAccessBanner } from '../../shared/ui';
 import MedicineFiltersBar from './components/admin/MedicineFiltersBar';
 import MedicineCatalogTable from './components/admin/MedicineCatalogTable';
@@ -360,7 +360,7 @@ export default function AdminMedicinesPage() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab.key)}
-                  className={`relative pb-3 font-label text-label-md font-semibold inline-flex items-center gap-2 bg-transparent border-0 cursor-pointer transition-colors ${
+                  className={`adm-press relative pb-3 font-label text-label-md font-semibold inline-flex items-center gap-2 bg-transparent border-0 cursor-pointer ${
                     isActive ? 'text-ink-charcoal' : 'text-muted-slate hover:text-ink-charcoal'
                   }`}
                 >
@@ -388,9 +388,10 @@ export default function AdminMedicinesPage() {
           <div className="pb-3 flex flex-wrap items-center gap-4 font-label text-label-sm">
             <Link
               to={ADMIN_ROUTES.PRICING}
-              className="text-muted-slate hover:text-primary transition-colors"
+              className="group inline-flex items-center gap-1 text-muted-slate hover:text-primary transition-colors"
             >
-              Manage Pricing →
+              <span>Manage Pricing</span>
+              <span aria-hidden="true" className="adm-arrow">→</span>
             </Link>
             <Link
               to={PUBLIC_ROUTES.MEDICINES}
@@ -404,7 +405,13 @@ export default function AdminMedicinesPage() {
 
         {/* TAB 1: ALL MEDICINES */}
         {activeTab === 'medicines' ? (
-          <section className="flex flex-col gap-5">
+          <motion.section
+            key="medicines-tab"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: MOTION_EASE }}
+            className="flex flex-col gap-5"
+          >
             {/* Page Header */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div className="min-w-0">
@@ -459,15 +466,22 @@ export default function AdminMedicinesPage() {
               onBulkAction={handleBulkAction}
               onResetFilters={handleResetFilters}
             />
-          </section>
+          </motion.section>
         ) : (
           /* TAB 2: CATEGORIES CRUD */
-          <CategoriesCrudPanel
-            categories={categories}
-            onCreateCategory={handleCreateCategory}
-            onUpdateCategory={handleUpdateCategory}
-            onDeleteCategory={handleDeleteCategory}
-          />
+          <motion.div
+            key="categories-tab"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: MOTION_EASE }}
+          >
+            <CategoriesCrudPanel
+              categories={categories}
+              onCreateCategory={handleCreateCategory}
+              onUpdateCategory={handleUpdateCategory}
+              onDeleteCategory={handleDeleteCategory}
+            />
+          </motion.div>
         )}
 
         {/* Slide-Over Add / Edit Medicine Drawer */}

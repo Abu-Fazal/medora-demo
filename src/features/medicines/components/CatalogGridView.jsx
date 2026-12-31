@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { Snowflake } from 'lucide-react';
+import { ArrowRight, Snowflake } from 'lucide-react';
 import { STOCK_STATUS, STORAGE_TYPES } from '../../../core/config/constants';
 import { formatINR } from '../../../core/utils/formatters';
+import { CardReveal } from '../../../shared/animations';
 import { Badge } from '../../../shared/ui';
 
 export function getClassBadge(med) {
@@ -41,8 +41,18 @@ export function getStockBadge(med) {
 }
 
 export default function CatalogGridView({ items = [], onCheckStore }) {
+  const gridKey = items.map((m) => m.medicineId).join('|');
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 min-[2400px]:grid-cols-4 gap-5 items-stretch">
+    <CardReveal
+      key={gridKey}
+      immediate
+      y={36}
+      duration={1.15}
+      stagger={0.055}
+      selector=".catalog-med-card"
+      className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 min-[2400px]:grid-cols-4 gap-5 items-stretch"
+    >
       {items.map((med) => {
         const classBadge = getClassBadge(med);
         const stockBadge = getStockBadge(med);
@@ -50,29 +60,27 @@ export default function CatalogGridView({ items = [], onCheckStore }) {
         const hasDiscount = med.mrp && displayPrice < med.mrp;
 
         return (
-          <motion.article
+          <article
             key={med.medicineId}
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.99 }}
-            transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="h-full flex flex-col justify-between bg-card-surface border border-border-architectural hover:border-border-strong rounded-lg p-4 gap-4 transition-colors duration-state-change min-w-0"
+            className="catalog-med-card cb-bento-card group h-full flex flex-col justify-between bg-card-surface border border-border-architectural hover:border-primary/50 rounded-xl p-4 gap-4 min-w-0"
           >
             <div className="flex flex-col gap-3">
               <Link
                 to={`/medicines/${med.medicineId}`}
                 data-cursor="VIEW"
-                className="block bg-stone-surface rounded-md overflow-hidden aspect-[4/3] border border-border-architectural/60"
+                className="cb-media-card block bg-stone-surface rounded-lg aspect-[4/3] border border-border-architectural/60"
               >
                 <img
                   src={med.imageUrl || '/images/med-augmentin.png'}
                   alt={`${med.name} pack`}
                   loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     if (e.currentTarget.getAttribute('src') !== '/images/med-augmentin.png') {
                       e.currentTarget.src = '/images/med-augmentin.png';
                     }
                   }}
-                  className="w-full h-full object-cover transition-transform duration-300 ease-out hover:scale-105"
+                  className="cb-media-img w-full h-full object-cover"
                 />
               </Link>
 
@@ -88,7 +96,7 @@ export default function CatalogGridView({ items = [], onCheckStore }) {
                   to={`/medicines/${med.medicineId}`}
                   className="hover:text-primary transition-colors"
                 >
-                  <h2 className="font-display text-headline-sm text-ink-charcoal leading-snug">
+                  <h2 className="font-display text-headline-sm text-ink-charcoal group-hover:text-primary transition-colors leading-snug">
                     {med.name}
                   </h2>
                 </Link>
@@ -136,15 +144,20 @@ export default function CatalogGridView({ items = [], onCheckStore }) {
                 </button>
                 <Link
                   to={`/medicines/${med.medicineId}`}
-                  className="px-2.5 py-1.5 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm transition-colors duration-state-change"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm transition-colors duration-state-change"
                 >
-                  View Details
+                  <span>View Details</span>
+                  <ArrowRight
+                    size={13}
+                    aria-hidden="true"
+                    className="transition-transform duration-500 ease-out group-hover:translate-x-0.5"
+                  />
                 </Link>
               </div>
             </div>
-          </motion.article>
+          </article>
         );
       })}
-    </div>
+    </CardReveal>
   );
 }

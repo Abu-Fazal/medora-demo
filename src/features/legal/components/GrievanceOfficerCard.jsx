@@ -31,7 +31,7 @@ export default function GrievanceOfficerCard({ branch, chiefPharmacist }) {
   };
 
   return (
-    <div className="bg-stone-surface border border-border-architectural rounded-xl p-5 sm:p-6 lg:p-8 flex flex-col gap-5">
+    <div className="cb-bento-card bg-stone-surface border border-border-architectural hover:border-primary/45 rounded-xl p-5 sm:p-6 lg:p-8 flex flex-col gap-5">
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="font-display text-headline-sm text-ink-charcoal leading-snug">

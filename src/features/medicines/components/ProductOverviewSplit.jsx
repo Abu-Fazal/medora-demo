@@ -18,7 +18,7 @@ import { DEMO_REFERENCE_DATE, STOCK_STATUS, STORAGE_TYPES } from '../../../core/
 import { formatINR } from '../../../core/utils/formatters';
 import { isValidPhone } from '../../../core/utils/validators';
 import { authService, patientCareService, storeService } from '../../../services';
-import { MOTION_EASE, MagneticButton, TextMaskReveal } from '../../../shared/animations';
+import { CardReveal, CropTextReveal, CubertoButton, MOTION_EASE } from '../../../shared/animations';
 import { Badge, Button, Input, Modal } from '../../../shared/ui';
 import { getStockBadge } from './CatalogGridView';
 
@@ -197,32 +197,33 @@ export default function ProductOverviewSplit({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Left (50% -> 6 cols): Interactive Product Gallery + Authenticity Tags */}
         <div className="lg:col-span-6 flex flex-col gap-4 min-w-0">
-          <div className="bg-card-surface border border-border-architectural rounded-xl p-4 flex flex-col gap-4">
-            <button
-              type="button"
-              onClick={() => setZoomOpen(true)}
-              data-cursor="ZOOM"
-              aria-label={`Zoom image: ${activeImg.caption}`}
-              className="block w-full bg-stone-surface rounded-lg overflow-hidden aspect-[4/3] border border-border-architectural/60 p-0 cursor-pointer"
-            >
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={activeImg.src}
-                  src={activeImg.src}
-                  alt={activeImg.alt}
-                  initial={{ opacity: 0.35 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0.35 }}
-                  transition={{ duration: 0.18, ease: MOTION_EASE }}
-                  onError={(e) => {
-                    if (e.currentTarget.getAttribute('src') !== '/images/med-augmentin.png') {
-                      e.currentTarget.src = '/images/med-augmentin.png';
-                    }
-                  }}
-                  className="w-full h-full object-cover"
-                />
-              </AnimatePresence>
-            </button>
+          <CardReveal immediate y={32} duration={1.35}>
+            <div className="bg-card-surface border border-border-architectural rounded-xl p-4 flex flex-col gap-4">
+              <button
+                type="button"
+                onClick={() => setZoomOpen(true)}
+                data-cursor="ZOOM"
+                aria-label={`Zoom image: ${activeImg.caption}`}
+                className="cb-media-card block w-full bg-stone-surface rounded-lg overflow-hidden aspect-[4/3] border border-border-architectural/60 p-0 cursor-pointer"
+              >
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activeImg.src}
+                    src={activeImg.src}
+                    alt={activeImg.alt}
+                    initial={{ opacity: 0.35 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0.35 }}
+                    transition={{ duration: 0.18, ease: MOTION_EASE }}
+                    onError={(e) => {
+                      if (e.currentTarget.getAttribute('src') !== '/images/med-augmentin.png') {
+                        e.currentTarget.src = '/images/med-augmentin.png';
+                      }
+                    }}
+                    className="cb-media-img w-full h-full object-cover"
+                  />
+                </AnimatePresence>
+              </button>
 
             {/* 3 Clean Thumbnails */}
             <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
@@ -257,51 +258,58 @@ export default function ProductOverviewSplit({
               })}
             </div>
           </div>
+          </CardReveal>
 
           {/* Storage & Authenticity Badge Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div className="bg-primary-tint border border-border-architectural rounded-lg px-3 py-2.5 flex items-center gap-2">
-              <ShieldCheck size={16} className="text-primary shrink-0" aria-hidden="true" />
-              <span className="font-label text-label-sm text-on-primary-tint">Batch Verified</span>
+          <CardReveal immediate delay={0.18} y={24} duration={1.2}>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div className="cb-bento-card bg-primary-tint border border-border-architectural hover:border-primary/45 rounded-lg px-3 py-2.5 flex items-center gap-2">
+                <ShieldCheck size={16} className="text-primary shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-sm text-on-primary-tint">Batch Verified</span>
+              </div>
+              <div className="cb-bento-card bg-cerulean-tint border border-border-architectural hover:border-cerulean-blue/45 rounded-lg px-3 py-2.5 flex items-center gap-2">
+                <QrCode size={16} className="text-on-cerulean-tint shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-sm text-on-cerulean-tint">
+                  Hologram Checked
+                </span>
+              </div>
+              <div className="cb-bento-card bg-stone-surface border border-border-architectural hover:border-primary/45 rounded-lg px-3 py-2.5 flex items-center gap-2">
+                <Store size={16} className="text-ink-charcoal shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-sm text-ink-charcoal">
+                  Store Pick-up Ready
+                </span>
+              </div>
             </div>
-            <div className="bg-cerulean-tint border border-border-architectural rounded-lg px-3 py-2.5 flex items-center gap-2">
-              <QrCode size={16} className="text-on-cerulean-tint shrink-0" aria-hidden="true" />
-              <span className="font-label text-label-sm text-on-cerulean-tint">
-                Hologram Checked
-              </span>
-            </div>
-            <div className="bg-stone-surface border border-border-architectural rounded-lg px-3 py-2.5 flex items-center gap-2">
-              <Store size={16} className="text-ink-charcoal shrink-0" aria-hidden="true" />
-              <span className="font-label text-label-sm text-ink-charcoal">
-                Store Pick-up Ready
-              </span>
-            </div>
-          </div>
+          </CardReveal>
         </div>
 
         {/* Right (50% -> 6 cols): Salt, MRP, Rx, Pickup Selector & CTAs */}
         <div id="reserve-box" className="lg:col-span-6 flex flex-col gap-5 sm:gap-6 min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant={medicine.schedule === 'OTC' ? 'primary' : 'terracotta'}>
-              {scheduleLabel}
-            </Badge>
-            <Badge variant={stockBadge.variant} dot={stockBadge.dot} tabular>
-              {stockBadge.label}
-            </Badge>
-            {medicine.storageType === STORAGE_TYPES.COLD && (
-              <Badge variant="cerulean">
-                <Snowflake size={12} aria-hidden="true" />
-                <span>2°C–8°C Cold Chain</span>
+          <CardReveal immediate y={20} duration={1.1}>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant={medicine.schedule === 'OTC' ? 'primary' : 'terracotta'}>
+                {scheduleLabel}
               </Badge>
-            )}
-          </div>
+              <Badge variant={stockBadge.variant} dot={stockBadge.dot} tabular>
+                {stockBadge.label}
+              </Badge>
+              {medicine.storageType === STORAGE_TYPES.COLD && (
+                <Badge variant="cerulean">
+                  <Snowflake size={12} aria-hidden="true" />
+                  <span>2°C–8°C Cold Chain</span>
+                </Badge>
+              )}
+            </div>
+          </CardReveal>
 
           <div className="flex flex-col gap-3">
-            <TextMaskReveal immediate>
-              <h1 className="font-display text-[28px] sm:text-[34px] lg:text-headline-lg 2xl:text-[42px] leading-[1.18] text-ink-charcoal break-words">
-                {medicine.name}
-              </h1>
-            </TextMaskReveal>
+            <CropTextReveal
+              as="h1"
+              immediate
+              delay={0.08}
+              text={medicine.name || ''}
+              className="font-display text-[28px] sm:text-[34px] lg:text-headline-lg 2xl:text-[42px] leading-[1.18] text-ink-charcoal break-words"
+            />
 
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cerulean-tint text-on-cerulean-tint font-label text-label-md">
@@ -322,7 +330,8 @@ export default function ProductOverviewSplit({
           </div>
 
           {/* MRP Pricing Card (Public Field Guard: no internal PTR/PTC/batch/expiry leaked) */}
-          <div className="bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+          <CardReveal immediate delay={0.16} y={28} duration={1.3}>
+            <div className="cb-bento-card bg-card-surface border border-border-architectural hover:border-primary/45 rounded-xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
             <div className="min-w-0">
               <span className="font-label text-label-sm text-muted-slate">
                 {hasDiscount ? 'Medora Counter Price (MRP Inclusive)' : 'Maximum Retail Price (MRP)'}
@@ -361,8 +370,10 @@ export default function ProductOverviewSplit({
               </span>
             </div>
           </div>
+          </CardReveal>
 
           {/* Interactive Store Counter & Pickup Selector */}
+          <CardReveal immediate delay={0.24} y={32} duration={1.35}>
           <div className="bg-card-surface border border-border-architectural rounded-xl p-5 sm:p-6 flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-display text-headline-sm text-ink-charcoal">
@@ -428,20 +439,19 @@ export default function ProductOverviewSplit({
 
             {/* Action CTAs */}
             <div className="flex flex-col sm:flex-row gap-3 pt-1">
-              <MagneticButton
+              <CubertoButton
                 type="button"
+                variant="accent"
                 onClick={() => setReserveModalOpen(true)}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-accent-terracotta-strong hover:bg-accent-terracotta-hover text-on-accent-terracotta font-label text-label-lg transition-colors duration-state-change cursor-pointer border-0"
+                icon={<ShoppingBag size={16} aria-hidden="true" />}
+                className="flex-1 px-5 py-3 text-label-lg"
               >
-                <ShoppingBag size={16} aria-hidden="true" />
-                <span>
-                  {isOutOfStock
-                    ? 'Request 24h Procurement'
-                    : fulfillment === 'pickup'
-                      ? 'Reserve for Store Pickup'
-                      : 'Request 45-Min Dispatch'}
-                </span>
-              </MagneticButton>
+                {isOutOfStock
+                  ? 'Request 24h Procurement'
+                  : fulfillment === 'pickup'
+                    ? 'Reserve for Store Pickup'
+                    : 'Request 45-Min Dispatch'}
+              </CubertoButton>
 
               {hasSubstitutes ? (
                 <Button
@@ -481,6 +491,7 @@ export default function ProductOverviewSplit({
               </div>
             )}
           </div>
+          </CardReveal>
         </div>
       </div>
 

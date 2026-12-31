@@ -42,7 +42,7 @@ export default function Modal({
             className="w-full max-h-[90vh] bg-card-surface border border-border-architectural rounded-lg shadow-popover flex flex-col overflow-hidden"
             style={{ maxWidth }}
             data-lenis-prevent
-            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+            initial={{ opacity: 0, y: 14, scale: 0.975 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.22, ease: MOTION_EASE }}

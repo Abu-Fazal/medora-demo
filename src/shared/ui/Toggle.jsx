@@ -1,3 +1,6 @@
+import { motion } from 'motion/react';
+import { ADMIN_MOTION } from '../animations/easings';
+
 export default function Toggle({
   checked = false,
   onChange,
@@ -17,13 +20,15 @@ export default function Toggle({
         aria-label={ariaLabel || label || 'Toggle switch'}
         disabled={disabled}
         onClick={() => !disabled && onChange?.(!isChecked)}
-        className={`w-10 h-[22px] rounded-full border p-0.5 inline-flex items-center transition-colors duration-state-change cursor-pointer disabled:opacity-50 ${
+        className={`w-10 h-[22px] rounded-full border p-0.5 inline-flex items-center transition-colors duration-150 active:scale-95 cursor-pointer disabled:opacity-50 ${
           isChecked
             ? 'bg-primary border-primary justify-end'
             : 'bg-stone-surface border-border-architectural justify-start'
         }`}
       >
-        <span
+        <motion.span
+          layout
+          transition={ADMIN_MOTION.springToggle}
           className={`w-4 h-4 rounded-full block transition-colors ${
             isChecked ? 'bg-card-surface' : 'bg-muted-slate'
           }`}
