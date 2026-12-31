@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { AlertTriangle, CircleCheck, ExternalLink, Plus } from 'lucide-react';
+import { AlertTriangle, Building2, CircleCheck, ExternalLink, Plus, Search, X } from 'lucide-react';
 import { ENTITIES } from '../../core/config/constants';
 import { PUBLIC_ROUTES } from '../../core/config/routes';
 import { formatDateDDMMMYYYY } from '../../core/utils/formatters';
 import { useServiceData } from '../../hooks/useStoreSubscription';
-import { licenceService, storeService } from '../../services';
+import { authService, licenceService, storeService } from '../../services';
 import { PageTransition, TextMaskReveal } from '../../shared/animations';
-import { Button, Modal } from '../../shared/ui';
+import { Button, EmptyState, Modal, RoleAccessBanner } from '../../shared/ui';
 import LicencePdfModal from './components/LicencePdfModal';
 import LicenceUploadDropzone from './components/admin/LicenceUploadDropzone';
 import LicenceCrudCard from './components/admin/LicenceCrudCard';
@@ -16,14 +16,64 @@ import LicenceFormModal from './components/admin/LicenceFormModal';
 import InspectionHistoryCard from './components/admin/InspectionHistoryCard';
 
 export default function AdminLicencesPage() {
-  const { licences, summary, activeBranch } = useServiceData(
-    [ENTITIES.LICENCES, ENTITIES.BRANCHES, ENTITIES.SETTINGS],
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [branchScope, setBranchScope] = useState('ACTIVE');
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
+
+  const { allLicences, activeBranch, branches, session } = useServiceData(
+    [ENTITIES.LICENCES, ENTITIES.BRANCHES, ENTITIES.SETTINGS, ENTITIES.AUTH_SESSION],
     () => ({
-      licences: licenceService.list(),
-      summary: licenceService.getSummary(),
-      activeBranch: storeService.getActiveBranch()
+      allLicences: licenceService.list(),
+      activeBranch: storeService.getActiveBranch(),
+      branches: storeService.listBranches(),
+      session: authService.getSession()
     })
   );
+
+  const resolvedBranchId =
+    branchScope === 'ACTIVE' ? activeBranch?.branchId || 'ALL' : branchScope;
+
+  const licences = useMemo(() => {
+    if (!resolvedBranchId || resolvedBranchId === 'ALL') return allLicences;
+    return allLicences.filter((l) => (l.branchId || 'branch_gk2') === resolvedBranchId);
+  }, [allLicences, resolvedBranchId]);
+
+  const summary = useMemo(() => {
+    const active = licences.filter((l) => l.status !== 'EXPIRED').length;
+    const renewingSoon = licences.filter((l) => l.status === 'RENEW_SOON');
+    const expired = licences.filter((l) => l.status === 'EXPIRED');
+    return {
+      total: licences.length,
+      validCount: active,
+      renewingSoon,
+      expired
+    };
+  }, [licences]);
+
+  const currentRole = session?.user?.role || 'SUPER_ADMIN';
+  const canViewLicences = authService.canAccess('licences', 'View');
+  const canEditLicences = authService.canAccess('licences', 'Edit');
+  const canDeleteLicences = authService.canAccess('licences', 'Full');
+
+  useEffect(() => {
+    const qParam = searchParams.get('q');
+    if (qParam !== null) {
+      setSearchQuery(qParam);
+      setBranchScope('ALL');
+    }
+  }, [searchParams]);
+
+  const visibleLicences = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return licences;
+    return licences.filter(
+      (l) =>
+        String(l.title || '').toLowerCase().includes(q) ||
+        String(l.number || '').toLowerCase().includes(q) ||
+        String(l.formType || '').toLowerCase().includes(q) ||
+        String(l.holderName || '').toLowerCase().includes(q)
+    );
+  }, [licences, searchQuery]);
 
   const urgentLicence = summary.expired[0] || summary.renewingSoon[0] || null;
   const [selectedDropzoneId, setSelectedDropzoneId] = useState(
@@ -41,6 +91,10 @@ export default function AdminLicencesPage() {
   }, [licences, selectedDropzoneId]);
 
   const handleTogglePublic = (licence) => {
+    if (!canEditLicences) {
+      toast.error('Your current role cannot modify statutory licence visibility.');
+      return;
+    }
     const res = licenceService.togglePublicVisibility(licence.licenceId);
     if (res.ok) {
       const visible = res.data?.publicVisible !== false;
@@ -53,6 +107,10 @@ export default function AdminLicencesPage() {
   };
 
   const handleAttachDocument = (licenceId, filePayload) => {
+    if (!canEditLicences) {
+      toast.error('Your current role cannot upload or replace licence scans.');
+      return;
+    }
     const targetId = licenceId || licences[0]?.licenceId;
     const target = licences.find((l) => l.licenceId === targetId);
     if (!target) return;
@@ -66,11 +124,19 @@ export default function AdminLicencesPage() {
   };
 
   const handleOpenCreate = () => {
+    if (!canEditLicences) {
+      toast.error('Your current role cannot add new statutory licences.');
+      return;
+    }
     setEditingLicence(null);
     setFormModalOpen(true);
   };
 
   const handleOpenEdit = (licence) => {
+    if (!canEditLicences) {
+      toast.error('Your current role has read-only access to statutory licences.');
+      return;
+    }
     setEditingLicence(licence);
     setFormModalOpen(true);
   };
@@ -86,9 +152,13 @@ export default function AdminLicencesPage() {
       return;
     }
 
+    const targetBranchId =
+      branchScope === 'ALL' || branchScope === 'ACTIVE'
+        ? activeBranch?.branchId || 'branch_gk2'
+        : branchScope;
     const res = licenceService.create({
       ...formData,
-      branchId: activeBranch?.branchId || 'branch_gk2'
+      branchId: targetBranchId
     });
     if (res.ok) {
       setFormModalOpen(false);
@@ -98,6 +168,11 @@ export default function AdminLicencesPage() {
 
   const handleConfirmDelete = () => {
     if (!deleteTarget) return;
+    if (!canDeleteLicences) {
+      toast.error('Only Super Admin can delete statutory licence records.');
+      setDeleteTarget(null);
+      return;
+    }
     const res = licenceService.remove(deleteTarget.licenceId);
     if (res.ok) {
       toast.success(`Removed ${deleteTarget.title} from vault`);
@@ -106,6 +181,10 @@ export default function AdminLicencesPage() {
   };
 
   const handleLogInspection = (licenceId, payload) => {
+    if (!canEditLicences) {
+      toast.error('Your current role cannot log compliance inspection records.');
+      return;
+    }
     const res = licenceService.addInspection(licenceId, payload);
     if (res.ok) {
       toast.success(`Logged ${payload.result} inspection entry`);
@@ -144,10 +223,88 @@ export default function AdminLicencesPage() {
             </div>
           </div>
 
-          <Button variant="accent" size="md" onClick={handleOpenCreate} className="self-start lg:self-auto shrink-0">
-            <Plus size={16} aria-hidden="true" />
-            <span>Add Document / Licence</span>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="inline-flex items-center gap-2 rounded border border-border-architectural bg-card-surface px-3 h-10">
+              <Building2 size={14} className="text-primary shrink-0" aria-hidden="true" />
+              <select
+                aria-label="Filter drug licences by branch"
+                value={branchScope}
+                onChange={(e) => setBranchScope(e.target.value)}
+                className="bg-transparent border-0 font-label text-label-sm text-ink-charcoal focus:outline-none cursor-pointer"
+              >
+                <option value="ACTIVE">
+                  Active: {activeBranch?.shortName || activeBranch?.name || 'Flagship'}
+                </option>
+                <option value="ALL">All Branches ({branches.length})</option>
+                {branches
+                  .filter((b) => b.branchId !== activeBranch?.branchId)
+                  .map((b) => (
+                    <option key={b.branchId} value={b.branchId}>
+                      {b.shortName || b.name}
+                    </option>
+                  ))}
+              </select>
+            </div>
+
+            <Button
+              variant="accent"
+              size="md"
+              disabled={!canEditLicences}
+              onClick={handleOpenCreate}
+              className="self-start lg:self-auto shrink-0"
+            >
+              <Plus size={16} aria-hidden="true" />
+              <span>Add Document / Licence</span>
+            </Button>
+          </div>
+        </div>
+
+        {!canEditLicences && (
+          <RoleAccessBanner
+            moduleLabel="Drug Licences"
+            currentRole={currentRole}
+            accessLevel={canViewLicences ? 'View' : 'None'}
+            requiredAction="add, edit, upload, or delete statutory licences"
+          />
+        )}
+
+        {/* Inline Licence Search Toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="relative w-full sm:w-[320px]">
+            <Search
+              size={14}
+              className="text-muted-slate absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Filter by licence number, form type..."
+              aria-label="Filter drug licences"
+              className="w-full rounded border border-border-architectural bg-card-surface pl-8 pr-7 py-1.5 font-body text-body-sm text-ink-charcoal placeholder:text-muted-slate focus:outline-none focus:border-primary"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  if (searchParams.has('q')) {
+                    const next = new URLSearchParams(searchParams);
+                    next.delete('q');
+                    setSearchParams(next, { replace: true });
+                  }
+                }}
+                aria-label="Clear licence filter"
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-transparent border-0 text-muted-slate hover:text-ink-charcoal cursor-pointer p-0.5"
+              >
+                <X size={13} />
+              </button>
+            )}
+          </div>
+          <span className="font-label text-label-sm text-muted-slate tabular-nums">
+            Showing {visibleLicences.length} of {licences.length} certificate{licences.length === 1 ? '' : 's'}
+          </span>
         </div>
 
         {/* 2. Dynamic Renewal Alert Banner */}
@@ -197,22 +354,42 @@ export default function AdminLicencesPage() {
         />
 
         {/* 4. 2x2 Managed Licence CRUD Cards Grid */}
-        <section
-          aria-label="Managed Licences"
-          className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6"
-        >
-          {licences.map((lic) => (
-            <LicenceCrudCard
-              key={lic.licenceId}
-              licence={lic}
-              onTogglePublic={handleTogglePublic}
-              onPreview={setPreviewLicence}
-              onEdit={handleOpenEdit}
-              onReplaceDocument={handleAttachDocument}
-              onDelete={setDeleteTarget}
+        {visibleLicences.length === 0 ? (
+          <div className="bg-card-surface border border-border-architectural rounded-lg p-6">
+            <EmptyState
+              title="No licences match this branch or search filter"
+              description="Switch to All Branches or clear your search term to inspect all certificates."
+              actionLabel="Show All Branches"
+              onAction={() => {
+                setBranchScope('ALL');
+                setSearchQuery('');
+              }}
             />
-          ))}
-        </section>
+          </div>
+        ) : (
+          <section
+            aria-label="Managed Licences"
+            className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6"
+          >
+            {visibleLicences.map((lic) => (
+              <LicenceCrudCard
+                key={lic.licenceId}
+                licence={lic}
+                onTogglePublic={handleTogglePublic}
+                onPreview={setPreviewLicence}
+                onEdit={handleOpenEdit}
+                onReplaceDocument={handleAttachDocument}
+                onDelete={(target) => {
+                  if (!canDeleteLicences) {
+                    toast.error('Only Super Admin can delete statutory licences.');
+                    return;
+                  }
+                  setDeleteTarget(target);
+                }}
+              />
+            ))}
+          </section>
+        )}
 
         {/* 5. Compliance Inspection History Table */}
         <InspectionHistoryCard licences={licences} onLogInspection={handleLogInspection} />

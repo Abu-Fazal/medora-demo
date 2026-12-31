@@ -6,9 +6,9 @@ import { ExternalLink, FileSpreadsheet, Layers, Pill, Plus } from 'lucide-react'
 import { ENTITIES } from '../../core/config/constants';
 import { ADMIN_ROUTES, PUBLIC_ROUTES } from '../../core/config/routes';
 import { useServiceData } from '../../hooks/useStoreSubscription';
-import { inventoryService, medicineService, pricingService } from '../../services';
+import { authService, inventoryService, medicineService, pricingService } from '../../services';
 import { MOTION_SPRING, PageTransition, TextMaskReveal } from '../../shared/animations';
-import { Button, Modal } from '../../shared/ui';
+import { Button, Modal, RoleAccessBanner } from '../../shared/ui';
 import MedicineFiltersBar from './components/admin/MedicineFiltersBar';
 import MedicineCatalogTable from './components/admin/MedicineCatalogTable';
 import MedicineEditorDrawer from './components/admin/MedicineEditorDrawer';
@@ -37,13 +37,18 @@ export default function AdminMedicinesPage() {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [bulkDeleteConfirmOpen, setBulkDeleteConfirmOpen] = useState(false);
 
-  const { allMedicines, categories } = useServiceData(
-    [ENTITIES.MEDICINES, ENTITIES.CATEGORIES, ENTITIES.BATCHES, ENTITIES.PRICING],
+  const { allMedicines, categories, session } = useServiceData(
+    [ENTITIES.MEDICINES, ENTITIES.CATEGORIES, ENTITIES.BATCHES, ENTITIES.PRICING, ENTITIES.AUTH_SESSION],
     () => ({
       allMedicines: medicineService.listAdminMedicines(),
-      categories: medicineService.listCategories()
+      categories: medicineService.listCategories(),
+      session: authService.getSession()
     })
   );
+
+  const currentRole = session?.user?.role || 'SUPER_ADMIN';
+  const canEditMeds = authService.canAccess('medicines', 'Edit');
+  const canDeleteMeds = authService.canAccess('medicines', 'Full');
 
   // Sync topbar global search (?q=) and quick Add Medicine (?action=add)
   useEffect(() => {
@@ -234,6 +239,11 @@ export default function AdminMedicinesPage() {
 
   const handleConfirmDeleteSingle = () => {
     if (!deleteTarget) return;
+    if (!canDeleteMeds) {
+      toast.error('Only Super Admin can delete medicines from catalog.');
+      setDeleteTarget(null);
+      return;
+    }
     const res = medicineService.removeMedicine(deleteTarget.medicineId);
     if (res.ok) {
       setSelectedIds((prev) => {
@@ -251,7 +261,15 @@ export default function AdminMedicinesPage() {
     if (ids.length === 0) return;
 
     if (actionType === 'DELETE') {
+      if (!canDeleteMeds) {
+        toast.error('Only Super Admin can bulk-delete medicines.');
+        return;
+      }
       setBulkDeleteConfirmOpen(true);
+      return;
+    }
+    if (!canEditMeds) {
+      toast.error('Your current role cannot modify catalog records.');
       return;
     }
 
@@ -304,6 +322,10 @@ export default function AdminMedicinesPage() {
   };
 
   const handleDeleteCategory = (categoryId, name) => {
+    if (!canDeleteMeds) {
+      toast.error('Only Super Admin can delete therapeutic categories.');
+      return;
+    }
     const res = medicineService.removeCategory(categoryId);
     if (res.ok) toast.success(`Removed category "${name}"`);
   };
@@ -316,6 +338,15 @@ export default function AdminMedicinesPage() {
   return (
     <PageTransition>
       <div className="w-full max-w-[1600px] mx-auto flex flex-col gap-5">
+        {!canDeleteMeds && (
+          <RoleAccessBanner
+            moduleLabel="Medicines Catalog"
+            currentRole={currentRole}
+            accessLevel={canEditMeds ? 'Edit' : 'View'}
+            requiredAction="delete medicines or categories"
+          />
+        )}
+
         {/* Internal Section Tabs: All Medicines | Categories */}
         <div className="border-b border-border-architectural flex flex-wrap items-center justify-between gap-3">
           <div role="tablist" aria-label="Medicine Management Tabs" className="flex items-center gap-6">

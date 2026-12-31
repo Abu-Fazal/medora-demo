@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { CalendarDays, FileSpreadsheet, QrCode, Store } from 'lucide-react';
+import { CalendarDays, FileSpreadsheet, Store, Tag } from 'lucide-react';
 import { ADMIN_ROUTES } from '../../../core/config/routes';
 import { storeService } from '../../../services';
 
@@ -44,18 +44,18 @@ export default function QuickShortcutsCard({ branch, activePharmacistCount = 3 }
           </div>
         </Link>
 
-        {/* 2. Print Counter QR */}
+        {/* 2. Manage Pricing */}
         <Link
-          to={ADMIN_ROUTES.QR_CODE}
+          to={ADMIN_ROUTES.PRICING}
           className="bg-stone-surface border border-border-architectural hover:border-cerulean-blue rounded-lg p-4 text-left transition-colors flex flex-col justify-between gap-3"
         >
-          <QrCode size={20} className="text-cerulean-blue shrink-0" aria-hidden="true" />
+          <Tag size={20} className="text-cerulean-blue shrink-0" aria-hidden="true" />
           <div>
             <span className="font-label text-label-md font-semibold text-ink-charcoal block truncate">
-              Print Counter QR
+              Manage Pricing
             </span>
             <span className="font-body text-body-sm text-muted-slate block mt-0.5">
-              WhatsApp Rx desk
+              MRP, PTR &amp; discounts
             </span>
           </div>
         </Link>

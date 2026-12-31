@@ -83,6 +83,7 @@ export default function InquiryFormCard({ branch }) {
     }
 
     const res = storeService.submitInquiry({
+      branchId: branch?.branchId || 'branch_gk2',
       fullName: fullName.trim(),
       contact: contactInfo.trim(),
       topic,

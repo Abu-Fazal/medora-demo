@@ -1,6 +1,6 @@
 import { Component } from 'react';
 import { AlertTriangle, RotateCcw } from 'lucide-react';
-import { backupService } from '../../services';
+import { storageAdapter } from '../../core/storage/storage.adapter';
 import Button from './Button';
 
 export default class ErrorBoundary extends Component {
@@ -18,7 +18,7 @@ export default class ErrorBoundary extends Component {
   }
 
   handleResetDemo = () => {
-    backupService.resetDemoData();
+    storageAdapter.resetAll();
     this.setState({ hasError: false, message: '' });
     window.location.href = '/';
   };

@@ -40,16 +40,6 @@
     "timestamp": "2026-12-30T05:05:00Z"
   },
   {
-    "logId": "log_105",
-    "actor": "Priya Nair",
-    "role": "PHARMACIST",
-    "module": "Page Builder",
-    "action": "PUBLISH",
-    "entityId": "sec_hero",
-    "summary": "Published bilingual English and Hindi hero section copy",
-    "timestamp": "2026-12-29T17:40:00Z"
-  },
-  {
     "logId": "log_106",
     "actor": "Dr. R. K. Verma",
     "role": "SUPER_ADMIN",

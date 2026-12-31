@@ -100,5 +100,43 @@
     "coldChainVerified": false,
     "status": "ACTIVE",
     "inspections": []
+  },
+  {
+    "licenceId": "lic_se_form20",
+    "branchId": "branch_southex",
+    "formType": "20",
+    "title": "South Extension I - Retail Form 20",
+    "number": "DL-ND/20/2026/051044",
+    "holderName": "Dr. R. K. Verma (Medora South Extension)",
+    "licensedAddress": "Shop 14, Ground Floor, Block C Market, South Extension Part I, New Delhi 110049",
+    "authority": "Drugs Control Department, Govt. of NCT Delhi (South Zone)",
+    "scope": "Retail dispensing of allopathic Schedule H and non-biological formulations.",
+    "issuedOn": "2025-03-01",
+    "validUntil": "2030-02-28",
+    "documentUrl": "/docs/se_form20_051044.pdf",
+    "documentName": "SouthEx_Form20_2026.pdf",
+    "publicVisible": true,
+    "coldChainVerified": false,
+    "status": "ACTIVE",
+    "inspections": []
+  },
+  {
+    "licenceId": "lic_sk_form20",
+    "branchId": "branch_saket",
+    "formType": "20",
+    "title": "Saket District Centre - Retail Form 20/21",
+    "number": "DL-ND/20/2026/053219",
+    "holderName": "Dr. R. K. Verma (Medora Saket)",
+    "licensedAddress": "Ground Floor, Saket District Centre, New Delhi 110017",
+    "authority": "Drugs Control Department, Govt. of NCT Delhi (South Zone)",
+    "scope": "Retail and 2C to 8C cold-chain hospital-adjacent dispensing.",
+    "issuedOn": "2024-06-15",
+    "validUntil": "2029-06-14",
+    "documentUrl": "/docs/saket_form20_053219.pdf",
+    "documentName": "Saket_Form20_21_2026.pdf",
+    "publicVisible": true,
+    "coldChainVerified": true,
+    "status": "ACTIVE",
+    "inspections": []
   }
 ]

@@ -153,7 +153,9 @@ export const storeService = {
   submitInquiry(payload) {
     const inquiry = {
       inquiryId: `inq_${Date.now()}`,
-      status: 'RECEIVED',
+      branchId: this.getActiveBranch()?.branchId || 'branch_gk2',
+      status: 'NEW',
+      staffNote: '',
       createdAt: new Date().toISOString(),
       ...payload
     };
@@ -174,7 +176,57 @@ export const storeService = {
     return { ok: true, data: inquiry };
   },
 
-  listInquiries() {
-    return storageAdapter.getItems(ENTITIES.INQUIRIES, []);
+  listInquiries({ branchId = 'ALL' } = {}) {
+    const all = storageAdapter.getItems(ENTITIES.INQUIRIES, []);
+    if (!branchId || branchId === 'ALL') return all;
+    return all.filter((i) => !i.branchId || i.branchId === branchId);
+  },
+
+  getUnreadInquiryCount() {
+    const all = storageAdapter.getItems(ENTITIES.INQUIRIES, []);
+    return all.filter((i) => !i.status || i.status === 'NEW' || i.status === 'RECEIVED').length;
+  },
+
+  updateInquiry(inquiryId, patch) {
+    let updated = null;
+    const res = storageAdapter.updateItems(
+      ENTITIES.INQUIRIES,
+      (prev) =>
+        (Array.isArray(prev) ? prev : []).map((inq) => {
+          if (inq.inquiryId !== inquiryId) return inq;
+          updated = { ...inq, ...patch, updatedAt: new Date().toISOString() };
+          return updated;
+        }),
+      [],
+      'UPDATE'
+    );
+    if (res.ok && updated) {
+      auditService.log({
+        module: 'Inquiries',
+        action: 'UPDATE',
+        entityId: inquiryId,
+        summary: `Updated inquiry from ${updated.fullName} to ${updated.status}`
+      });
+    }
+    return { ok: res.ok, data: updated };
+  },
+
+  deleteInquiry(inquiryId) {
+    const target = this.listInquiries().find((i) => i.inquiryId === inquiryId);
+    const res = storageAdapter.updateItems(
+      ENTITIES.INQUIRIES,
+      (prev) => (Array.isArray(prev) ? prev.filter((i) => i.inquiryId !== inquiryId) : []),
+      [],
+      'DELETE'
+    );
+    if (res.ok && target) {
+      auditService.log({
+        module: 'Inquiries',
+        action: 'DELETE',
+        entityId: inquiryId,
+        summary: `Deleted inquiry from ${target.fullName}`
+      });
+    }
+    return { ok: res.ok };
   }
 };

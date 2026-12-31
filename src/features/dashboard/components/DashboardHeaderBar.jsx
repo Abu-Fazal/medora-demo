@@ -1,7 +1,6 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { ArrowRight, CalendarClock, Check, CircleCheck, Copy } from 'lucide-react';
+import { ArrowRight, Building2, CalendarClock, Check, CircleCheck } from 'lucide-react';
 import { ADMIN_ROUTES } from '../../../core/config/routes';
 import { inventoryService } from '../../../services';
 import { TextMaskReveal } from '../../../shared/animations';
@@ -37,33 +36,15 @@ export default function DashboardHeaderBar({
   timeframe,
   onTimeframeChange
 }) {
-  const [urlCopied, setUrlCopied] = useState(false);
-
-  const domainDisplay = (branch?.websiteUrl || 'https://medorapharmacy.in')
-    .replace(/^https?:\/\//i, '')
-    .replace(/\/+$/, '');
-  const fullUrl = branch?.websiteUrl || 'https://medorapharmacy.in';
   const auditCompleted = settings?.weeklyAuditStatus === 'COMPLETED';
   const lastUpdatedLabel = formatDateShort(settings?.weeklyLastUpdated || '2026-12-28');
+  const isOpen = branch?.isOpenPublic !== false;
 
   const displayName = user?.name
     ? user.name.startsWith('Dr.')
       ? `Dr. ${user.name.split(' ').slice(-1)[0]}`
       : user.name.split(',')[0]
     : 'Dr. Verma';
-
-  const handleCopyDomain = async () => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(fullUrl);
-      }
-    } catch {
-      // Demo clipboard fallback
-    }
-    setUrlCopied(true);
-    toast.success(`Copied ${fullUrl}`);
-    setTimeout(() => setUrlCopied(false), 2200);
-  };
 
   const handleMarkWeeklyAuditDone = () => {
     inventoryService.markWeeklyAuditDone();
@@ -86,18 +67,26 @@ export default function DashboardHeaderBar({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={handleCopyDomain}
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal hover:bg-page-canvas transition-colors cursor-pointer shrink-0"
+        <Link
+          to={ADMIN_ROUTES.STORE_PROFILE}
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-surface border border-border-architectural font-label text-label-sm text-ink-charcoal hover:bg-page-canvas transition-colors shrink-0"
         >
-          {urlCopied ? (
-            <Check size={14} className="text-primary shrink-0" aria-hidden="true" />
-          ) : (
-            <Copy size={14} className="text-primary shrink-0" aria-hidden="true" />
-          )}
-          <span className="tabular-nums">{urlCopied ? 'Copied!' : domainDisplay}</span>
-        </button>
+          <Building2 size={14} className="text-primary shrink-0" aria-hidden="true" />
+          <span>{branch?.shortName || 'Greater Kailash II (Main)'}</span>
+          <span
+            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+              isOpen
+                ? 'bg-primary-tint text-on-primary-tint'
+                : 'bg-terracotta-tint text-on-terracotta-tint'
+            }`}
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${isOpen ? 'bg-primary' : 'bg-accent-terracotta'}`}
+              aria-hidden="true"
+            />
+            {isOpen ? 'Active Branch' : 'Paused'}
+          </span>
+        </Link>
       </section>
 
       {/* 2. Weekly Stock Update Compliance Banner */}

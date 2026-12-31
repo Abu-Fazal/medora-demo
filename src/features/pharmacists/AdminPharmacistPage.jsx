@@ -5,22 +5,26 @@ import { ExternalLink, UserPlus } from 'lucide-react';
 import { ENTITIES } from '../../core/config/constants';
 import { PUBLIC_ROUTES } from '../../core/config/routes';
 import { useServiceData } from '../../hooks/useStoreSubscription';
-import { pharmacistService, storeService } from '../../services';
+import { authService, pharmacistService, storeService } from '../../services';
 import { PageTransition, TextMaskReveal } from '../../shared/animations';
-import { Button, Modal } from '../../shared/ui';
+import { Button, Modal, RoleAccessBanner } from '../../shared/ui';
 import PharmacistStaffCard from './components/admin/PharmacistStaffCard';
 import PharmacistFormModal from './components/admin/PharmacistFormModal';
 import PharmacistCertModal from './components/admin/PharmacistCertModal';
 import WeeklyRosterBuilderCard from './components/admin/WeeklyRosterBuilderCard';
 
 export default function AdminPharmacistPage() {
-  const { staff, activeBranch } = useServiceData(
-    [ENTITIES.PHARMACISTS, ENTITIES.BRANCHES, ENTITIES.SETTINGS],
+  const { staff, activeBranch, session } = useServiceData(
+    [ENTITIES.PHARMACISTS, ENTITIES.BRANCHES, ENTITIES.SETTINGS, ENTITIES.AUTH_SESSION],
     () => ({
       staff: pharmacistService.list(),
-      activeBranch: storeService.getActiveBranch()
+      activeBranch: storeService.getActiveBranch(),
+      session: authService.getSession()
     })
   );
+
+  const currentRole = session?.user?.role || 'SUPER_ADMIN';
+  const canManageStaff = authService.canAccess('publish', 'Full');
 
   const rosterMatrix = useMemo(
     () => pharmacistService.getWeeklyRosterMatrix(),
@@ -76,11 +80,19 @@ export default function AdminPharmacistPage() {
   };
 
   const handleOpenAdd = () => {
+    if (!canManageStaff) {
+      toast.error('Only Super Admin can add or modify registered pharmacist staff.');
+      return;
+    }
     setEditingPharmacist(null);
     setFormModalOpen(true);
   };
 
   const handleOpenEdit = (pharmacist) => {
+    if (!canManageStaff) {
+      toast.error('Only Super Admin can edit pharmacist records.');
+      return;
+    }
     setEditingPharmacist(pharmacist);
     setFormModalOpen(true);
   };
@@ -144,6 +156,10 @@ export default function AdminPharmacistPage() {
   };
 
   const handleSaveRoster = (matrixRows) => {
+    if (!canManageStaff) {
+      toast.error('Only Super Admin can publish duty roster changes.');
+      return;
+    }
     const res = pharmacistService.updateWeeklyRoster(matrixRows);
     if (res.ok) {
       toast.success('Weekly duty roster saved & synced to public /pharmacist');
@@ -178,6 +194,7 @@ export default function AdminPharmacistPage() {
           <Button
             variant="accent"
             size="md"
+            disabled={!canManageStaff}
             onClick={handleOpenAdd}
             className="self-start lg:self-auto shrink-0"
           >
@@ -186,17 +203,50 @@ export default function AdminPharmacistPage() {
           </Button>
         </div>
 
+        {!canManageStaff && (
+          <RoleAccessBanner
+            moduleLabel="Pharmacist Staff & Roster"
+            currentRole={currentRole}
+            accessLevel="View"
+            requiredAction="add, edit, delete staff, or publish weekly duty roster changes"
+          />
+        )}
+
         {/* 2. Registered Pharmacist Horizontal CRUD Cards */}
         <section aria-label="Registered Pharmacists" className="flex flex-col gap-4">
           {staff.map((person) => (
             <PharmacistStaffCard
               key={person.pharmacistId}
               pharmacist={person}
-              canDelete={staff.length > 1}
-              onUploadPhoto={handleUploadPhoto}
-              onToggleOnDuty={handleToggleOnDuty}
-              onSetPrimaryPublic={handleSetPrimaryPublic}
-              onTogglePublicVisible={handleTogglePublicVisible}
+              canDelete={canManageStaff && staff.length > 1}
+              onUploadPhoto={(id, dataUrl, fileName) => {
+                if (!canManageStaff) {
+                  toast.error('Only Super Admin can update staff portraits.');
+                  return;
+                }
+                handleUploadPhoto(id, dataUrl, fileName);
+              }}
+              onToggleOnDuty={(p) => {
+                if (!canManageStaff) {
+                  toast.error('Only Super Admin can change duty status.');
+                  return;
+                }
+                handleToggleOnDuty(p);
+              }}
+              onSetPrimaryPublic={(p) => {
+                if (!canManageStaff) {
+                  toast.error('Only Super Admin can change primary pharmacist.');
+                  return;
+                }
+                handleSetPrimaryPublic(p);
+              }}
+              onTogglePublicVisible={(p) => {
+                if (!canManageStaff) {
+                  toast.error('Only Super Admin can change public visibility.');
+                  return;
+                }
+                handleTogglePublicVisible(p);
+              }}
               onEdit={handleOpenEdit}
               onOpenCertificate={setCertPharmacist}
               onDelete={setDeleteTarget}

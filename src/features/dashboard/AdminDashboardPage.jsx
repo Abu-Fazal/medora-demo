@@ -7,6 +7,7 @@ import {
   inventoryService,
   licenceService,
   medicineService,
+  patientCareService,
   pharmacistService,
   storeService
 } from '../../services';
@@ -18,6 +19,7 @@ import ActionRadarCard from './components/ActionRadarCard';
 import RecentStockChangesTable from './components/RecentStockChangesTable';
 import QuickShortcutsCard from './components/QuickShortcutsCard';
 import LastUpdateChecklistCard from './components/LastUpdateChecklistCard';
+import RefillRemindersWidgetCard from './components/RefillRemindersWidgetCard';
 
 export default function AdminDashboardPage() {
   const [timeframe, setTimeframe] = useState('today');
@@ -32,7 +34,9 @@ export default function AdminDashboardPage() {
       ENTITIES.LICENCES,
       ENTITIES.PHARMACISTS,
       ENTITIES.AUDIT_LOGS,
-      ENTITIES.INQUIRIES
+      ENTITIES.INQUIRIES,
+      ENTITIES.PATIENT_REFILLS,
+      ENTITIES.APPOINTMENTS
     ],
     () => ({
       session: authService.getSession(),
@@ -45,7 +49,9 @@ export default function AdminDashboardPage() {
       licenceSummary: licenceService.getSummary(),
       pharmacists: pharmacistService.list(),
       auditLogs: auditService.list(30),
-      inquiries: storeService.listInquiries()
+      inquiries: storeService.listInquiries(),
+      refills: patientCareService.listRefills(),
+      pendingAppointments: patientCareService.getPendingAppointmentCount()
     })
   );
 
@@ -71,13 +77,20 @@ export default function AdminDashboardPage() {
           timeframe={timeframe}
         />
 
+        {/* 2.5 Daily Customer Medicine Refill Reminders Report */}
+        <RefillRemindersWidgetCard
+          refills={data.refills}
+          pendingAppointments={data.pendingAppointments}
+        />
+
         {/* 3. Middle Split: Recharts 14-Day Combo Chart (8 cols) + Action Radar FEFO Alerts (4 cols) */}
         <section className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
           <div className="xl:col-span-8 min-w-0 flex flex-col">
             <InventoryComboChartCard
               timeframe={timeframe}
-              liveAuditCount={data.auditLogs.length}
-              liveInquiryCount={data.inquiries.length}
+              auditLogs={data.auditLogs}
+              inquiries={data.inquiries}
+              batches={data.batches}
             />
           </div>
           <div className="xl:col-span-4 min-w-0 flex flex-col">

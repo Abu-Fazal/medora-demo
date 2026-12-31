@@ -4,6 +4,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import toast from 'react-hot-toast';
 import {
   CheckCircle2,
+  Clock,
+  FileUp,
   FlaskConical,
   QrCode,
   ShieldCheck,
@@ -12,9 +14,10 @@ import {
   Store
 } from 'lucide-react';
 import { PUBLIC_ROUTES } from '../../../core/config/routes';
-import { STOCK_STATUS, STORAGE_TYPES } from '../../../core/config/constants';
+import { DEMO_REFERENCE_DATE, STOCK_STATUS, STORAGE_TYPES } from '../../../core/config/constants';
 import { formatINR } from '../../../core/utils/formatters';
-import { storeService } from '../../../services';
+import { isValidPhone } from '../../../core/utils/validators';
+import { authService, patientCareService, storeService } from '../../../services';
 import { MOTION_EASE, MagneticButton, TextMaskReveal } from '../../../shared/animations';
 import { Badge, Button, Input, Modal } from '../../../shared/ui';
 import { getStockBadge } from './CatalogGridView';
@@ -75,18 +78,34 @@ export default function ProductOverviewSplit({
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
   const [fulfillment, setFulfillment] = useState('pickup');
+  const loggedInPatient = authService.getUserSession()?.user || null;
   const [reserveModalOpen, setReserveModalOpen] = useState(false);
   const [reserveRef, setReserveRef] = useState('');
+  const [reserveError, setReserveError] = useState('');
   const [reserveForm, setReserveForm] = useState({
-    fullName: '',
-    phone: '',
-    packs: '1'
+    fullName: loggedInPatient?.name || '',
+    phone: loggedInPatient?.phone || '',
+    packs: '1',
+    durationDays: '15',
+    pickupSlot: 'Ready in 15 mins',
+    notes: '',
+    rxFileName: ''
   });
 
   useEffect(() => {
     setSelectedIdx(0);
     setReserveRef('');
   }, [medicine.medicineId]);
+
+  useEffect(() => {
+    if (reserveModalOpen && loggedInPatient) {
+      setReserveForm((prev) => ({
+        ...prev,
+        fullName: prev.fullName || loggedInPatient.name || '',
+        phone: prev.phone || loggedInPatient.phone || ''
+      }));
+    }
+  }, [reserveModalOpen, loggedInPatient?.userId]);
 
   const activeImg = gallery[selectedIdx] || gallery[0];
   const stockBadge = getStockBadge(medicine);
@@ -104,29 +123,73 @@ export default function ProductOverviewSplit({
 
   const handleReserveSubmit = (e) => {
     e.preventDefault();
-    if (!reserveForm.fullName.trim() || !reserveForm.phone.trim()) {
-      toast.error('Please enter your name and mobile number to reserve.');
+    setReserveError('');
+    if (!reserveForm.fullName.trim() || reserveForm.fullName.trim().length < 2) {
+      setReserveError('Please enter patient or attendant name (at least 2 characters).');
+      return;
+    }
+    if (!isValidPhone(reserveForm.phone.trim())) {
+      setReserveError('Please enter a valid 10-digit mobile / WhatsApp number.');
       return;
     }
     const modeLabel =
-      fulfillment === 'pickup' ? 'Counter Pickup (Ready in 10 mins)' : '45-Min Local Dispatch';
+      fulfillment === 'pickup'
+        ? `Counter Pickup (${reserveForm.pickupSlot})`
+        : '45-Min Local Dispatch';
+    const noteSuffix = reserveForm.notes.trim() ? ` | Note: ${reserveForm.notes.trim()}` : '';
     const res = storeService.submitInquiry({
+      branchId: branch?.branchId || 'branch_gk2',
       fullName: reserveForm.fullName.trim(),
-      phone: reserveForm.phone.trim(),
-      topic: `Medicine Reserve: ${medicine.name}`,
-      message: `${medicine.name} (${medicine.packSize}) x ${reserveForm.packs} via ${modeLabel}`
+      contact: reserveForm.phone.trim(),
+      topic: fulfillment === 'pickup' ? 'Store Pickup Reserve' : '45-Min Dispatch Request',
+      medicineName: `${medicine.name} (${medicine.packSize}) x ${reserveForm.packs}`,
+      message: `Reserved ${medicine.name} (${medicine.packSize}) x ${reserveForm.packs} (${reserveForm.durationDays}-day course) via ${modeLabel} at ${branch?.shortName || 'GK-II Main Store'}.${noteSuffix}`,
+      rxFileName: reserveForm.rxFileName || ''
     });
     if (res.ok) {
+      patientCareService.createRefillOrder({
+        customerId: loggedInPatient?.userId || `usr_${Date.now()}`,
+        customerName: reserveForm.fullName.trim(),
+        phone: reserveForm.phone.trim(),
+        email: loggedInPatient?.email || '',
+        branchId: branch?.branchId || 'branch_gk2',
+        medicineId: medicine.medicineId,
+        medicineName: medicine.name,
+        dosageSchedule: reserveForm.notes.trim() || 'As directed by physician',
+        quantityDispensed: `${reserveForm.packs} Pack (${medicine.packSize})`,
+        purchaseDate: DEMO_REFERENCE_DATE,
+        durationDays: Math.max(1, Number(reserveForm.durationDays) || 15),
+        fulfillmentType: fulfillment === 'pickup' ? 'Counter Pickup' : '45-Min Local Dispatch',
+        orderStatus: 'ORDERED',
+        rxFileName: reserveForm.rxFileName || ''
+      });
       setReserveRef(res.data.inquiryId);
       setReserveModalOpen(false);
-      setReserveForm({ fullName: '', phone: '', packs: '1' });
-      toast.success(`${medicine.name} reserved at ${branch?.shortName || 'GK-II Counter'}.`);
+      setReserveForm({
+        fullName: loggedInPatient?.name || '',
+        phone: loggedInPatient?.phone || '',
+        packs: '1',
+        durationDays: '15',
+        pickupSlot: 'Ready in 15 mins',
+        notes: '',
+        rxFileName: ''
+      });
+      toast.success(`${medicine.name} ordered & tracked for refill reminders.`);
     }
   };
 
   const closeReserveModal = () => {
     setReserveModalOpen(false);
-    setReserveForm({ fullName: '', phone: '', packs: '1' });
+    setReserveError('');
+    setReserveForm({
+      fullName: loggedInPatient?.name || '',
+      phone: loggedInPatient?.phone || '',
+      packs: '1',
+      durationDays: '15',
+      pickupSlot: 'Ready in 15 mins',
+      notes: '',
+      rxFileName: ''
+    });
   };
 
   return (
@@ -446,29 +509,45 @@ export default function ProductOverviewSplit({
             : `Request 45-Min Dispatch for ${medicine.name}`
         }
         description={`${medicine.packSize} · ${formatINR(displayPrice)} at ${branch?.shortName || 'GK-II Store'}`}
+        maxWidth={520}
       >
-        <form onSubmit={handleReserveSubmit} className="flex flex-col gap-4">
+        <form onSubmit={handleReserveSubmit} noValidate className="flex flex-col gap-4">
+          {reserveError && (
+            <div
+              role="alert"
+              className="rounded-lg border border-accent-terracotta/40 bg-terracotta-tint text-on-terracotta-tint px-3 py-2 font-body text-body-sm"
+            >
+              {reserveError}
+            </div>
+          )}
+
           <Input
             id="res-name"
             label="Patient or Attendant Name"
             placeholder="e.g. Rohan Kapoor"
             value={reserveForm.fullName}
-            onChange={(e) => setReserveForm((s) => ({ ...s, fullName: e.target.value }))}
+            onChange={(e) => {
+              setReserveForm((s) => ({ ...s, fullName: e.target.value }));
+              if (reserveError) setReserveError('');
+            }}
             required
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <Input
               id="res-phone"
-              label="Mobile / WhatsApp Number"
+              label="Mobile / WhatsApp"
               placeholder="+91 98110 XXXXX"
               tabular
               value={reserveForm.phone}
-              onChange={(e) => setReserveForm((s) => ({ ...s, phone: e.target.value }))}
+              onChange={(e) => {
+                setReserveForm((s) => ({ ...s, phone: e.target.value }));
+                if (reserveError) setReserveError('');
+              }}
               required
             />
             <Input
               id="res-packs"
-              label="Packs Needed"
+              label="Packs"
               type="number"
               min="1"
               max="10"
@@ -477,19 +556,103 @@ export default function ProductOverviewSplit({
               onChange={(e) => setReserveForm((s) => ({ ...s, packs: e.target.value }))}
               required
             />
+            <Input
+              id="res-days"
+              label="Course (Days)"
+              type="number"
+              min="1"
+              max="180"
+              tabular
+              value={reserveForm.durationDays}
+              onChange={(e) => setReserveForm((s) => ({ ...s, durationDays: e.target.value }))}
+              required
+            />
           </div>
-          {medicine.schedule !== 'OTC' && (
-            <div className="p-3 rounded-lg bg-terracotta-tint text-on-terracotta-tint font-body text-body-sm">
-              <strong>Schedule {medicine.schedule} Prescription Required:</strong> Dispensing
-              pharmacist will verify a valid clinician prescription before handover.
+
+          {fulfillment === 'pickup' && (
+            <div>
+              <span className="font-label text-label-sm font-medium text-ink-charcoal inline-flex items-center gap-1.5 mb-2">
+                <Clock size={13} className="text-primary" aria-hidden="true" />
+                <span>Preferred Counter Pickup Slot</span>
+              </span>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  'Ready in 15 mins',
+                  'Today Afternoon',
+                  'Today Evening (6-9 PM)',
+                  'Tomorrow Morning'
+                ].map((slot) => {
+                  const active = reserveForm.pickupSlot === slot;
+                  return (
+                    <button
+                      key={slot}
+                      type="button"
+                      onClick={() => setReserveForm((s) => ({ ...s, pickupSlot: slot }))}
+                      className={`px-2.5 py-2 rounded border font-label text-[12px] font-medium text-left cursor-pointer transition-colors ${
+                        active
+                          ? 'bg-primary-tint border-primary text-on-primary-tint font-semibold'
+                          : 'bg-page-canvas border-border-architectural text-ink-charcoal hover:bg-stone-surface'
+                      }`}
+                    >
+                      {slot}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
+
+          {medicine.schedule !== 'OTC' && (
+            <div className="p-3 rounded-lg bg-terracotta-tint border border-accent-terracotta/30 text-on-terracotta-tint flex flex-col gap-2">
+              <p className="font-body text-body-sm">
+                <strong>Schedule {medicine.schedule} Prescription Required:</strong> Attach your
+                prescription now or carry the original at pickup.
+              </p>
+              <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-card-surface border border-border-architectural text-ink-charcoal font-label text-label-sm font-semibold w-fit cursor-pointer hover:bg-stone-surface">
+                <FileUp size={14} className="text-primary" aria-hidden="true" />
+                <span>
+                  {reserveForm.rxFileName
+                    ? `Attached: ${reserveForm.rxFileName}`
+                    : 'Attach Rx (JPG / PNG / PDF)'}
+                </span>
+                <input
+                  type="file"
+                  accept=".jpg,.jpeg,.png,.pdf"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      setReserveForm((s) => ({ ...s, rxFileName: file.name }));
+                    }
+                  }}
+                />
+              </label>
+            </div>
+          )}
+
+          <div>
+            <label
+              htmlFor="res-notes"
+              className="block font-label text-label-sm font-medium text-ink-charcoal mb-1"
+            >
+              Optional Note for Pharmacist
+            </label>
+            <input
+              id="res-notes"
+              type="text"
+              value={reserveForm.notes}
+              onChange={(e) => setReserveForm((s) => ({ ...s, notes: e.target.value }))}
+              placeholder="e.g. Need cold-chain gel pack / confirm substitute"
+              className="w-full rounded border border-border-architectural bg-page-canvas px-3 py-2 font-body text-body-sm text-ink-charcoal focus:outline-none focus:border-primary"
+            />
+          </div>
+
           <div className="flex items-center justify-end gap-3 pt-2 border-t border-border-architectural">
             <Button variant="secondary" onClick={closeReserveModal}>
               Cancel
             </Button>
             <Button type="submit" variant="accent">
-              Confirm Reservation
+              Confirm &amp; Send to Desk
             </Button>
           </div>
         </form>

@@ -1,10 +1,11 @@
 import { Suspense, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { FileUp, Lock, MapPin, Menu, Phone, Search, X } from 'lucide-react';
+import { FileUp, Lock, MapPin, Menu, Phone, UserRound, X } from 'lucide-react';
 import { ENTITIES } from '../../core/config/constants';
 import { ADMIN_ROUTES, PUBLIC_NAV_LINKS, PUBLIC_ROUTES } from '../../core/config/routes';
+import { getFooterHoursSummary, getTodayHoursSummary } from '../../core/utils/formatters';
 import { useServiceData } from '../../hooks/useStoreSubscription';
-import { cmsService, storeService } from '../../services';
+import { authService, storeService } from '../../services';
 import { CustomCursor, SmoothScrollProvider } from '../animations';
 import { Button, PageSkeleton } from '../ui';
 
@@ -40,25 +41,14 @@ export default function PublicLayout() {
   const branch = useServiceData([ENTITIES.BRANCHES, ENTITIES.SETTINGS], () =>
     storeService.getActiveBranch()
   );
-  const cms = useServiceData([ENTITIES.CMS_PAGES], () => cmsService.getState());
+  const userSession = useServiceData([ENTITIES.USER_SESSION], () => authService.getUserSession());
+  const patientFirstName = userSession?.user?.name ? userSession.user.name.split(' ')[0] : '';
 
   const isOpen = branch?.isOpenPublic !== false;
-  const announcement = cms?.announcement;
-  const activeLang = cms?.activeLanguage || 'en';
   const rawPhone = branch?.phone || '+91 11 4082 9100';
   const telHref = `tel:${rawPhone.replace(/\s+/g, '')}`;
-
-  const handleSearchAction = () => {
-    const heroSearch = document.getElementById('hero-search-input');
-    if (location.pathname === PUBLIC_ROUTES.HOME && heroSearch) {
-      if (window.__lenis) {
-        window.__lenis.scrollTo(0, { immediate: false });
-      }
-      heroSearch.focus();
-      return;
-    }
-    navigate(PUBLIC_ROUTES.MEDICINES);
-  };
+  const todayHoursLabel = getTodayHoursSummary(branch);
+  const footerHoursLabel = getFooterHoursSummary(branch);
 
   const handleRxAction = () => {
     const rxBanner = document.getElementById('rx-banner');
@@ -77,18 +67,6 @@ export default function PublicLayout() {
     <SmoothScrollProvider enabled>
       <CustomCursor />
       <div className="min-h-screen flex flex-col bg-page-canvas text-ink-charcoal overflow-x-clip">
-        {/* Optional Admin-Controlled Announcement Bar */}
-        {announcement?.enabled && (
-          <div className="bg-amber-tint text-on-amber-tint border-b border-amber-turmeric/35 px-4 py-2 text-center font-label text-label-md no-print">
-            <span>{activeLang === 'hi' ? announcement.textHi : announcement.textEn} </span>
-            {announcement.linkTo && (
-              <Link to={announcement.linkTo} className="underline font-semibold ml-1.5">
-                {announcement.linkLabel || 'View details'}
-              </Link>
-            )}
-          </div>
-        )}
-
         {/* 1. Top Authority Utility Strip (#0B2E26 Deep Forest Pine) */}
         <div className="bg-forest-pine text-on-forest-pine border-b border-primary/30 min-h-[36px] flex items-center medora-public-header no-print">
           <div className={`${CONTAINER_CLS} py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5`}>
@@ -101,7 +79,7 @@ export default function PublicLayout() {
                   }`}
                 />
                 <span className="font-label text-[11px] sm:text-label-sm tabular-nums">
-                  {isOpen ? 'Open Now · 8:00 AM - 11:00 PM' : 'Counter Currently Paused'}
+                  {isOpen ? `Open Now · ${todayHoursLabel}` : 'Counter Currently Paused'}
                 </span>
               </div>
               <span className="hidden md:inline font-label text-label-sm text-primary-tint tabular-nums">
@@ -171,17 +149,32 @@ export default function PublicLayout() {
             </nav>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <Button
-                variant="secondary"
-                iconOnly
-                aria-label="Search medicines catalog"
-                onClick={handleSearchAction}
-              >
-                <Search size={18} />
-              </Button>
+              {userSession?.authenticated ? (
+                <Button
+                  as={Link}
+                  to={PUBLIC_ROUTES.ACCOUNT}
+                  variant="primary"
+                  size="md"
+                  className="px-3 sm:px-3.5"
+                >
+                  <UserRound size={15} aria-hidden="true" />
+                  <span className="hidden sm:inline">{patientFirstName || 'My Account'}</span>
+                </Button>
+              ) : (
+                <Button
+                  as={Link}
+                  to={PUBLIC_ROUTES.LOGIN}
+                  variant="secondary"
+                  size="md"
+                  className="px-3 sm:px-3.5"
+                >
+                  <UserRound size={15} aria-hidden="true" />
+                  <span className="hidden sm:inline">Patient Login</span>
+                </Button>
+              )}
               <Button variant="accent" size="md" onClick={handleRxAction} className="px-3 sm:px-4">
                 <FileUp size={16} aria-hidden="true" />
-                <span className="hidden sm:inline">Upload Rx / Inquire</span>
+                <span className="hidden md:inline">Upload Rx / Inquire</span>
               </Button>
               <Button
                 variant="secondary"
@@ -225,11 +218,18 @@ export default function PublicLayout() {
                 Store Location
               </Link>
               <Link
-                to={ADMIN_ROUTES.LOGIN}
+                to={userSession?.authenticated ? PUBLIC_ROUTES.ACCOUNT : PUBLIC_ROUTES.LOGIN}
                 className="px-3 py-2.5 rounded font-label text-label-lg text-primary hover:bg-primary-tint"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Admin Console
+                {userSession?.authenticated ? `My Portal (${patientFirstName})` : 'Patient Login / Book'}
+              </Link>
+              <Link
+                to={ADMIN_ROUTES.LOGIN}
+                className="px-3 py-2.5 rounded font-label text-label-lg text-muted-slate hover:bg-stone-surface"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Admin Login
               </Link>
             </nav>
           )}
@@ -331,7 +331,7 @@ export default function PublicLayout() {
                   {branch?.cityStatePin || 'New Delhi, Delhi 110048'}
                 </p>
                 <p className="font-label text-label-sm text-on-forest-pine tabular-nums">
-                  Daily: 8:00 AM - 11:00 PM
+                  {footerHoursLabel}
                 </p>
                 <Link
                   to={PUBLIC_ROUTES.PRIVACY_POLICY}

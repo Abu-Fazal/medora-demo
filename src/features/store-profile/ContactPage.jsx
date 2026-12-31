@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Clock } from 'lucide-react';
 import { ENTITIES } from '../../core/config/constants';
 import { PUBLIC_ROUTES } from '../../core/config/routes';
+import { getTodayHoursSummary } from '../../core/utils/formatters';
 import { useServiceData } from '../../hooks/useStoreSubscription';
 import { storeService } from '../../services';
 import { PageTransition, TextMaskReveal } from '../../shared/animations';
@@ -15,6 +16,7 @@ export default function ContactPage() {
   );
 
   const isOpen = branch?.isOpenPublic !== false;
+  const todayHoursLabel = getTodayHoursSummary(branch);
 
   return (
     <PageTransition>
@@ -66,7 +68,7 @@ export default function ContactPage() {
                   Avg. reply in under 15 mins during open hours
                 </span>
                 <span className="font-body text-body-sm text-muted-slate tabular-nums block mt-0.5">
-                  {isOpen ? 'Counter Open · 8:00 AM – 11:00 PM IST' : 'Counter Currently Paused'}
+                  {isOpen ? `Counter Open · ${todayHoursLabel} IST` : 'Counter Currently Paused'}
                 </span>
               </div>
             </div>

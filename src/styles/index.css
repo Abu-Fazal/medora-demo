@@ -69,7 +69,7 @@
   }
 }
 
-/* Print Rules for A4 / A5 Counter QR Poster */
+/* Print Rules for Legal & Compliance Documents */
 @media print {
   @page {
     margin: 14mm;
@@ -87,23 +87,5 @@
   .medora-public-footer,
   .medora-cursor {
     display: none !important;
-  }
-
-  .print-qr-poster {
-    display: block !important;
-    width: 100% !important;
-    max-width: 180mm !important;
-    margin: 0 auto !important;
-    padding: 16mm !important;
-    border: 2px solid #0B2E26 !important;
-    border-radius: 12px !important;
-    background: #ffffff !important;
-    box-shadow: none !important;
-    page-break-inside: avoid;
-  }
-
-  .print-qr-poster[data-size="A5"] {
-    max-width: 128mm !important;
-    padding: 10mm !important;
   }
 }

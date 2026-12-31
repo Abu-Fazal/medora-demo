@@ -3,9 +3,9 @@ import toast from 'react-hot-toast';
 import { CircleCheck, Plus } from 'lucide-react';
 import { ENTITIES } from '../../core/config/constants';
 import { useServiceData } from '../../hooks/useStoreSubscription';
-import { storeService } from '../../services';
+import { authService, storeService } from '../../services';
 import { PageTransition, TextMaskReveal } from '../../shared/animations';
-import { Button, Modal } from '../../shared/ui';
+import { Button, Modal, RoleAccessBanner } from '../../shared/ui';
 import BranchSwitcherBar from './components/admin/BranchSwitcherBar';
 import BrandIdentityCard from './components/admin/BrandIdentityCard';
 import ContactDesksCard from './components/admin/ContactDesksCard';
@@ -44,10 +44,17 @@ function cloneBranch(branch) {
 }
 
 export default function AdminStoreProfilePage() {
-  const { branches, activeBranch } = useServiceData([ENTITIES.BRANCHES, ENTITIES.SETTINGS], () => ({
-    branches: storeService.listBranches(),
-    activeBranch: storeService.getActiveBranch()
-  }));
+  const { branches, activeBranch, session } = useServiceData(
+    [ENTITIES.BRANCHES, ENTITIES.SETTINGS, ENTITIES.AUTH_SESSION],
+    () => ({
+      branches: storeService.listBranches(),
+      activeBranch: storeService.getActiveBranch(),
+      session: authService.getSession()
+    })
+  );
+
+  const currentRole = session?.user?.role || 'SUPER_ADMIN';
+  const canManageProfile = authService.canAccess('publish', 'Full');
 
   const [draft, setDraft] = useState(() => cloneBranch(activeBranch));
   const [isDirty, setIsDirty] = useState(false);
@@ -69,6 +76,10 @@ export default function AdminStoreProfilePage() {
   };
 
   const handleTogglePublicOpen = (nextOpen) => {
+    if (!canManageProfile) {
+      toast.error('Only Super Admin can pause or publish store open status.');
+      return;
+    }
     if (!activeBranch?.branchId) return;
     storeService.updateBranch(activeBranch.branchId, { isOpenPublic: nextOpen });
     setDraft((prev) => ({ ...prev, isOpenPublic: nextOpen }));
@@ -167,6 +178,10 @@ export default function AdminStoreProfilePage() {
   };
 
   const handleSaveAndPublish = () => {
+    if (!canManageProfile) {
+      toast.error('Only Super Admin can save or publish store profile edits.');
+      return;
+    }
     if (!activeBranch?.branchId) return;
     if (!String(draft.name || '').trim()) {
       toast.error('Medical Store Name cannot be empty.');
@@ -235,10 +250,31 @@ export default function AdminStoreProfilePage() {
           branches={branches}
           activeBranch={activeBranch}
           onSelectBranch={handleSelectBranch}
-          onOpenAddModal={() => setAddModalOpen(true)}
+          onOpenAddModal={() => {
+            if (!canManageProfile) {
+              toast.error('Only Super Admin can create new pharmacy branches.');
+              return;
+            }
+            setAddModalOpen(true);
+          }}
           onTogglePublicOpen={handleTogglePublicOpen}
-          onRequestDeleteBranch={() => setDeleteModalOpen(true)}
+          onRequestDeleteBranch={() => {
+            if (!canManageProfile) {
+              toast.error('Only Super Admin can delete pharmacy branches.');
+              return;
+            }
+            setDeleteModalOpen(true);
+          }}
         />
+
+        {!canManageProfile && (
+          <RoleAccessBanner
+            moduleLabel="Store Profile & Branches"
+            currentRole={currentRole}
+            accessLevel="View"
+            requiredAction="publish store profile edits or add/delete branches"
+          />
+        )}
 
         {/* 2. Page Header + Discard / Save & Publish Actions */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -267,7 +303,12 @@ export default function AdminStoreProfilePage() {
             >
               Discard Changes
             </Button>
-            <Button variant="accent" size="md" onClick={handleSaveAndPublish}>
+            <Button
+              variant="accent"
+              size="md"
+              disabled={!canManageProfile}
+              onClick={handleSaveAndPublish}
+            >
               <CircleCheck size={16} aria-hidden="true" />
               <span>Save &amp; Publish Profile</span>
             </Button>

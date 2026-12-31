@@ -1,0 +1,54 @@
+[
+  {
+    "inquiryId": "inq_2026_101",
+    "branchId": "branch_gk2",
+    "fullName": "Ananya Malhotra",
+    "contact": "+91 98104 77219",
+    "topic": "Prescription Refill",
+    "medicineName": "Lantus SoloStar Insulin Pen (100 IU/ml)",
+    "message": "Need 2 pens of Lantus SoloStar with cold-chain gel pack for pickup today evening around 6:30 PM. Attached doctor prescription renewal.",
+    "rxFileName": "Dr_Batra_Rx_Dec2026.pdf",
+    "status": "NEW",
+    "staffNote": "",
+    "createdAt": "2026-12-30T08:42:00Z"
+  },
+  {
+    "inquiryId": "inq_2026_102",
+    "branchId": "branch_gk2",
+    "fullName": "Vikramaditya Kapoor",
+    "contact": "vikram.kapoor@gmail.com",
+    "topic": "Stock Check",
+    "medicineName": "Telma 40mg Tablet",
+    "message": "Website shows Telma 40 is currently out of stock. Could you confirm when the next Glenmark batch arrives or suggest an identical Telmisartan 40mg substitute?",
+    "rxFileName": "",
+    "status": "NEW",
+    "staffNote": "",
+    "createdAt": "2026-12-30T07:15:00Z"
+  },
+  {
+    "inquiryId": "inq_2026_103",
+    "branchId": "branch_southex",
+    "fullName": "Meenakshi Iyer",
+    "contact": "+91 98711 50432",
+    "topic": "Pharmacist Query",
+    "medicineName": "Augmentin 625 Duo + Pan-D",
+    "message": "Doctor prescribed Augmentin 625 twice daily along with Pan-D. Should Pan-D be taken 30 minutes before breakfast and Augmentin after food?",
+    "rxFileName": "OPD_Slip_AIIMS.jpg",
+    "status": "IN_REVIEW",
+    "staffNote": "Assigned to Priya Nair for callback confirmation before 1:00 PM.",
+    "createdAt": "2026-12-29T16:20:00Z"
+  },
+  {
+    "inquiryId": "inq_2026_104",
+    "branchId": "branch_saket",
+    "fullName": "Rohit Bhatnagar",
+    "contact": "+91 99100 38411",
+    "topic": "Stock Check",
+    "medicineName": "Accu-Chek Active 50 Strips",
+    "message": "Checking if 2 boxes of Accu-Chek Active test strips with expiry beyond late 2027 are available at the Saket District Centre branch.",
+    "rxFileName": "",
+    "status": "RESOLVED",
+    "staffNote": "Confirmed 14 boxes available (Batch RC-9208S, Exp 11/2027). Customer picked up at counter.",
+    "createdAt": "2026-12-28T11:05:00Z"
+  }
+]
